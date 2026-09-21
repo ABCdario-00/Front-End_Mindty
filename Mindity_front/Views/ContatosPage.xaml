@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindity_front.Views.ContatosPage"
+             Title="Contatos"
+             BackgroundColor="#F4F7F6">
+
+    <Grid>
+        <VerticalStackLayout Padding="24" Spacing="24">
+
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Label Text="Meus Contatos" FontSize="28" FontAttributes="Bold" TextColor="#183642" HorizontalOptions="Center" />
+                <Label Text="Gerencie as pessoas em quem você confia." FontSize="14" TextColor="#5A717A" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Card: Contato de Emergência (Conectado ao ViewModel) -->
+            <Border StrokeShape="RoundRectangle 16" StrokeThickness="0" BackgroundColor="#FCE8E8" Padding="16">
+                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="16">
+                    <Border Grid.Column="0" StrokeShape="RoundRectangle 24" WidthRequest="48" HeightRequest="48" BackgroundColor="#E65C5C" StrokeThickness="0">
+                        <Label Text="🛡️" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+
+                    <!-- Binding puxando os dados de ContatoEmergencia -->
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="Contato de Emergência" FontSize="12" FontAttributes="Bold" TextColor="#E65C5C" />
+                        <Label Text="{Binding ContatoEmergencia.NomeExibicao}" FontSize="18" FontAttributes="Bold" TextColor="#183642" />
+                        <Label Text="{Binding ContatoEmergencia.Relacao}" FontSize="14" TextColor="#5A717A" />
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="2" Text="❯" FontSize="20" FontAttributes="Bold" TextColor="#E65C5C" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*, Auto" Margin="0, 8, 0, 0">
+                <Label Grid.Column="0" Text="Outros Contatos" FontSize="16" FontAttributes="Bold" TextColor="#183642" VerticalOptions="Center" />
+                <!-- Botão conectado ao Command -->
+                <Button Grid.Column="1" Text="+ Adicionar" BackgroundColor="Transparent" TextColor="#2A5C50" FontAttributes="Bold" Padding="0" HeightRequest="32" Command="{Binding AdicionarContatoCommand}"/>
+            </Grid>
+
+            <!-- Lista Dinâmica (Substitui o código estático) -->
+            <CollectionView ItemsSource="{Binding OutrosContatos}" Margin="0,0,0,16">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 16" StrokeThickness="0" BackgroundColor="White" Padding="16" Margin="0,0,0,12">
+                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="16">
+                                <Label Grid.Column="0" Text="👤" FontSize="32" VerticalOptions="Center" />
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding NomeExibicao}" FontSize="16" FontAttributes="Bold" TextColor="#183642" />
+                                    <Label Text="{Binding Relacao}" FontSize="14" TextColor="#5A717A" />
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2" Text="⋮" FontSize="24" FontAttributes="Bold" TextColor="#5A717A" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

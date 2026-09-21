@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindity_front.Views.RespirarPage"
+             Title="Respirar"
+             BackgroundColor="#F4F7F6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="24">
+
+            <!-- Cabeçalho (Some durante a sessão) -->
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center" IsVisible="{Binding IsNotEmSessao}">
+                <Label Text="Técnica de Respiração" FontSize="26" FontAttributes="Bold" TextColor="#183642" HorizontalOptions="Center" />
+                <Label Text="Respire fundo. Você merece este momento." FontSize="14" TextColor="#5A717A" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Card Central (Fica na tela) -->
+            <Border StrokeShape="RoundRectangle 24" StrokeThickness="0" BackgroundColor="White" Padding="24">
+                <VerticalStackLayout Spacing="24" HorizontalOptions="Center">
+
+                    <!-- Textos de Apoio Dinâmicos -->
+                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                        <Label Text="{Binding InstrucaoAtual}" FontSize="22" FontAttributes="Bold" TextColor="#183642" HorizontalOptions="Center" />
+                        <Label Text="Concentre-se no centro do círculo." FontSize="13" TextColor="#5A717A" HorizontalOptions="Center" IsVisible="{Binding IsEmSessao}" />
+                    </VerticalStackLayout>
+
+                    <!-- Botão Circular Central Interativo -->
+                    <Border StrokeShape="RoundRectangle 90" 
+                            BackgroundColor="#E2F0EB" 
+                            WidthRequest="180" 
+                            HeightRequest="180" 
+                            StrokeThickness="4" 
+                            Stroke="#2A5C50"
+                            HorizontalOptions="Center">
+
+                        <!-- Adicionamos um GestureRecognizer para clicar direto no círculo -->
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AlternarSessaoCommand}" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="4">
+                            <!-- Este texto alterna entre o emoji e o número do cronômetro -->
+                            <Label Text="{Binding TempoRestante}" FontSize="44" HorizontalOptions="Center" />
+                            <Label Text="{Binding TextoBotao}" FontSize="16" FontAttributes="Bold" TextColor="#224A3D" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Instruções Fixas (Somem durante a sessão) -->
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="12" Margin="0, 8, 0, 0" IsVisible="{Binding IsNotEmSessao}">
+                        <Border Grid.Column="0" StrokeShape="RoundRectangle 16" StrokeThickness="0" BackgroundColor="#F4F7F6" Padding="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="⬆️ Inspire por 5s" FontSize="12" FontAttributes="Bold" TextColor="#183642" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1" StrokeShape="RoundRectangle 16" StrokeThickness="0" BackgroundColor="#F4F7F6" Padding="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="⬇️ Expire por 3s" FontSize="12" FontAttributes="Bold" TextColor="#183642" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Dica do Dia (Some durante a sessão) -->
+            <Border StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="#E3EBF4" Padding="16" IsVisible="{Binding IsNotEmSessao}">
+                <HorizontalStackLayout Spacing="12">
+                    <Label Text="💡" FontSize="20" VerticalOptions="Center" />
+                    <Label Text="Dica: Encontre um lugar tranquilo e foque apenas na sua respiração." FontSize="12" TextColor="#1B3152" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                </HorizontalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

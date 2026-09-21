@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindity_front.Views.NotasPage"
+             Title="Notas"
+             BackgroundColor="#F4F7F6">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="20">
+
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label Text="Minhas Notas" FontSize="28" FontAttributes="Bold" TextColor="#183642" HorizontalOptions="Center" />
+                    <Label Text="Seus pensamentos organizados com carinho." FontSize="14" TextColor="#5A717A" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+                    <Border Grid.Column="0" StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White" Padding="12,0">
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <Label Text="🔍" VerticalOptions="Center" />
+                            <Entry Placeholder="Buscar notas..." BackgroundColor="Transparent" TextColor="#183642" WidthRequest="200" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Button Grid.Column="1" Text="Filtro" BackgroundColor="#E2F0EB" TextColor="#2A5C50" CornerRadius="12" FontAttributes="Bold" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*, Auto" Margin="0, 8, 0, 0">
+                    <Label Grid.Column="0" Text="Todas as notas" FontSize="14" FontAttributes="Bold" TextColor="#183642" VerticalOptions="End" />
+                    <Label Grid.Column="1" Text="Mais recentes ⏷" FontSize="12" TextColor="#5A717A" VerticalOptions="End" />
+                </Grid>
+
+                <!-- Lista Dinâmica -->
+                <CollectionView ItemsSource="{Binding MinhasNotas}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border StrokeShape="RoundRectangle 16" StrokeThickness="0" BackgroundColor="White" Padding="16" Margin="0,0,0,12">
+                                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="16">
+
+                                    <Border Grid.Column="0" StrokeShape="RoundRectangle 24" WidthRequest="48" HeightRequest="48" BackgroundColor="#E9EEF5" StrokeThickness="0" VerticalOptions="Start">
+                                        <Label Text="📝" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                        <Label Text="{Binding Titulo}" FontSize="16" FontAttributes="Bold" TextColor="#183642" />
+                                        <Label Text="{Binding Conteudo}" FontSize="14" TextColor="#5A717A" LineBreakMode="TailTruncation" MaxLines="2" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="2" Spacing="8" HorizontalOptions="End">
+                                        <!-- Formatação direta no XAML -->
+                                        <Label Text="{Binding DataCriacao, StringFormat='{0:dd/MM/yyyy}'}" FontSize="10" TextColor="#94A3B8" HorizontalOptions="End" />
+                                        <Label Text="⋮" FontSize="20" FontAttributes="Bold" TextColor="#5A717A" HorizontalOptions="End" />
+                                    </VerticalStackLayout>
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <BoxView HeightRequest="80" Color="Transparent" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botão conectado ao Command -->
+        <Button Text="+ Nova nota" 
+                BackgroundColor="#85A98F" 
+                TextColor="White" 
+                FontAttributes="Bold"
+                CornerRadius="24"
+                WidthRequest="140"
+                HeightRequest="48"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                Margin="0, 0, 0, 24"
+                Command="{Binding CriarNovaNotaCommand}">
+            <Button.Shadow>
+                <Shadow Brush="Black" Offset="0,4" Opacity="0.2" Radius="8" />
+            </Button.Shadow>
+        </Button>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Mindity_front.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Mindity_front.Views"
+    Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <Tab Title="Início">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+        </Tab>
+
+        <Tab Title="Respirar">
+            <ShellContent ContentTemplate="{DataTemplate views:RespirarPage}" />
+        </Tab>
+
+        <Tab Title="Contatos">
+            <ShellContent ContentTemplate="{DataTemplate views:ContatosPage}" />
+        </Tab>
+
+        <Tab Title="Notas">
+            <ShellContent ContentTemplate="{DataTemplate views:NotasPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindity_front.Views.HomePage"
+             Title="Início"
+             BackgroundColor="#F4F7F6">
+
+    <!-- Grid raiz: Permite que o botão de SOS fique flutuando por cima do ScrollView -->
+    <Grid>
+
+        <!-- Conteúdo Principal -->
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="20">
+
+                <!-- Cabeçalho -->
+                <Grid ColumnDefinitions="*, Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Olá, Kevin." FontSize="28" FontAttributes="Bold" TextColor="#183642" />
+                        <Label Text="Respire. Foque. Cuide de você." FontSize="14" TextColor="#5A717A" />
+                    </VerticalStackLayout>
+
+                    <!-- Botão de Configurações provisório (sem ícone para não quebrar) -->
+                    <Button Grid.Column="1" 
+                    Text="⚙️" 
+                    FontSize="20"
+                    WidthRequest="48" 
+                    HeightRequest="48" 
+                    CornerRadius="24"
+                    VerticalOptions="Start" 
+                    BackgroundColor="#E9ECEF"
+                    TextColor="#183642"
+                    Command="{Binding AbrirConfiguracoesCommand}" />
+                </Grid>
+
+                <!-- Grid de Cartões (2 colunas) -->
+                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, *" RowSpacing="16" ColumnSpacing="16" Margin="0, 20, 0, 0">
+
+                    <!-- Cartão: Respirar -->
+                    <Border Grid.Row="0" Grid.Column="0" 
+                            StrokeShape="RoundRectangle 20" 
+                            StrokeThickness="0"
+                            BackgroundColor="#E2F0EB" 
+                            HeightRequest="140" 
+                            Padding="16">
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+                            <Label Text="🫁" FontSize="40" HorizontalOptions="Center"/>
+                            <Label Text="Respirar" FontSize="16" FontAttributes="Bold" TextColor="#224A3D" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Cartão: Notas -->
+                    <Border Grid.Row="0" Grid.Column="1" 
+                            StrokeShape="RoundRectangle 20" 
+                            StrokeThickness="0"
+                            BackgroundColor="#F6F1E3" 
+                            HeightRequest="140" 
+                            Padding="16">
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+                            <Label Text="📔" FontSize="40" HorizontalOptions="Center"/>
+                            <Label Text="Notas" FontSize="16" FontAttributes="Bold" TextColor="#5C4D2A" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Cartão: Contatos (Ocupa as duas colunas) -->
+                    <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" 
+                            StrokeShape="RoundRectangle 20" 
+                            StrokeThickness="0"
+                            BackgroundColor="#E3EBF4" 
+                            HeightRequest="100" 
+                            Padding="16">
+                        <HorizontalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="16">
+                            <Label Text="👥" FontSize="36" VerticalOptions="Center"/>
+                            <Label Text="Contatos de Confiança" FontSize="16" FontAttributes="Bold" TextColor="#1B3152" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Text="! SOS" 
+        FontSize="22" 
+        FontAttributes="Bold" 
+        TextColor="White"
+        BackgroundColor="#E65C5C" 
+        CornerRadius="40"
+        WidthRequest="80" 
+        HeightRequest="80" 
+        HorizontalOptions="End" 
+        VerticalOptions="End" 
+        Margin="24, 24, 24, 40"
+        Command="{Binding AcionarEmergenciaCommand}">
+            <Button.Shadow>
+                <Shadow Brush="Black" Offset="0,4" Opacity="0.3" Radius="10" />
+            </Button.Shadow>
+        </Button>
+
+    </Grid>
+</ContentPage>
