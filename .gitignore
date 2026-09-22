@@ -1,0 +1,6 @@
+# Visual Studio
+.vs/
+
+# Compilação do .NET
+[Bb]in/
+[Oo]bj/
