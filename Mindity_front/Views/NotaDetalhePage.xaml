@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindity_front.Views.NotaDetalhePage"
+             Title="Detalhes da Nota"
+             BackgroundColor="#F4F7F6"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" Padding="24,24,24,16">
+            <Button Grid.Column="0" Text="←" BackgroundColor="Transparent" TextColor="#183642" FontSize="24" WidthRequest="48" Command="{Binding VoltarCommand}" />
+            <Label Grid.Column="1" Text="Nota" FontSize="20" FontAttributes="Bold" TextColor="#183642" VerticalOptions="Center" HorizontalOptions="Center" />
+            <Button Grid.Column="2" Text="Salvar" BackgroundColor="#85A98F" TextColor="White" CornerRadius="12" FontAttributes="Bold" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="1" Padding="24" Spacing="16">
+            <Label Text="{Binding NotaAtual.DataCriacao, StringFormat='{0:dd/MM/yyyy}'}" FontSize="14" TextColor="#94A3B8" />
+
+            <Entry Text="{Binding NotaAtual.Titulo}" FontSize="24" FontAttributes="Bold" TextColor="#183642" BackgroundColor="Transparent" ClearButtonVisibility="WhileEditing" />
+
+            <Editor Text="{Binding NotaAtual.Conteudo}" FontSize="16" TextColor="#5A717A" BackgroundColor="Transparent" AutoSize="TextChanges" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

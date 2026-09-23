@@ -8,82 +8,71 @@ namespace Mindity_front.ViewModels;
 public partial class RespirarViewModel : ObservableObject
 {
     [ObservableProperty]
-    private string _instrucaoAtual = "Pronto para começar?";
+    public partial string InstrucaoAtual { get; set; } = "Pronto para começar?";
 
     [ObservableProperty]
-    private string _tempoRestante = "🫁"; // Começa com o emoji, vira número depois
+    public partial string TempoRestante { get; set; } = "🫁";
 
     [ObservableProperty]
-    private string _textoBotao = "Iniciar";
-
-    // Estas duas variáveis controlam o "Modo Minimalista"
-    [ObservableProperty]
-    private bool _isEmSessao = false;
+    public partial string TextoBotao { get; set; } = "Iniciar";
 
     [ObservableProperty]
-    private bool _isNotEmSessao = true;
+    public partial bool IsEmSessao { get; set; } = false;
+
+    [ObservableProperty]
+    public partial bool IsNotEmSessao { get; set; } = true;
 
     private bool _cancelarSessao = false;
-
-    public RespirarViewModel()
-    {
-    }
 
     [RelayCommand]
     private async Task AlternarSessaoAsync()
     {
-        if (_isEmSessao)
+        if (IsEmSessao)
         {
-            // O usuário clicou em Parar
             _cancelarSessao = true;
             return;
         }
 
-        // O usuário clicou em Iniciar (Ativa o modo minimalista)
-        _isEmSessao = true;
-        _isNotEmSessao = false;
+        IsEmSessao = true;
+        IsNotEmSessao = false;
         _cancelarSessao = false;
-        _textoBotao = "Parar";
+        TextoBotao = "Parar";
 
         await IniciarCicloRespiracaoAsync();
     }
 
     private async Task IniciarCicloRespiracaoAsync()
     {
-        // Fica em loop até o usuário clicar em "Parar"
         while (!_cancelarSessao)
         {
-            // Ciclo 1: Inspirar (5 segundos)
-            _instrucaoAtual = "Inspire...";
+            InstrucaoAtual = "Inspire...";
             for (int i = 5; i > 0; i--)
             {
                 if (_cancelarSessao) break;
-                _tempoRestante = i.ToString();
-                await Task.Delay(1000); // Espera 1 segundo
+                TempoRestante = i.ToString();
+                await Task.Delay(1000);
             }
 
             if (_cancelarSessao) break;
 
-            // Ciclo 2: Expirar (3 segundos)
-            _instrucaoAtual = "Expire...";
+            InstrucaoAtual = "Expire...";
             for (int i = 3; i > 0; i--)
             {
                 if (_cancelarSessao) break;
-                _tempoRestante = i.ToString();
+                TempoRestante = i.ToString();
                 await Task.Delay(1000);
             }
         }
 
-        // Resetar a tela quando a sessão terminar
-        _isEmSessao = false;
-        _isNotEmSessao = true;
-        _instrucaoAtual = "Sessão finalizada. Muito bem!";
-        _tempoRestante = "🫁";
-        _textoBotao = "Iniciar";
+        IsEmSessao = false;
+        IsNotEmSessao = true;
+        InstrucaoAtual = "Sessão finalizada. Muito bem!";
+        TempoRestante = "🫁";
+        TextoBotao = "Iniciar";
 
-        if (Shell.Current != null)
+        if (Application.Current?.Windows.Count > 0 && Application.Current.Windows[0].Page != null)
         {
-            await Shell.Current.DisplayAlertAsync("Respiração", "Sessão finalizada. Como você se sente?", "OK");
+            await Application.Current.Windows[0].Page.DisplayAlertAsync("Respiração", "Sessão finalizada.", "OK");
         }
     }
 }
