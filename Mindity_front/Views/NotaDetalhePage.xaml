@@ -8,18 +8,29 @@
 
     <Grid RowDefinitions="Auto, *">
 
+        <!-- Cabeçalho -->
         <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" Padding="24,24,24,16">
             <Button Grid.Column="0" Text="←" BackgroundColor="Transparent" TextColor="#183642" FontSize="24" WidthRequest="48" Command="{Binding VoltarCommand}" />
-            <Label Grid.Column="1" Text="Nota" FontSize="20" FontAttributes="Bold" TextColor="#183642" VerticalOptions="Center" HorizontalOptions="Center" />
-            <Button Grid.Column="2" Text="Salvar" BackgroundColor="#85A98F" TextColor="White" CornerRadius="12" FontAttributes="Bold" />
+            <Label Grid.Column="1" Text="Visualizar Nota" FontSize="20" FontAttributes="Bold" TextColor="#183642" VerticalOptions="Center" HorizontalOptions="Center" />
+            <Button Grid.Column="2" Text="Salvar" Command="{Binding SalvarCommand}" BackgroundColor="#85A98F" TextColor="White" CornerRadius="12" FontAttributes="Bold" />
         </Grid>
 
+        <!-- Corpo da Nota (Campos Editáveis) -->
         <VerticalStackLayout Grid.Row="1" Padding="24" Spacing="16">
             <Label Text="{Binding NotaAtual.DataCriacao, StringFormat='{0:dd/MM/yyyy}'}" FontSize="14" TextColor="#94A3B8" />
 
-            <Entry Text="{Binding NotaAtual.Titulo}" FontSize="24" FontAttributes="Bold" TextColor="#183642" BackgroundColor="Transparent" ClearButtonVisibility="WhileEditing" />
+            <Entry Text="{Binding NotaAtual.Titulo}" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="#183642" 
+                   BackgroundColor="Transparent" 
+                   ClearButtonVisibility="WhileEditing" />
 
-            <Editor Text="{Binding NotaAtual.Conteudo}" FontSize="16" TextColor="#5A717A" BackgroundColor="Transparent" AutoSize="TextChanges" />
+            <Editor Text="{Binding NotaAtual.Conteudo}" 
+                    FontSize="16" 
+                    TextColor="#5A717A" 
+                    BackgroundColor="Transparent" 
+                    AutoSize="TextChanges" />
         </VerticalStackLayout>
 
     </Grid>

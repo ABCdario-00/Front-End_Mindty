@@ -15,6 +15,22 @@ public partial class NotaDetalheViewModel : ObservableObject
     [RelayCommand]
     private async Task VoltarAsync()
     {
-        await Shell.Current.GoToAsync("..");
+        if (Shell.Current != null)
+        {
+            await Shell.Current.GoToAsync("..");
+        }
+    }
+
+    [RelayCommand]
+    private async Task SalvarAsync()
+    {
+        // Aqui, futuramente, entrará a chamada HTTP para a API do seu colega
+        // ex: await _apiService.AtualizarNotaAsync(NotaAtual);
+
+        if (Shell.Current != null)
+        {
+            await Shell.Current.DisplayAlertAsync("Sucesso", "Nota salva com sucesso!", "OK");
+            await Shell.Current.GoToAsync(".."); // Volta para a lista
+        }
     }
 }
