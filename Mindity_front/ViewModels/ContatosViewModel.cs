@@ -1,5 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Microsoft.Maui.Controls;
 using Mindity_front.Models;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
 namespace Mindity_front.ViewModels;
@@ -26,5 +29,28 @@ public partial class ContatosViewModel : ObservableObject
             new Contato { NomeExibicao = "Pedro Augusto", Relacao = "Irmão", IsEmergencia = false },
             new Contato { NomeExibicao = "Roberto Almeida", Relacao = "Pai", IsEmergencia = false }
         };
+
+    }
+
+    [RelayCommand]
+    private async Task AbrirContatoAsync(Contato contatoClicado)
+    {
+        if (contatoClicado == null) return;
+
+        var parametros = new Dictionary<string, object>
+        {
+            { "ContatoSelecionado", contatoClicado }
+        };
+
+        await Shell.Current.GoToAsync(nameof(Views.ContatoDetalhePage), parametros);
+    }
+
+    [RelayCommand]
+    private async Task AdicionarContatoAsync()
+    {
+        if (Shell.Current != null)
+        {
+            await Shell.Current.DisplayAlertAsync("Adicionar", "Abrindo tela de novo contato...", "OK");
+        }
     }
 }
