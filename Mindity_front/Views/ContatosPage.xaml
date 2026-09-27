@@ -1,61 +1,259 @@
- <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:viewmodels="clr-namespace:Mindity_front.ViewModels"
              x:Class="Mindity_front.Views.ContatosPage"
              Title="Contatos"
              BackgroundColor="#F4F7F6">
 
     <Grid>
-        <VerticalStackLayout Padding="24" Spacing="24">
 
-            <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
-                <Label FontAttributes="Bold" FontSize="28" HorizontalOptions="Center" Text="Meus Contatos" TextColor="#183642"/>
-                <Label FontSize="14" HorizontalOptions="Center" Text="Gerencie as pessoas em quem você confia." TextColor="#5A717A"/>
+        <!-- ===================================================== -->
+        <!-- CONTEÚDO PRINCIPAL -->
+        <!-- ===================================================== -->
+
+        <ScrollView>
+
+            <VerticalStackLayout
+                Padding="24"
+                Spacing="24">
+
+                <!-- Cabeçalho -->
+                <VerticalStackLayout
+                    HorizontalOptions="Center"
+                    Spacing="8">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="28"
+                        HorizontalOptions="Center"
+                        Text="Meus Contatos"
+                        TextColor="#183642"/>
+
+                    <Label
+                        FontSize="14"
+                        HorizontalOptions="Center"
+                        Text="Gerencie as pessoas em quem você confia."
+                        TextColor="#5A717A"/>
+
+                </VerticalStackLayout>
+
+
+                <!-- ================================================= -->
+                <!-- CONTATO DE EMERGÊNCIA -->
+                <!-- ================================================= -->
+
+                <Border
+                    BackgroundColor="#FCE8E8"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 16"
+                    StrokeThickness="0">
+
+                    <Border.GestureRecognizers>
+
+                        <TapGestureRecognizer
+                            Command="{Binding AbrirContatoCommand}"
+                            CommandParameter="{Binding ContatoEmergencia}"/>
+
+                    </Border.GestureRecognizers>
+
+                    <Grid
+                        ColumnDefinitions="Auto, *, Auto"
+                        ColumnSpacing="16">
+
+                        <!-- Ícone -->
+                        <Label
+                            Grid.Column="0"
+                            Text="🛡️"
+                            FontSize="32"
+                            VerticalOptions="Center"/>
+
+
+                        <!-- Informações -->
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                Text="Contato de Emergência"
+                                TextColor="#E65C5C"/>
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                Text="{Binding ContatoEmergencia.NomeExibicao}"
+                                TextColor="#183642"/>
+
+                        </VerticalStackLayout>
+
+
+                        <!-- Seta -->
+                        <Label
+                            Grid.Column="2"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            Text="❯"
+                            TextColor="#E65C5C"
+                            VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- ================================================= -->
+                <!-- OUTROS CONTATOS -->
+                <!-- ================================================= -->
+
+                <Grid
+                    ColumnDefinitions="*, Auto"
+                    Margin="0,8,0,0">
+
+                    <Label
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="Outros Contatos"
+                        TextColor="#183642"
+                        VerticalOptions="Center"/>
+
+                    <Button
+                        Grid.Column="1"
+                        BackgroundColor="Transparent"
+                        Command="{Binding AdicionarContatoCommand}"
+                        FontAttributes="Bold"
+                        HeightRequest="32"
+                        Padding="0"
+                        Text="+ Adicionar"
+                        TextColor="#2A5C50"/>
+
+                </Grid>
+
+
+                <!-- ================================================= -->
+                <!-- LISTA DE CONTATOS -->
+                <!-- ================================================= -->
+
+                <CollectionView
+                    ItemsSource="{Binding OutrosContatos}"
+                    Margin="0,0,0,100">
+
+                    <CollectionView.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Border
+                                BackgroundColor="White"
+                                Margin="0,0,0,12"
+                                Padding="16"
+                                StrokeShape="RoundRectangle 16"
+                                StrokeThickness="0">
+
+                                <!--
+                                    Aqui o BindingContext é um Contato,
+                                    por isso buscamos o comando no
+                                    BindingContext da ContentPage.
+                                -->
+                                <Border.GestureRecognizers>
+
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                          Path=BindingContext.AbrirContatoCommand}"
+                                        CommandParameter="{Binding .}"/>
+
+                                </Border.GestureRecognizers>
+
+                                <Grid
+                                    ColumnDefinitions="Auto, *, Auto"
+                                    ColumnSpacing="16">
+
+                                    <Label
+                                        Grid.Column="0"
+                                        FontSize="32"
+                                        Text="👤"
+                                        VerticalOptions="Center"/>
+
+                                    <VerticalStackLayout
+                                        Grid.Column="1"
+                                        VerticalOptions="Center">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="16"
+                                            Text="{Binding NomeExibicao}"
+                                            TextColor="#183642"/>
+
+                                    </VerticalStackLayout>
+
+                                    <Label
+                                        Grid.Column="2"
+                                        FontAttributes="Bold"
+                                        FontSize="24"
+                                        Text="⋮"
+                                        TextColor="#5A717A"
+                                        VerticalOptions="Center"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
             </VerticalStackLayout>
 
-            <Border BackgroundColor="#FCE8E8" Padding="16" StrokeShape="RoundRectangle 16" StrokeThickness="0">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ContatosViewModel}}, Path=AbrirContatoCommand}" CommandParameter="{Binding ContatoEmergencia}"/>
-                </Border.GestureRecognizers>
-                
-                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="16">
-                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                        <Label FontAttributes="Bold" FontSize="12" Text="Contato de Emergência" TextColor="#E65C5C"/>
-                        <Label FontAttributes="Bold" FontSize="18" Text="{Binding ContatoEmergencia.NomeExibicao}" TextColor="#183642"/>
-                    </VerticalStackLayout>
+        </ScrollView>
 
-                    <Label FontAttributes="Bold" FontSize="20" Grid.Column="2" Text="❯" TextColor="#E65C5C" VerticalOptions="Center"/>
-                </Grid>
-            </Border>
 
-            <Grid ColumnDefinitions="*, Auto" Margin="0, 8, 0, 0">
-                <Label FontAttributes="Bold" FontSize="16" Grid.Column="0" Text="Outros Contatos" TextColor="#183642" VerticalOptions="Center"/>
-                <Button BackgroundColor="Transparent" Command="{Binding AdicionarContatoCommand}" FontAttributes="Bold" Grid.Column="1" HeightRequest="32" Padding="0" Text="+ Adicionar" TextColor="#2A5C50"/>
-            </Grid>
+        <!-- ===================================================== -->
+        <!-- CONFIGURAÇÕES -->
+        <!-- ===================================================== -->
 
-            <CollectionView ItemsSource="{Binding OutrosContatos}" Margin="0,0,0,16">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Border BackgroundColor="White" Margin="0,0,0,12" Padding="16" StrokeShape="RoundRectangle 16" StrokeThickness="0">
-                            
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ContatosViewModel}}, Path=AbrirContatoCommand}" CommandParameter="{Binding .}"/>
-                            </Border.GestureRecognizers>
+        <Button
+            Command="{Binding AbrirConfiguracoesCommand}"
+            Text="⚙️"
+            FontSize="24"
+            BackgroundColor="Transparent"
+            HorizontalOptions="End"
+            VerticalOptions="Start"
+            Margin="0,16,16,0"
+            WidthRequest="48"
+            HeightRequest="48"/>
 
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="16">
-                                <Label FontSize="32" Grid.Column="0" Text="👤" VerticalOptions="Center"/>
 
-                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                                    <Label FontAttributes="Bold" FontSize="16" Text="{Binding NomeExibicao}" TextColor="#183642"/>
-                                </VerticalStackLayout>
+        <!-- ===================================================== -->
+        <!-- EMERGÊNCIA -->
+        <!-- ===================================================== -->
 
-                                <Label FontAttributes="Bold" FontSize="24" Grid.Column="2" Text="⋮" TextColor="#5A717A" VerticalOptions="Center"/>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+        <Button
+            Command="{Binding AcionarEmergenciaCommand}"
+            Text="!"
+            FontSize="28"
+            FontAttributes="Bold"
+            TextColor="White"
+            BackgroundColor="#D9534F"
+            CornerRadius="35"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            Margin="0,0,16,16"
+            WidthRequest="70"
+            HeightRequest="70">
 
-        </VerticalStackLayout>
+            <Button.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Offset="0,4"
+                    Opacity="0.2"
+                    Radius="4"/>
+            </Button.Shadow>
+
+        </Button>
+
     </Grid>
+
 </ContentPage>

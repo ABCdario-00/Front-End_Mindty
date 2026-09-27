@@ -1,13 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Maui.Controls;
 using Mindity_front.Models;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
 namespace Mindity_front.ViewModels;
 
-public partial class ContatosViewModel : ObservableObject
+public partial class ContatosViewModel : BaseViewModel
 {
     [ObservableProperty]
     public partial Contato? ContatoEmergencia { get; set; }
@@ -27,23 +25,39 @@ public partial class ContatosViewModel : ObservableObject
 
         OutrosContatos = new ObservableCollection<Contato>
         {
-            new Contato { NomeExibicao = "Pedro Augusto", NomeOriginal = "Pedro Augusto Almeida", CodigoAmizade = "MND-123B", IsEmergencia = false },
-            new Contato { NomeExibicao = "Pai", NomeOriginal = "Roberto Carlos Almeida", CodigoAmizade = "MND-999Z", IsEmergencia = false }
-        };
+            new Contato
+            {
+                NomeExibicao = "Pedro Augusto",
+                NomeOriginal = "Pedro Augusto Almeida",
+                CodigoAmizade = "MND-123B",
+                IsEmergencia = false
+            },
 
+            new Contato
+            {
+                NomeExibicao = "Pai",
+                NomeOriginal = "Roberto Carlos Almeida",
+                CodigoAmizade = "MND-999Z",
+                IsEmergencia = false
+            }
+        };
     }
 
     [RelayCommand]
     private async Task AbrirContatoAsync(Contato contatoClicado)
     {
-        if (contatoClicado == null) return;
+        if (contatoClicado == null)
+            return;
 
         var parametros = new Dictionary<string, object>
         {
             { "ContatoSelecionado", contatoClicado }
         };
 
-        await Shell.Current.GoToAsync(nameof(Views.ContatoDetalhePage), parametros);
+        await Shell.Current.GoToAsync(
+            nameof(Views.ContatoDetalhePage),
+            parametros
+        );
     }
 
     [RelayCommand]
@@ -51,7 +65,11 @@ public partial class ContatosViewModel : ObservableObject
     {
         if (Shell.Current != null)
         {
-            await Shell.Current.DisplayAlertAsync("Adicionar", "Abrindo tela de novo contato...", "OK");
+            await Shell.Current.DisplayAlertAsync(
+                "Adicionar",
+                "Abrindo tela de novo contato...",
+                "OK"
+            );
         }
     }
 }

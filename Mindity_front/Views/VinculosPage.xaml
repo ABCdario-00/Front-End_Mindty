@@ -1,0 +1,65 @@
+ <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Mindity_front.ViewModels"
+             x:Class="Mindity_front.Views.VinculosPage"
+             Title="Vínculos"
+             BackgroundColor="#F4F7F6"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *">
+        
+        <!-- Header com botão de voltar -->
+        <Grid ColumnDefinitions="Auto, *, Auto" Grid.Row="0" Padding="24,24,24,16">
+            <Button BackgroundColor="Transparent" Command="{Binding VoltarCommand}" FontSize="24" Grid.Column="0" Text="←" TextColor="#183642" WidthRequest="48"/>
+            <Label FontAttributes="Bold" FontSize="20" Grid.Column="1" HorizontalOptions="Center" Text="Meus Vínculos" TextColor="#183642" VerticalOptions="Center"/>
+            <BoxView Grid.Column="2" WidthRequest="48" Color="Transparent"/>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24" Spacing="24">
+
+                <!-- Card: Meu Código -->
+                <Border BackgroundColor="#E2F0EB" Padding="24" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                    <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
+                        <Label FontAttributes="Bold" FontSize="14" HorizontalOptions="Center" Text="SEU CÓDIGO DE CONVITE" TextColor="#2A5C50"/>
+                        <Label FontAttributes="Bold" FontSize="36" HorizontalOptions="Center" Text="{Binding MeuCodigo}" TextColor="#183642" CharacterSpacing="2"/>
+                        <Button BackgroundColor="#2A5C50" Command="{Binding CopiarCodigoCommand}" CornerRadius="20" FontAttributes="Bold" HeightRequest="40" Padding="16,0" Text="Copiar Código" TextColor="White"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <BoxView Color="#D0D9D6" HeightRequest="1" HorizontalOptions="Fill"/>
+
+                <!-- Buscar Pessoa -->
+                <VerticalStackLayout Spacing="8">
+                    <Label FontAttributes="Bold" FontSize="18" Text="Vincular Pessoa" TextColor="#183642"/>
+                    <Label FontSize="14" Text="Insira o código de quem você deseja acompanhar." TextColor="#5A717A"/>
+                </VerticalStackLayout>
+
+                <Border BackgroundColor="White" Padding="16,0" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                    <Entry BackgroundColor="Transparent" ClearButtonVisibility="WhileEditing" Placeholder="Ex: MND-1234" Text="{Binding CodigoBusca}" TextColor="#183642" TextTransform="Uppercase"/>
+                </Border>
+
+                <Button BackgroundColor="#85A98F" Command="{Binding BuscarCodigoCommand}" CornerRadius="12" FontAttributes="Bold" HeightRequest="48" Text="Buscar" TextColor="White"/>
+
+                <!-- Resultado da Busca (Visível apenas se encontrado) -->
+                <VerticalStackLayout IsVisible="{Binding IsUsuarioEncontrado}" Spacing="16" Margin="0,8,0,0">
+                    
+                    <Label FontAttributes="Bold" FontSize="16" Text="Usuário Encontrado" TextColor="#183642"/>
+                    
+                    <Border BackgroundColor="#E2F0EB" Padding="16" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                        <Label FontAttributes="Bold" FontSize="16" Text="{Binding UsuarioEncontradoNome}" TextColor="#183642" HorizontalOptions="Center"/>
+                    </Border>
+
+                    <Label FontAttributes="Bold" FontSize="14" Text="Como você quer chamar essa pessoa?" TextColor="#5A717A"/>
+                    <Border BackgroundColor="White" Padding="16,0" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                        <Entry BackgroundColor="Transparent" ClearButtonVisibility="WhileEditing" Placeholder="Ex: Mãe, Cuidador, Dr. Carlos" Text="{Binding RelacaoDefinida}" TextColor="#183642"/>
+                    </Border>
+
+                    <Button BackgroundColor="#2A5C50" Command="{Binding EnviarConviteCommand}" CornerRadius="12" FontAttributes="Bold" HeightRequest="48" Text="Enviar Convite" TextColor="White"/>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

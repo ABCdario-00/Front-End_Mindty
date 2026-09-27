@@ -12,6 +12,7 @@ namespace Mindity_front
             Routing.RegisterRoute(nameof(ConfigPage), typeof(ConfigPage));
             Routing.RegisterRoute(nameof(NotaDetalhePage), typeof(NotaDetalhePage));
             Routing.RegisterRoute(nameof(ContatoDetalhePage), typeof(ContatoDetalhePage));
+            Routing.RegisterRoute(nameof(VinculosPage), typeof(VinculosPage));
         }
     }
 }
