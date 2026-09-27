@@ -1,4 +1,4 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Mindity_front.Views.ContatoDetalhePage"
              Title="Detalhes do Contato"
@@ -6,30 +6,30 @@
              Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto, *">
-
+        
         <Grid ColumnDefinitions="Auto, *, Auto" Grid.Row="0" Padding="24,24,24,16">
             <Button BackgroundColor="Transparent" Command="{Binding VoltarCommand}" FontSize="24" Grid.Column="0" Text="←" TextColor="#183642" WidthRequest="48"/>
-            <Label FontAttributes="Bold" FontSize="20" Grid.Column="1" HorizontalOptions="Center" Text="Contato" TextColor="#183642" VerticalOptions="Center"/>
+            <Label FontAttributes="Bold" FontSize="20" Grid.Column="1" HorizontalOptions="Center" Text="Editar Contato" TextColor="#183642" VerticalOptions="Center"/>
             <Button BackgroundColor="#85A98F" Command="{Binding SalvarCommand}" CornerRadius="12" FontAttributes="Bold" Grid.Column="2" Text="Salvar" TextColor="White"/>
         </Grid>
 
-        <VerticalStackLayout Grid.Row="1" Padding="24" Spacing="20">
+        <VerticalStackLayout Grid.Row="1" Padding="24" Spacing="24">
+            
+            <Border BackgroundColor="#E2F0EB" Padding="24" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                    <Border BackgroundColor="#FFFFFF" HeightRequest="80" HorizontalOptions="Center" StrokeShape="RoundRectangle 40" StrokeThickness="0" WidthRequest="80">
+                        <Label FontSize="32" HorizontalOptions="Center" Text="👤" VerticalOptions="Center"/>
+                    </Border>
+                    <Label FontAttributes="Bold" FontSize="18" HorizontalOptions="Center" Text="{Binding ContatoAtual.NomeOriginal, TargetNullValue='Nome Original'}" TextColor="#183642"/>
+                    <Label FontSize="14" HorizontalOptions="Center" Text="{Binding ContatoAtual.CodigoAmizade, StringFormat='Código: {0}', TargetNullValue='Código: ---'}" TextColor="#2A5C50"/>
+                </VerticalStackLayout>
+            </Border>
 
             <VerticalStackLayout Spacing="8">
-                <Label FontAttributes="Bold" FontSize="14" Text="Nome" TextColor="#5A717A"/>
+                <Label FontAttributes="Bold" FontSize="14" Text="Apelido" TextColor="#5A717A"/>
                 <Entry BackgroundColor="White" ClearButtonVisibility="WhileEditing" Text="{Binding ContatoAtual.NomeExibicao}" TextColor="#183642"/>
             </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="8">
-                <Label FontAttributes="Bold" FontSize="14" Text="Relação" TextColor="#5A717A"/>
-                <Entry BackgroundColor="White" ClearButtonVisibility="WhileEditing" Text="{Binding ContatoAtual.Relacao}" TextColor="#183642"/>
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="8">
-                <Label FontAttributes="Bold" FontSize="14" Text="Telefone" TextColor="#5A717A"/>
-                <Entry BackgroundColor="White" ClearButtonVisibility="WhileEditing" Keyboard="Telephone" Text="{Binding ContatoAtual.Telefone}" TextColor="#183642"/>
-            </VerticalStackLayout>
-
+            
             <Grid ColumnDefinitions="*, Auto" Margin="0,16,0,0">
                 <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
                     <Label FontAttributes="Bold" FontSize="16" Text="Contato de Emergência" TextColor="#183642"/>

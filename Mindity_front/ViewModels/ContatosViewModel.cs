@@ -19,15 +19,16 @@ public partial class ContatosViewModel : ObservableObject
     {
         ContatoEmergencia = new Contato
         {
-            NomeExibicao = "Juliana Silva",
-            Relacao = "Mãe",
+            NomeExibicao = "Mãe",
+            NomeOriginal = "Juliana Silva de Souza",
+            CodigoAmizade = "MND-782A",
             IsEmergencia = true
         };
 
         OutrosContatos = new ObservableCollection<Contato>
         {
-            new Contato { NomeExibicao = "Pedro Augusto", Relacao = "Irmão", IsEmergencia = false },
-            new Contato { NomeExibicao = "Roberto Almeida", Relacao = "Pai", IsEmergencia = false }
+            new Contato { NomeExibicao = "Pedro Augusto", NomeOriginal = "Pedro Augusto Almeida", CodigoAmizade = "MND-123B", IsEmergencia = false },
+            new Contato { NomeExibicao = "Pai", NomeOriginal = "Roberto Carlos Almeida", CodigoAmizade = "MND-999Z", IsEmergencia = false }
         };
 
     }
