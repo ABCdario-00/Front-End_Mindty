@@ -4,3 +4,5 @@
 # Compilação do .NET
 [Bb]in/
 [Oo]bj/
+
+Platforms/Android/google-services.json

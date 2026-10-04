@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mindity_front.Views.LoginPage"
+    Title="Entrar"
+    BackgroundColor="#F4F7F6">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="32"
+            Spacing="20"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Entrar"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#183642"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Use uma conta que já possui e-mail vinculado."
+                TextColor="#5A717A"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"/>
+
+            <Entry
+                x:Name="EmailEntry"
+                Placeholder="E-mail"
+                Keyboard="Email"
+                TextColor="#183642"
+                BackgroundColor="White"/>
+
+            <Entry
+                x:Name="SenhaEntry"
+                Placeholder="Senha"
+                IsPassword="True"
+                TextColor="#183642"
+                BackgroundColor="White"/>
+
+            <Button
+                x:Name="EntrarButton"
+                Text="Entrar"
+                BackgroundColor="#85A98F"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="50"
+                Clicked="Entrar_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

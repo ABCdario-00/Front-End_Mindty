@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mindity_front.Views.FeedbackPage"
+    Title="Feedback"
+    BackgroundColor="#F4F7F6"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*,Auto"
+              Padding="24,24,24,16">
+
+            <Button
+                Text="←"
+                BackgroundColor="Transparent"
+                FontSize="24"
+                TextColor="#183642"
+                Clicked="Voltar_Clicked"
+                WidthRequest="48"/>
+
+            <Label
+                Grid.Column="1"
+                Text="Feedback"
+                FontAttributes="Bold"
+                FontSize="20"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="#183642"/>
+
+            <BoxView Grid.Column="2"
+                     WidthRequest="48"
+                     Color="Transparent"/>
+        </Grid>
+
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="24"
+            Spacing="16">
+
+            <Label
+                Text="Sua opinião ajuda a melhorar o Mindity."
+                FontSize="16"
+                TextColor="#5A717A"/>
+
+            <Editor
+                x:Name="FeedbackEditor"
+                Placeholder="Escreva seu feedback..."
+                HeightRequest="180"
+                BackgroundColor="White"
+                TextColor="#183642"/>
+
+            <Button
+                Text="Enviar feedback"
+                BackgroundColor="#85A98F"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="48"
+                Clicked="Enviar_Clicked"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "243913209853",
+    "project_id": "mindty-1f9b3",
+    "storage_bucket": "mindty-1f9b3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:243913209853:android:c787c973c58495b6cf4b94",
+        "android_client_info": {
+          "package_name": "com.companyname.mindity_front"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB78fL2bL1qzO0xbEVZ7-Z0tMw_kWxFoO4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

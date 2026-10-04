@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mindity_front.Views.EstatisticasPage"
+    Title="Estatísticas"
+    BackgroundColor="#F4F7F6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <Label
+                Text="Estatísticas"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="#183642"/>
+
+            <Label
+                Text="Resumo semanal"
+                FontSize="16"
+                TextColor="#5A717A"/>
+
+            <Border
+                Padding="20"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 16"
+                Stroke="#E0E6E4">
+
+                <VerticalStackLayout>
+                    <Label Text="Respiração"
+                           FontAttributes="Bold"
+                           TextColor="#183642"/>
+
+                    <Label Text="Dados semanais serão exibidos aqui."
+                           TextColor="#5A717A"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Padding="20"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 16"
+                Stroke="#E0E6E4">
+
+                <VerticalStackLayout>
+                    <Label Text="SOS"
+                           FontAttributes="Bold"
+                           TextColor="#183642"/>
+
+                    <Label Text="Uso semanal do botão de emergência."
+                           TextColor="#5A717A"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Padding="20"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 16"
+                Stroke="#E0E6E4">
+
+                <VerticalStackLayout>
+                    <Label Text="Notas"
+                           FontAttributes="Bold"
+                           TextColor="#183642"/>
+
+                    <Label Text="Notas compartilhadas durante a semana."
+                           TextColor="#5A717A"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

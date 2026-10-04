@@ -1,0 +1,294 @@
+﻿using System.Net;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json;
+using Mindity_front.Models;
+
+namespace Mindity_front.Services;
+
+public class ApiService
+{
+    private const string AccessTokenKey = "mindity_access_token";
+    private const string RefreshTokenKey = "mindity_refresh_token";
+
+    private readonly HttpClient _http;
+    private readonly SemaphoreSlim _refreshLock = new(1, 1);
+
+    private static readonly JsonSerializerOptions JsonOptions =
+        new(JsonSerializerDefaults.Web)
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+    public ApiService(HttpClient http)
+    {
+        _http = http;
+    }
+
+    public async Task<AuthResponse> CadastroAsync(CadastroRequest dto)
+    {
+        var resposta = await EnviarSemAuthAsync<AuthResponse>(
+            HttpMethod.Post, "Auth/Cadastro", dto);
+
+        await SalvarSessaoAsync(resposta);
+        return resposta;
+    }
+
+    public async Task<AuthResponse> LoginAsync(LoginRequest dto)
+    {
+        var resposta = await EnviarSemAuthAsync<AuthResponse>(
+            HttpMethod.Post, "Auth/Login", dto);
+
+        await SalvarSessaoAsync(resposta);
+        return resposta;
+    }
+
+    public async Task<bool> TemSessaoAsync()
+    {
+        var refresh = await SecureStorage.Default.GetAsync(RefreshTokenKey);
+        return !string.IsNullOrWhiteSpace(refresh);
+    }
+
+    public async Task LogoutAsync()
+    {
+        var refresh = await SecureStorage.Default.GetAsync(RefreshTokenKey);
+
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(refresh))
+            {
+                await EnviarSemAuthAsync<string?>(
+                    HttpMethod.Post,
+                    "Auth/Logout",
+                    new RefreshRequest { RefreshToken = refresh });
+            }
+        }
+        catch
+        {
+        }
+        finally
+        {
+            LimparSessao();
+        }
+    }
+
+    public Task<T?> GetAsync<T>(string rota)
+        => EnviarAutenticadoAsync<T>(HttpMethod.Get, rota, null);
+
+    public Task<T?> PostAsync<TRequest, T>(
+        string rota,
+        TRequest dto)
+        => EnviarAutenticadoAsync<T>(HttpMethod.Post, rota, dto);
+
+    public Task<T?> PutAsync<TRequest, T>(
+        string rota,
+        TRequest dto)
+        => EnviarAutenticadoAsync<T>(HttpMethod.Put, rota, dto);
+
+    public async Task PostAsync<TRequest>(
+        string rota,
+        TRequest dto)
+    {
+        await EnviarAutenticadoAsync<object>(
+            HttpMethod.Post, rota, dto);
+    }
+
+    public async Task PutAsync<TRequest>(
+        string rota,
+        TRequest dto)
+    {
+        await EnviarAutenticadoAsync<object>(
+            HttpMethod.Put, rota, dto);
+    }
+
+    public async Task DeleteAsync(string rota)
+    {
+        await EnviarAutenticadoAsync<object>(
+            HttpMethod.Delete, rota, null);
+    }
+
+    private async Task<T?> EnviarAutenticadoAsync<T>(
+        HttpMethod metodo,
+        string rota,
+        object? corpo,
+        bool tentarRefresh = true)
+    {
+        var token = await SecureStorage.Default.GetAsync(AccessTokenKey);
+
+        var response = await EnviarBrutoAsync(
+            metodo, rota, corpo, token);
+
+        if (response.StatusCode == HttpStatusCode.Unauthorized &&
+            tentarRefresh)
+        {
+            response.Dispose();
+
+            if (await RenovarTokenAsync())
+            {
+                return await EnviarAutenticadoAsync<T>(
+                    metodo, rota, corpo, false);
+            }
+        }
+
+        return await ProcessarRespostaAsync<T>(response);
+    }
+
+    private async Task<T> EnviarSemAuthAsync<T>(
+        HttpMethod metodo,
+        string rota,
+        object? corpo)
+    {
+        using var response = await EnviarBrutoAsync(
+            metodo, rota, corpo, null);
+
+        var resultado = await ProcessarRespostaAsync<T>(response);
+
+        if (resultado == null)
+            throw new InvalidOperationException(
+                "A API retornou uma resposta vazia.");
+
+        return resultado;
+    }
+
+    private async Task<bool> RenovarTokenAsync()
+    {
+        await _refreshLock.WaitAsync();
+
+        try
+        {
+            var refresh =
+                await SecureStorage.Default.GetAsync(RefreshTokenKey);
+
+            if (string.IsNullOrWhiteSpace(refresh))
+                return false;
+
+            using var response = await EnviarBrutoAsync(
+                HttpMethod.Post,
+                "Auth/Refresh",
+                new RefreshRequest { RefreshToken = refresh },
+                null);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                LimparSessao();
+                return false;
+            }
+
+            var json = await response.Content.ReadAsStringAsync();
+
+            var auth = JsonSerializer.Deserialize<AuthResponse>(
+                json, JsonOptions);
+
+            if (auth == null)
+                return false;
+
+            await SalvarSessaoAsync(auth);
+            return true;
+        }
+        finally
+        {
+            _refreshLock.Release();
+        }
+    }
+
+    private async Task<HttpResponseMessage> EnviarBrutoAsync(
+        HttpMethod metodo,
+        string rota,
+        object? corpo,
+        string? accessToken)
+    {
+        using var request = new HttpRequestMessage(metodo, rota);
+
+        if (!string.IsNullOrWhiteSpace(accessToken))
+        {
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue(
+                    "Bearer", accessToken);
+        }
+
+        if (corpo != null)
+        {
+            var json = JsonSerializer.Serialize(
+                corpo,
+                corpo.GetType(),
+                JsonOptions);
+
+            request.Content = new StringContent(
+                json,
+                Encoding.UTF8,
+                "application/json");
+        }
+
+        return await _http.SendAsync(request);
+    }
+
+    private static async Task<T?> ProcessarRespostaAsync<T>(
+        HttpResponseMessage response)
+    {
+        using (response)
+        {
+            var conteudo =
+                await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                throw new InvalidOperationException(
+                    ObterMensagemErro(
+                        conteudo,
+                        (int)response.StatusCode));
+            }
+
+            if (string.IsNullOrWhiteSpace(conteudo))
+                return default;
+
+            if (typeof(T) == typeof(string))
+            {
+                var texto = conteudo.Trim('"');
+                return (T)(object)texto;
+            }
+
+            return JsonSerializer.Deserialize<T>(
+                conteudo, JsonOptions);
+        }
+    }
+
+    private static string ObterMensagemErro(
+        string conteudo,
+        int statusCode)
+    {
+        if (string.IsNullOrWhiteSpace(conteudo))
+            return $"Erro HTTP {statusCode}.";
+
+        try
+        {
+            var texto =
+                JsonSerializer.Deserialize<string>(conteudo);
+
+            if (!string.IsNullOrWhiteSpace(texto))
+                return texto;
+        }
+        catch
+        {
+        }
+
+        return conteudo;
+    }
+
+    private static async Task SalvarSessaoAsync(
+        AuthResponse auth)
+    {
+        await SecureStorage.Default.SetAsync(
+            AccessTokenKey,
+            auth.AccessToken);
+
+        await SecureStorage.Default.SetAsync(
+            RefreshTokenKey,
+            auth.RefreshToken);
+    }
+
+    public static void LimparSessao()
+    {
+        SecureStorage.Default.Remove(AccessTokenKey);
+        SecureStorage.Default.Remove(RefreshTokenKey);
+    }
+}

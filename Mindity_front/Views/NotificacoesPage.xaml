@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mindity_front.Views.NotificacoesPage"
+    Title="Notificações"
+    BackgroundColor="#F4F7F6"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*,Auto"
+              Padding="24,24,24,16">
+
+            <Button
+                Text="←"
+                FontSize="24"
+                BackgroundColor="Transparent"
+                TextColor="#183642"
+                Clicked="Voltar_Clicked"
+                WidthRequest="48"/>
+
+            <Label
+                Grid.Column="1"
+                Text="Notificações"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="#183642"/>
+
+            <BoxView
+                Grid.Column="2"
+                WidthRequest="48"
+                Color="Transparent"/>
+        </Grid>
+
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="24"
+            Spacing="16">
+
+            <Border
+                BackgroundColor="#E2F0EB"
+                Padding="16"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="Solicitação de vínculo"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        TextColor="#183642"/>
+
+                    <Label
+                        Text="Ana enviou uma solicitação de vínculo."
+                        FontSize="14"
+                        TextColor="#5A717A"/>
+
+                    <Label
+                        Text="Agora"
+                        FontSize="12"
+                        TextColor="#9BAEBC"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                BackgroundColor="White"
+                Padding="16"
+                Stroke="#E0E6E4"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="Emergência Mindity"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        TextColor="#D9534F"/>
+
+                    <Label
+                        Text="Lucas solicitou ajuda."
+                        FontSize="14"
+                        TextColor="#5A717A"/>
+
+                    <Label
+                        Text="Há alguns minutos"
+                        FontSize="12"
+                        TextColor="#9BAEBC"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,66 @@
+using Mindity_front.Models;
+using Mindity_front.Services;
+
+namespace Mindity_front.Views;
+
+public partial class LoginPage : ContentPage
+{
+    private readonly ApiService _apiService;
+
+    public LoginPage(ApiService apiService)
+    {
+        InitializeComponent();
+        _apiService = apiService;
+    }
+
+    private async void Entrar_Clicked(
+        object sender,
+        EventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(EmailEntry.Text) ||
+            string.IsNullOrWhiteSpace(SenhaEntry.Text))
+        {
+            await DisplayAlertAsync(
+                "Login",
+                "Informe e-mail e senha.",
+                "OK");
+            return;
+        }
+
+        EntrarButton.IsEnabled = false;
+
+        try
+        {
+            await _apiService.LoginAsync(
+                new LoginRequest
+                {
+                    Email = EmailEntry.Text.Trim(),
+                    Senha = SenhaEntry.Text
+                });
+
+            var window =
+                Application.Current?.Windows.FirstOrDefault();
+
+            if (window != null)
+                window.Page = new AppShell();
+        }
+        catch (HttpRequestException)
+        {
+            await DisplayAlertAsync(
+                "Conexão",
+                "Não foi possível conectar à API.",
+                "OK");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Login",
+                ex.Message,
+                "OK");
+        }
+        finally
+        {
+            EntrarButton.IsEnabled = true;
+        }
+    }
+}
