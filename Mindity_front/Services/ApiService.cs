@@ -42,6 +42,29 @@ public class ApiService
         await SalvarSessaoAsync(resposta);
         return resposta;
     }
+    public Task<UsuarioAtualResponse?> GetUsuarioAtualAsync()
+    {
+        return GetAsync<UsuarioAtualResponse>("Auth/Me");
+    }
+
+    public async Task VincularEmailAsync(VincularEmailRequest dto)
+    {
+        await PostAsync("Auth/VincularEmail", dto);
+    }
+
+    public Task<PermissoesEstatisticas?> GetPermissoesEstatisticasAsync()
+    {
+        return GetAsync<PermissoesEstatisticas>(
+            "Usuarios/PermissoesEstatisticas");
+    }
+
+    public async Task AtualizarPermissoesEstatisticasAsync(
+        PermissoesEstatisticas dto)
+    {
+        await PutAsync(
+            "Usuarios/PermissoesEstatisticas",
+            dto);
+    }
 
     public async Task<bool> TemSessaoAsync()
     {
@@ -119,12 +142,12 @@ public class ApiService
             metodo, rota, corpo, token);
 
         if (response.StatusCode == HttpStatusCode.Unauthorized &&
-            tentarRefresh)
+        tentarRefresh)
         {
-            response.Dispose();
-
             if (await RenovarTokenAsync())
             {
+                response.Dispose();
+
                 return await EnviarAutenticadoAsync<T>(
                     metodo, rota, corpo, false);
             }
@@ -223,7 +246,7 @@ public class ApiService
     }
 
     private static async Task<T?> ProcessarRespostaAsync<T>(
-        HttpResponseMessage response)
+    HttpResponseMessage response)
     {
         using (response)
         {
@@ -238,6 +261,9 @@ public class ApiService
                         (int)response.StatusCode));
             }
 
+            if (typeof(T) == typeof(object))
+                return default;
+
             if (string.IsNullOrWhiteSpace(conteudo))
                 return default;
 
@@ -248,7 +274,8 @@ public class ApiService
             }
 
             return JsonSerializer.Deserialize<T>(
-                conteudo, JsonOptions);
+                conteudo,
+                JsonOptions);
         }
     }
 
@@ -290,5 +317,11 @@ public class ApiService
     {
         SecureStorage.Default.Remove(AccessTokenKey);
         SecureStorage.Default.Remove(RefreshTokenKey);
+    }
+
+    public async Task DesvincularEmailAsync(
+        DesvincularEmailRequest dto)
+    {
+        await PutAsync("Auth/DesvincularEmail", dto);
     }
 }

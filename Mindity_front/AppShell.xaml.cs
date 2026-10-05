@@ -17,6 +17,7 @@ namespace Mindity_front
             Routing.RegisterRoute(nameof(NotificacoesPage), typeof(NotificacoesPage));
             Routing.RegisterRoute(nameof(FeedbackPage), typeof(FeedbackPage));
             Routing.RegisterRoute(nameof(EstatisticasPage), typeof(EstatisticasPage));
+            Routing.RegisterRoute(nameof(ContaPage), typeof(ContaPage));
         }
     }
 }

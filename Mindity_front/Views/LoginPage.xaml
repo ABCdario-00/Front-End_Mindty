@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -20,7 +21,7 @@
                 HorizontalOptions="Center"/>
 
             <Label
-                Text="Use uma conta que já possui e-mail vinculado."
+                Text="Entre com uma conta que possui e-mail vinculado."
                 TextColor="#5A717A"
                 HorizontalOptions="Center"
                 HorizontalTextAlignment="Center"/>
@@ -29,24 +30,43 @@
                 x:Name="EmailEntry"
                 Placeholder="E-mail"
                 Keyboard="Email"
+                BackgroundColor="White"
                 TextColor="#183642"
-                BackgroundColor="White"/>
+                PlaceholderColor="#7A8D94"/>
 
-            <Entry
-                x:Name="SenhaEntry"
-                Placeholder="Senha"
-                IsPassword="True"
-                TextColor="#183642"
-                BackgroundColor="White"/>
+            <Grid ColumnDefinitions="*,Auto">
+                <Entry
+                    x:Name="SenhaEntry"
+                    Grid.Column="0"
+                    Placeholder="Senha"
+                    IsPassword="True"
+                    BackgroundColor="White"
+                    TextColor="#183642"
+                    PlaceholderColor="#7A8D94"/>
+
+                <Button
+                    Grid.Column="1"
+                    Text="👁"
+                    BackgroundColor="Transparent"
+                    TextColor="#183642"
+                    Clicked="AlternarSenha_Clicked"/>
+            </Grid>
 
             <Button
                 x:Name="EntrarButton"
                 Text="Entrar"
                 BackgroundColor="#85A98F"
                 TextColor="White"
+                FontAttributes="Bold"
                 CornerRadius="12"
                 HeightRequest="50"
                 Clicked="Entrar_Clicked"/>
+
+            <Button
+                Text="Criar uma nova conta"
+                BackgroundColor="Transparent"
+                TextColor="#5A717A"
+                Clicked="CriarConta_Clicked"/>
 
         </VerticalStackLayout>
     </ScrollView>

@@ -5,18 +5,19 @@ namespace Mindity_front;
 
 public partial class App : Application
 {
-    private readonly ApiService _apiService;
+    public static ApiService Api { get; private set; } = null!;
 
     public App(ApiService apiService)
     {
         InitializeComponent();
-        _apiService = apiService;
+
+        Api = apiService;
     }
 
     protected override Window CreateWindow(
         IActivationState? activationState)
     {
         return new Window(
-            new StartupPage(_apiService));
+            new StartupPage(Api));
     }
 }

@@ -35,5 +35,6 @@ public class UsuarioAtualResponse
     public string Genero { get; set; } = string.Empty;
     public string CodCompartilhamento { get; set; } = string.Empty;
     public string? FotoPerfil { get; set; }
+    public string? Email { get; set; }
     public bool EmailVinculado { get; set; }
 }

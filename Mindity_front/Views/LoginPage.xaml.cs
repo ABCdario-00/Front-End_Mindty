@@ -24,6 +24,7 @@ public partial class LoginPage : ContentPage
                 "Login",
                 "Informe e-mail e senha.",
                 "OK");
+
             return;
         }
 
@@ -38,17 +39,19 @@ public partial class LoginPage : ContentPage
                     Senha = SenhaEntry.Text
                 });
 
+            SenhaEntry.Text = string.Empty;
+
             var window =
                 Application.Current?.Windows.FirstOrDefault();
 
             if (window != null)
                 window.Page = new AppShell();
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
             await DisplayAlertAsync(
                 "Conexão",
-                "Não foi possível conectar à API.",
+                $"Não foi possível conectar à API.\n\n{ex.Message}",
                 "OK");
         }
         catch (Exception ex)
@@ -62,5 +65,20 @@ public partial class LoginPage : ContentPage
         {
             EntrarButton.IsEnabled = true;
         }
+    }
+
+    private void AlternarSenha_Clicked(
+        object sender,
+        EventArgs e)
+    {
+        SenhaEntry.IsPassword =
+            !SenhaEntry.IsPassword;
+    }
+
+    private async void CriarConta_Clicked(
+        object sender,
+        EventArgs e)
+    {
+        await Navigation.PopAsync();
     }
 }

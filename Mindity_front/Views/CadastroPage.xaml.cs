@@ -31,6 +31,7 @@ public partial class CadastroPage : ContentPage
                 "Cadastro",
                 "Informe seu nome.",
                 "OK");
+
             return;
         }
 
@@ -40,6 +41,7 @@ public partial class CadastroPage : ContentPage
                 "Cadastro",
                 "Selecione uma opção.",
                 "OK");
+
             return;
         }
 
@@ -60,11 +62,11 @@ public partial class CadastroPage : ContentPage
             if (window != null)
                 window.Page = new AppShell();
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
             await DisplayAlertAsync(
                 "Conexão",
-                "Não foi possível conectar à API.",
+                $"Não foi possível conectar à API.\n\n{ex.Message}",
                 "OK");
         }
         catch (Exception ex)
