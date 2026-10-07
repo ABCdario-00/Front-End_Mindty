@@ -54,30 +54,22 @@ public partial class NotasViewModel : ObservableObject
 
     private async Task CarregarAcompanhadosAsync()
     {
-        var vinculos =
-            await App.Api.GetAcompanhandoAsync()
+        var vinculos = await App.Api.GetAcompanhandoAsync()
             ?? new List<VinculoAceitoResponse>();
-
-        var idSelecionado =
-            AcompanhadoSelecionado?.Id;
+        var idSelecionado = AcompanhadoSelecionado?.Id;
 
         Acompanhados.Clear();
-
         foreach (var vinculo in vinculos)
             Acompanhados.Add(vinculo.Usuario);
 
-        if (idSelecionado != null)
-        {
-            AcompanhadoSelecionado =
-                Acompanhados.FirstOrDefault(u =>
-                    u.Id == idSelecionado);
-        }
+        AcompanhadoSelecionado = idSelecionado.HasValue
+            ? Acompanhados.FirstOrDefault(u => u.Id == idSelecionado.Value)
+            : null;
 
-        if (AcompanhadoSelecionado == null &&
-            Acompanhados.Count > 0)
+        if (Acompanhados.Count == 0)
         {
-            AcompanhadoSelecionado =
-                Acompanhados[0];
+            ExibindoMinhasNotas = true;
+            ExibindoAcompanhado = false;
         }
     }
 

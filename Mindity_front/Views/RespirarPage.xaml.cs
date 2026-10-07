@@ -7,8 +7,18 @@ public partial class RespirarPage : ContentPage
     public RespirarPage()
     {
         InitializeComponent();
+        BindingContext = new RespirarViewModel();
+    }
 
-        BindingContext =
-            new RespirarViewModel();
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await SosCircular.AtualizarEstadoAsync();
+    }
+
+    protected override void OnDisappearing()
+    {
+        SosCircular.CancelarGesto();
+        base.OnDisappearing();
     }
 }

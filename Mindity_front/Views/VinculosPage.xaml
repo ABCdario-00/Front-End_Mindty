@@ -396,7 +396,7 @@
 
                 </VerticalStackLayout>
 
-                <BoxView HeightRequest="40"/>
+                <Grid HeightRequest="40" BackgroundColor="Transparent"/>
 
             </VerticalStackLayout>
 

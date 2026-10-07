@@ -1,68 +1,143 @@
-﻿using Mindity_front.Views;
-using Mindity_front.Services;
+﻿using Mindity_front.Services;
+using Mindity_front.Views;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Networking;
+using System.Diagnostics;
 
-namespace Mindity_front
+namespace Mindity_front;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    private bool _firebaseConfigurado;
+    private bool _carregando;
+    private bool _observandoRede;
+
+    public AppShell()
     {
-        private bool _firebaseConfigurado;
+        InitializeComponent();
 
-        public AppShell()
+        Routing.UnRegisterRoute(nameof(ConfigPage));
+        Routing.UnRegisterRoute(nameof(VinculosPage));
+        Routing.UnRegisterRoute(nameof(NotificacoesPage));
+        Routing.UnRegisterRoute(nameof(ContaPage));
+        Routing.UnRegisterRoute(nameof(EstatisticasPage));
+
+        Routing.RegisterRoute(nameof(NotaDetalhePage), typeof(NotaDetalhePage));
+        Routing.RegisterRoute(nameof(ContatoDetalhePage), typeof(ContatoDetalhePage));
+        Routing.RegisterRoute(nameof(FeedbackPage), typeof(FeedbackPage));
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (!_observandoRede)
         {
-            InitializeComponent();
-
-            // Registra a rota da página de configurações
-            Routing.RegisterRoute(nameof(ConfigPage), typeof(ConfigPage));
-            Routing.RegisterRoute(nameof(NotaDetalhePage), typeof(NotaDetalhePage));
-            Routing.RegisterRoute(nameof(ContatoDetalhePage), typeof(ContatoDetalhePage));
-            Routing.RegisterRoute(nameof(VinculosPage), typeof(VinculosPage));
-
-            Routing.RegisterRoute(nameof(NotificacoesPage), typeof(NotificacoesPage));
-            Routing.RegisterRoute(nameof(FeedbackPage), typeof(FeedbackPage));
-            Routing.RegisterRoute(nameof(EstatisticasPage), typeof(EstatisticasPage));
-            Routing.RegisterRoute(nameof(ContaPage), typeof(ContaPage));
+            Connectivity.Current.ConnectivityChanged += AoMudarConexao;
+            _observandoRede = true;
         }
 
-        protected override async void OnAppearing()
+        try
         {
-            base.OnAppearing();
+            await PermissoesService.SolicitarPermissoesIniciaisAsync();
 
-            await PermissoesService
-                .SolicitarPermissoesIniciaisAsync();
+            // A navegação de notificações não espera o cadastro no Firebase.
+            await NotificacaoNavigationService.PrepararAsync(this);
+            await AtualizarServicosOnlineAsync();
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"[Mindity/AppShell] {ex}");
+        }
+    }
 
-            await AtualizarVisibilidadeEstatisticasAsync();
-
-            if (!_firebaseConfigurado)
-            {
-                _firebaseConfigurado =
-                    await FirebaseInstallationService
-                        .RegistrarDispositivoAsync();
-            }
+    protected override void OnDisappearing()
+    {
+        if (_observandoRede)
+        {
+            Connectivity.Current.ConnectivityChanged -= AoMudarConexao;
+            _observandoRede = false;
         }
 
-        public async Task AtualizarVisibilidadeEstatisticasAsync()
+        base.OnDisappearing();
+    }
+
+    private void AoMudarConexao(
+        object? sender, ConnectivityChangedEventArgs e)
+    {
+        if (e.NetworkAccess != NetworkAccess.Internet &&
+            e.NetworkAccess != NetworkAccess.Local)
+            return;
+
+        MainThread.BeginInvokeOnMainThread(async () =>
         {
             try
             {
-                var acompanhados =
-                    await App.Api.GetAcompanhandoAsync()
-                    ?? new List<Models.VinculoAceitoResponse>();
+                var pagina = Application.Current?
+                    .Windows.FirstOrDefault()?.Page;
 
-                EstatisticasTab.IsVisible =
-                    acompanhados.Count > 0;
+                if (!_observandoRede || pagina != this)
+                    return;
+
+                App.ReavaliarMonitoramentoSOS();
+                await AtualizarServicosOnlineAsync();
             }
-            catch
+            catch (Exception ex)
             {
-                EstatisticasTab.IsVisible =
-                    false;
+                Debug.WriteLine($"[Mindity/Reconexao] {ex}");
+            }
+        });
+    }
+
+    private async Task AtualizarServicosOnlineAsync()
+    {
+        if (_carregando || ConexaoApiHandler.SemRede)
+            return;
+
+        _carregando = true;
+        try
+        {
+            await AtualizarVisibilidadeEstatisticasAsync();
+
+            // Firebase exige acesso à internet; a API de testes pode ser local.
+            if (!_firebaseConfigurado &&
+                Connectivity.Current.NetworkAccess == NetworkAccess.Internet)
+            {
+                _firebaseConfigurado =
+                    await FirebaseInstallationService.RegistrarDispositivoAsync();
             }
         }
-
-        public void DefinirVisibilidadeEstatisticas(
-            bool visivel)
+        catch (Exception ex)
         {
-            EstatisticasTab.IsVisible =
-                visivel;
+            Debug.WriteLine($"[Mindity/ServicosOnline] {ex}");
         }
+        finally
+        {
+            _carregando = false;
+        }
+    }
+
+    public async Task AtualizarVisibilidadeEstatisticasAsync()
+    {
+        if (ConexaoApiHandler.SemRede)
+            return;
+
+        try
+        {
+            var acompanhados = await App.Api.GetAcompanhandoAsync()
+                ?? new List<Models.VinculoAceitoResponse>();
+
+            EstatisticasTab.IsVisible = acompanhados.Count > 0;
+        }
+        catch (Exception ex)
+        {
+            // Mantém a visibilidade atual se não conseguir consultar.
+            Debug.WriteLine($"[Mindity/EstatisticasTab] {ex.Message}");
+        }
+    }
+
+    public void DefinirVisibilidadeEstatisticas(bool visivel)
+    {
+        EstatisticasTab.IsVisible = visivel;
     }
 }

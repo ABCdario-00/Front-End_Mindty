@@ -7,8 +7,6 @@ public partial class ConfigPage : ContentPage
     public ConfigPage()
     {
         InitializeComponent();
-
-        BindingContext =
-            new ConfigViewModel();
+        BindingContext = new ConfigViewModel();
     }
 }

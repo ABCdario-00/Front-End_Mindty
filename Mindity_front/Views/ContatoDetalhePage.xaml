@@ -1,186 +1,102 @@
 <?xml version="1.0" encoding="utf-8" ?>
-
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="Mindity_front.Views.ContatoDetalhePage"
-    BackgroundColor="#F4F7F6"
-    Shell.NavBarIsVisible="False">
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindity_front.Views.ContatoDetalhePage"
+             Title="Editar contato"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8F3">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="../Resources/Styles/TelasPrincipais.xaml" />
+    </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,*">
-
-        <!-- Cabeçalho -->
-        <Grid
-            ColumnDefinitions="Auto,*,Auto"
-            Padding="24,24,24,16">
-
-            <Button
-                Text="←"
-                WidthRequest="48"
-                FontSize="24"
-                BackgroundColor="Transparent"
-                TextColor="#183642"
-                Command="{Binding VoltarCommand}"/>
-
-            <Label
-                Grid.Column="1"
-                Text="Editar Contato"
-                FontSize="20"
-                FontAttributes="Bold"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="#183642"/>
-
-            <Button
-                Grid.Column="2"
-                Text="Salvar"
-                BackgroundColor="#85A98F"
-                TextColor="White"
-                FontAttributes="Bold"
-                CornerRadius="12"
-                Command="{Binding SalvarCommand}"/>
-
+        <Grid Padding="20,20,20,14"
+              ColumnDefinitions="48,*,Auto" ColumnSpacing="10">
+            <Button Text="←" FontSize="23"
+                    WidthRequest="48" HeightRequest="48"
+                    Padding="0" BackgroundColor="#E3F0E8"
+                    Command="{Binding VoltarCommand}"
+                    SemanticProperties.Description="Voltar" />
+            <Label Grid.Column="1" Text="Editar contato"
+                   FontFamily="OpenSansSemibold"
+                   FontSize="20" TextColor="#183642"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="Salvar"
+                    BackgroundColor="#D9EBDF" TextColor="#183642"
+                    Command="{Binding SalvarCommand}" />
         </Grid>
 
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout
-                Padding="24"
-                Spacing="24">
-
-                <!-- Pessoa -->
-                <Border
-                    BackgroundColor="#E2F0EB"
-                    Padding="24"
-                    StrokeShape="RoundRectangle 16"
-                    StrokeThickness="0">
-
-                    <VerticalStackLayout
-                        HorizontalOptions="Center"
-                        Spacing="8">
-
-                        <Border
-                            BackgroundColor="White"
-                            HeightRequest="80"
-                            WidthRequest="80"
-                            StrokeShape="RoundRectangle 40"
-                            StrokeThickness="0">
-
-                            <Label
-                                Text="👤"
-                                FontSize="32"
+            <VerticalStackLayout Padding="20,8,20,28" Spacing="20">
+                <Border Style="{StaticResource Cartao}"
+                        BackgroundColor="#E3EDF6">
+                    <VerticalStackLayout Spacing="12">
+                        <Border WidthRequest="72" HeightRequest="72"
                                 HorizontalOptions="Center"
-                                VerticalOptions="Center"/>
-
+                                BackgroundColor="#FFFEFB"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 36">
+                            <Image Source="ic_contatos.png"
+                                   WidthRequest="36" HeightRequest="36" />
                         </Border>
-
-                        <Label
-                            Text="{Binding ContatoAtual.Nome}"
-                            FontSize="18"
-                            FontAttributes="Bold"
-                            HorizontalOptions="Center"
-                            TextColor="#183642"/>
-
-                        <Label
-                            Text="{Binding ContatoAtual.CodCompartilhamento,
-                                         StringFormat='Código: {0}'}"
-                            FontSize="14"
-                            HorizontalOptions="Center"
-                            TextColor="#2A5C50"/>
-
+                        <Label Text="{Binding ContatoAtual.Nome}"
+                               Style="{StaticResource TituloSecao}"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding ContatoAtual.CodCompartilhamento, StringFormat='Código: {0}'}"
+                               TextColor="#344F53"
+                               FontSize="13"
+                               HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- Apelido -->
-                <VerticalStackLayout Spacing="8">
-
-                    <Label
-                        Text="Apelido"
-                        FontSize="14"
-                        FontAttributes="Bold"
-                        TextColor="#5A717A"/>
-
-                    <Border
-                        BackgroundColor="White"
-                        StrokeShape="RoundRectangle 12"
-                        StrokeThickness="0"
-                        Padding="12,4">
-
-                        <Entry
-                            Text="{Binding ContatoAtual.Apelido}"
-                            Placeholder="Como você deseja chamar esta pessoa?"
-                            MaxLength="30"
-                            ClearButtonVisibility="WhileEditing"
-                            BackgroundColor="Transparent"
-                            TextColor="#183642"
-                            PlaceholderColor="#7A8D94"/>
-
-                    </Border>
-
-                    <Label
-                        Text="O apelido é visível apenas para você."
-                        FontSize="11"
-                        TextColor="#5A717A"/>
-
-                </VerticalStackLayout>
-
-                <!-- Emergência -->
-                <Grid
-                    ColumnDefinitions="*,Auto"
-                    Margin="0,8">
-
-                    <VerticalStackLayout>
-                        <Label
-                            Text="Contato de Emergência"
-                            FontSize="16"
-                            FontAttributes="Bold"
-                            TextColor="#183642"/>
-
-                        <Label
-                            Text="Esta pessoa receberá seus alertas de emergência."
-                            FontSize="12"
-                            TextColor="#5A717A"/>
+                <Border Style="{StaticResource Cartao}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Como você chama essa pessoa?"
+                               Style="{StaticResource TituloSecao}" />
+                        <Border BackgroundColor="#F1F6F2"
+                                Stroke="#D4DED7"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12,4">
+                            <Entry Text="{Binding ContatoAtual.Apelido}"
+                                   Placeholder="Apelido"
+                                   MaxLength="30"
+                                   ClearButtonVisibility="WhileEditing"
+                                   BackgroundColor="Transparent"
+                                   TextColor="#183642"
+                                   PlaceholderColor="#344F53" />
+                        </Border>
+                        <Label Text="O apelido é visível apenas para você."
+                               Style="{StaticResource TextoSecundario}" />
                     </VerticalStackLayout>
+                </Border>
 
-                    <Switch
-                        Grid.Column="1"
-                        IsToggled="{Binding ContatoAtual.IsEmergencia}"
-                        OnColor="#D9534F"
-                        VerticalOptions="Center"/>
+                <Border Style="{StaticResource Cartao}"
+                        BackgroundColor="#FBE9E6" Stroke="#EFCFCA">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="7">
+                            <Label Text="Contato de emergência"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="16" TextColor="#183642" />
+                            <Label Text="Esta pessoa receberá os pedidos de ajuda que você enviar pelo SOS."
+                                   Style="{StaticResource TextoSecundario}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding ContatoAtual.IsEmergencia}"
+                                OnColor="#C34F50"
+                                ThumbColor="#FFFFFF"
+                                VerticalOptions="Center" />
+                    </Grid>
+                </Border>
 
-                </Grid>
+                <Label Text="Toque em Salvar para aplicar as alterações."
+                       Style="{StaticResource TextoSecundario}"
+                       HorizontalTextAlignment="Center" />
 
-                <BoxView
-                    HeightRequest="1"
-                    Color="#D0D9D6"
-                    Margin="0,12"/>
-
-                <Button
-                    Text="Remover contato"
-                    BackgroundColor="Transparent"
-                    TextColor="#B44848"
-                    FontAttributes="Bold"
-                    Command="{Binding ExcluirCommand}"/>
-
-                <BoxView HeightRequest="80"/>
-
+                <Button Text="Remover contato"
+                        BackgroundColor="#FBE9E6"
+                        TextColor="#8B3437"
+                        Command="{Binding ExcluirCommand}" />
             </VerticalStackLayout>
         </ScrollView>
-
-        <!-- SOS continua placeholder -->
-        <Button
-            Grid.RowSpan="2"
-            Command="{Binding AcionarEmergenciaCommand}"
-            Text="!"
-            FontSize="28"
-            FontAttributes="Bold"
-            TextColor="White"
-            BackgroundColor="#D9534F"
-            CornerRadius="35"
-            HorizontalOptions="End"
-            VerticalOptions="End"
-            Margin="0,0,16,16"
-            WidthRequest="70"
-            HeightRequest="70"/>
-
     </Grid>
 </ContentPage>

@@ -29,8 +29,8 @@ public class ApiService
     {
         var resposta = await EnviarSemAuthAsync<AuthResponse>(
             HttpMethod.Post, "Auth/Cadastro", dto);
-
         await SalvarSessaoAsync(resposta);
+        App.ReavaliarMonitoramentoSOS();
         return resposta;
     }
 
@@ -38,10 +38,34 @@ public class ApiService
     {
         var resposta = await EnviarSemAuthAsync<AuthResponse>(
             HttpMethod.Post, "Auth/Login", dto);
-
         await SalvarSessaoAsync(resposta);
+        App.ReavaliarMonitoramentoSOS();
         return resposta;
     }
+
+    public static void LimparSessao()
+    {
+        SecureStorage.Default.Remove(AccessTokenKey);
+        SecureStorage.Default.Remove(RefreshTokenKey);
+        App.ReavaliarMonitoramentoSOS();
+    }
+
+    public async Task<AcionarEmergenciaResponse?> AcionarEmergenciaAsync(
+        AcionarEmergenciaRequest dto)
+    {
+        var resposta = await PostAsync<
+            AcionarEmergenciaRequest, AcionarEmergenciaResponse>(
+            "Emergencias/Acionar", dto);
+        App.ReavaliarMonitoramentoSOS();
+        return resposta;
+    }
+
+    public async Task EncerrarEmergenciaAsync(int emergenciaId)
+    {
+        await PutAsync($"Emergencias/{emergenciaId}/Encerrar", new { });
+        App.ReavaliarMonitoramentoSOS();
+    }
+
     public Task<UsuarioAtualResponse?> GetUsuarioAtualAsync()
     {
         return GetAsync<UsuarioAtualResponse>("Auth/Me");
@@ -128,6 +152,42 @@ public class ApiService
     {
         await EnviarAutenticadoAsync<object>(
             HttpMethod.Delete, rota, null);
+    }
+
+    private async Task<T?> GetOpcional404Async<T>(
+    string rota,
+    bool tentarRefresh = true)
+    {
+        var token = await SecureStorage.Default.GetAsync(
+            AccessTokenKey);
+
+        var response = await EnviarBrutoAsync(
+            HttpMethod.Get,
+            rota,
+            null,
+            token);
+
+        if (response.StatusCode == HttpStatusCode.Unauthorized &&
+            tentarRefresh)
+        {
+            if (await RenovarTokenAsync())
+            {
+                response.Dispose();
+
+                return await GetOpcional404Async<T>(
+                    rota,
+                    false);
+            }
+        }
+
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            response.Dispose();
+            return default;
+        }
+
+        return await ProcessarRespostaAsync<T>(
+            response);
     }
 
     private async Task<T?> EnviarAutenticadoAsync<T>(
@@ -311,12 +371,6 @@ public class ApiService
         await SecureStorage.Default.SetAsync(
             RefreshTokenKey,
             auth.RefreshToken);
-    }
-
-    public static void LimparSessao()
-    {
-        SecureStorage.Default.Remove(AccessTokenKey);
-        SecureStorage.Default.Remove(RefreshTokenKey);
     }
 
     public async Task DesvincularEmailAsync(
@@ -528,11 +582,29 @@ public class ApiService
             new { });
     }
 
-    public async Task AcionarEmergenciaAsync(
-    AcionarEmergenciaRequest dto)
+    public Task<EmergenciaResponse?>
+        GetMinhaEmergenciaAtivaAsync()
     {
-        await PostAsync(
-            "Emergencias/Acionar",
-            dto);
+        return GetOpcional404Async<EmergenciaResponse>(
+            "Emergencias/MinhaAtiva");
+    }
+
+    public Task<EmergenciaDetalheResponse?>
+    GetEmergenciaAsync(int emergenciaId)
+    {
+        return GetAsync<EmergenciaDetalheResponse>(
+            $"Emergencias/{emergenciaId}");
+    }
+
+    public async Task AtualizarLocalizacaoEmergenciaAsync(
+    int emergenciaId, decimal latitude, decimal longitude)
+    {
+        await PutAsync(
+            $"Emergencias/{emergenciaId}/Localizacao",
+            new
+            {
+                Latitude = latitude,
+                Longitude = longitude
+            });
     }
 }

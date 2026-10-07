@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindity_front.Views.EmergenciaPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FDF6ED">
+    <Grid RowDefinitions="Auto,*" Padding="20">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto"
+              Margin="0,10,0,20">
+            <Button Text="←" FontSize="24"
+                    BackgroundColor="Transparent" TextColor="#183642"
+                    Command="{Binding VoltarCommand}" />
+            <Label Grid.Column="1" Text="Emergência"
+                   HorizontalOptions="Center" VerticalOptions="Center"
+                   FontSize="24" FontAttributes="Bold" TextColor="#183642" />
+            <Button Grid.Column="2" Text="↻" FontSize="22"
+                    BackgroundColor="Transparent" TextColor="#183642"
+                    Command="{Binding AtualizarCommand}" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="18">
+                <Border Padding="20" BackgroundColor="#FCE4E4"
+                        Stroke="#E8A0A0" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 20">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="SOS" FontSize="32" FontAttributes="Bold"
+                               TextColor="#B84242" HorizontalOptions="Center" />
+                        <Label Text="{Binding NomeUsuario}" FontSize="24"
+                               FontAttributes="Bold" HorizontalOptions="Center"
+                               TextColor="#183642" />
+                        <Label Text="solicitou ajuda." FontSize="16"
+                               HorizontalOptions="Center" TextColor="#5A717A" />
+                        <Label Text="{Binding Status}" FontSize="16"
+                               FontAttributes="Bold" HorizontalOptions="Center"
+                               TextColor="#B84242" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="18" BackgroundColor="White"
+                        Stroke="#D0D9D6" StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Horário do acionamento"
+                               FontAttributes="Bold" TextColor="#183642" />
+                        <Label Text="{Binding Horario}" TextColor="#5A717A" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="18" BackgroundColor="White"
+                        Stroke="#D0D9D6" StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Última localização"
+                               FontAttributes="Bold" TextColor="#183642" />
+                        <Label Text="{Binding Localizacao}" TextColor="#5A717A" />
+                        <Label Text="{Binding UltimaAtualizacao}"
+                               FontSize="12" TextColor="#7A8D94" />
+                        <Button Text="Abrir no Maps"
+                                Command="{Binding AbrirMapsCommand}"
+                                IsVisible="{Binding TemLocalizacao}"
+                                BackgroundColor="#85A98F" TextColor="White"
+                                CornerRadius="14" HeightRequest="50" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <ActivityIndicator IsRunning="{Binding IsCarregando}"
+                                   IsVisible="{Binding IsCarregando}"
+                                   Color="#85A98F" HeightRequest="24" />
+
+                <Label Text="{Binding MensagemAtualizacao}"
+                       FontSize="12" TextColor="#5A717A"
+                       HorizontalTextAlignment="Center" />
+
+                <Label Text="Use as informações acima para entrar em contato ou chegar até a pessoa que solicitou ajuda."
+                       FontSize="13" TextColor="#5A717A"
+                       HorizontalTextAlignment="Center" Margin="10" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

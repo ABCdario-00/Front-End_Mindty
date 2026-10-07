@@ -1,349 +1,147 @@
 <?xml version="1.0" encoding="utf-8" ?>
-
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="Mindity_front.Views.ConfigPage"
-    Title="Configurações"
-    BackgroundColor="#F4F7F6"
-    Shell.NavBarIsVisible="False">
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindity_front.Views.ConfigPage"
+             Title="Configurações"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F4F7F6">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="../Resources/Styles/TelasPrincipais.xaml" />
+    </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,*">
-
-        <!-- CABEÇALHO -->
-        <Grid
-            Grid.Row="0"
-            ColumnDefinitions="*,Auto"
-            Padding="24,24,20,16">
-
-            <VerticalStackLayout
-                Grid.Column="0"
-                VerticalOptions="Center"
-                Spacing="2">
-
-                <Label
-                    Text="Configurações"
-                    FontSize="24"
-                    FontAttributes="Bold"
-                    TextColor="#183642"/>
-
-                <Label
-                    Text="Gerencie sua conta e seus vínculos."
-                    FontSize="12"
-                    TextColor="#5A717A"/>
-
+        <Grid Padding="24,24,20,16"
+              ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <VerticalStackLayout Spacing="5" VerticalOptions="Center">
+                <Label Text="Configurações"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="23" TextColor="#183642" />
+                <Label Text="Gerencie sua conta e seus vínculos."
+                       FontSize="12" TextColor="#536A68" />
             </VerticalStackLayout>
 
-            <!-- CONTROLES SUPERIORES -->
-            <HorizontalStackLayout
-                Grid.Column="1"
-                Spacing="6"
-                VerticalOptions="Center">
-
-                <!-- CAIXA DE ENTRADA -->
-                <Button
-                    Text="📨"
-                    FontSize="20"
-                    WidthRequest="48"
-                    HeightRequest="48"
-                    Padding="0"
-                    CornerRadius="24"
-                    BackgroundColor="White"
-                    TextColor="#183642"
-                    Command="{Binding AbrirCaixaEntradaCommand}"/>
-
-                <!-- FECHAR -->
-                <Button
-                    Text="✕"
-                    FontSize="20"
-                    WidthRequest="48"
-                    HeightRequest="48"
-                    Padding="0"
-                    CornerRadius="24"
-                    BackgroundColor="White"
-                    TextColor="#183642"
-                    Command="{Binding VoltarCommand}"/>
-
-            </HorizontalStackLayout>
-
+            <Button Grid.Column="1" Text="×"
+                    WidthRequest="48" HeightRequest="48"
+                    Padding="0" FontSize="26" CornerRadius="24"
+                    BackgroundColor="White" TextColor="#183642"
+                    Command="{Binding VoltarCommand}"
+                    SemanticProperties.Description="Fechar configurações" />
         </Grid>
 
-        <!-- CONTEÚDO -->
         <ScrollView Grid.Row="1">
-
-            <VerticalStackLayout
-                Padding="24"
-                Spacing="18">
-
-                <!-- CONTA -->
-                <Border
-                    BackgroundColor="White"
-                    Stroke="#D0D9D6"
-                    StrokeThickness="1"
-                    StrokeShape="RoundRectangle 16"
-                    Padding="18">
-
+            <VerticalStackLayout Padding="24,12,24,28" Spacing="16">
+                <Border BackgroundColor="White" Stroke="#CEDAD5"
+                        StrokeShape="RoundRectangle 18"
+                        StrokeThickness="1" Padding="16">
                     <Border.GestureRecognizers>
-
-                        <TapGestureRecognizer
-                            Command="{Binding AbrirContaCommand}"/>
-
+                        <TapGestureRecognizer Command="{Binding AbrirContaCommand}" />
                     </Border.GestureRecognizers>
-
-                    <Grid
-                        ColumnDefinitions="Auto,*,Auto"
-                        ColumnSpacing="14">
-
-                        <Border
-                            WidthRequest="48"
-                            HeightRequest="48"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 24"
-                            BackgroundColor="#E2F0EB">
-
-                            <Label
-                                Text="👤"
-                                FontSize="22"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center"/>
-
+                    <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="14">
+                        <Border WidthRequest="48" HeightRequest="48"
+                                BackgroundColor="#D9EBDF" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 24"
+                                VerticalOptions="Center">
+                            <Label Text="👤" FontSize="24"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
                         </Border>
-
-                        <VerticalStackLayout
-                            Grid.Column="1"
-                            VerticalOptions="Center"
-                            Spacing="3">
-
-                            <Label
-                                Text="Minha Conta"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="#183642"/>
-
-                            <Label
-                                Text="Dados, permissões e acesso à conta"
-                                FontSize="12"
-                                TextColor="#5A717A"/>
-
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center" Spacing="4">
+                            <Label Text="Minha conta" FontSize="17"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183642" />
+                            <Label Text="Dados, permissões e acesso à conta."
+                                   FontSize="12" TextColor="#536A68" />
                         </VerticalStackLayout>
-
-                        <Label
-                            Grid.Column="2"
-                            Text="›"
-                            FontSize="28"
-                            TextColor="#85A98F"
-                            VerticalOptions="Center"/>
-
+                        <Label Grid.Column="2" Text="›" FontSize="28"
+                               TextColor="#3E6C5A" VerticalOptions="Center" />
                     </Grid>
-
                 </Border>
 
-                <!-- VÍNCULOS -->
-                <Border
-                    BackgroundColor="White"
-                    Stroke="#D0D9D6"
-                    StrokeThickness="1"
-                    StrokeShape="RoundRectangle 16"
-                    Padding="18">
-
+                <Border BackgroundColor="White" Stroke="#CEDAD5"
+                        StrokeShape="RoundRectangle 18"
+                        StrokeThickness="1" Padding="16">
                     <Border.GestureRecognizers>
-
-                        <TapGestureRecognizer
-                            Command="{Binding AbrirVinculosCommand}"/>
-
+                        <TapGestureRecognizer Command="{Binding AbrirVinculosCommand}" />
                     </Border.GestureRecognizers>
-
-                    <Grid
-                        ColumnDefinitions="Auto,*,Auto"
-                        ColumnSpacing="14">
-
-                        <Border
-                            WidthRequest="48"
-                            HeightRequest="48"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 24"
-                            BackgroundColor="#E8E8F5">
-
-                            <Label
-                                Text="🔗"
-                                FontSize="22"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center"/>
-
+                    <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="14">
+                        <Border WidthRequest="48" HeightRequest="48"
+                                BackgroundColor="#DED8EF" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 24"
+                                VerticalOptions="Center">
+                            <Label Text="🔗" FontSize="24"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
                         </Border>
-
-                        <VerticalStackLayout
-                            Grid.Column="1"
-                            VerticalOptions="Center"
-                            Spacing="3">
-
-                            <Label
-                                Text="Meus Vínculos"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="#183642"/>
-
-                            <Label
-                                Text="Gerenciar acompanhantes e acompanhados"
-                                FontSize="12"
-                                TextColor="#5A717A"/>
-
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center" Spacing="4">
+                            <Label Text="Meus vínculos" FontSize="17"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183642" />
+                            <Label Text="Gerenciar acompanhantes e acompanhados."
+                                   FontSize="12" TextColor="#536A68" />
                         </VerticalStackLayout>
-
-                        <Label
-                            Grid.Column="2"
-                            Text="›"
-                            FontSize="28"
-                            TextColor="#85A98F"
-                            VerticalOptions="Center"/>
-
+                        <Label Grid.Column="2" Text="›" FontSize="28"
+                               TextColor="#3E6C5A" VerticalOptions="Center" />
                     </Grid>
-
                 </Border>
 
-                <!-- CAIXA DE ENTRADA -->
-                <Border
-                    BackgroundColor="White"
-                    Stroke="#D0D9D6"
-                    StrokeThickness="1"
-                    StrokeShape="RoundRectangle 16"
-                    Padding="18">
-
+                <Border BackgroundColor="White" Stroke="#CEDAD5"
+                        StrokeShape="RoundRectangle 18"
+                        StrokeThickness="1" Padding="16">
                     <Border.GestureRecognizers>
-
-                        <TapGestureRecognizer
-                            Command="{Binding AbrirCaixaEntradaCommand}"/>
-
+                        <TapGestureRecognizer Command="{Binding AbrirCaixaEntradaCommand}" />
                     </Border.GestureRecognizers>
-
-                    <Grid
-                        ColumnDefinitions="Auto,*,Auto"
-                        ColumnSpacing="14">
-
-                        <Border
-                            WidthRequest="48"
-                            HeightRequest="48"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 24"
-                            BackgroundColor="#E3EBF4">
-
-                            <Label
-                                Text="📨"
-                                FontSize="22"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center"/>
-
+                    <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="14">
+                        <Border WidthRequest="48" HeightRequest="48"
+                                BackgroundColor="#D5E5F0" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 24"
+                                VerticalOptions="Center">
+                            <Label Text="📨" FontSize="24"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
                         </Border>
-
-                        <VerticalStackLayout
-                            Grid.Column="1"
-                            VerticalOptions="Center"
-                            Spacing="3">
-
-                            <Label
-                                Text="Caixa de entrada"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="#183642"/>
-
-                            <Label
-                                Text="Solicitações, avisos e notificações"
-                                FontSize="12"
-                                TextColor="#5A717A"/>
-
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center" Spacing="4">
+                            <Label Text="Caixa de entrada" FontSize="17"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183642" />
+                            <Label Text="Solicitações, avisos e notificações."
+                                   FontSize="12" TextColor="#536A68" />
                         </VerticalStackLayout>
-
-                        <Label
-                            Grid.Column="2"
-                            Text="›"
-                            FontSize="28"
-                            TextColor="#85A98F"
-                            VerticalOptions="Center"/>
-
+                        <Label Grid.Column="2" Text="›" FontSize="28"
+                               TextColor="#3E6C5A" VerticalOptions="Center" />
                     </Grid>
-
                 </Border>
 
-                <!-- SOBRE -->
-                <Border
-                    BackgroundColor="White"
-                    Stroke="#D0D9D6"
-                    StrokeThickness="1"
-                    StrokeShape="RoundRectangle 16"
-                    Padding="18">
-
+                <Border BackgroundColor="White" Stroke="#CEDAD5"
+                        StrokeShape="RoundRectangle 18"
+                        StrokeThickness="1" Padding="16">
                     <Border.GestureRecognizers>
-
-                        <TapGestureRecognizer
-                            Command="{Binding AbrirSobreAppCommand}"/>
-
+                        <TapGestureRecognizer Command="{Binding AbrirSobreAppCommand}" />
                     </Border.GestureRecognizers>
-
-                    <Grid
-                        ColumnDefinitions="Auto,*,Auto"
-                        ColumnSpacing="14">
-
-                        <Border
-                            WidthRequest="48"
-                            HeightRequest="48"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 24"
-                            BackgroundColor="#F2EEE4">
-
-                            <Label
-                                Text="ⓘ"
-                                FontSize="22"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center"
-                                TextColor="#183642"/>
-
+                    <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="14">
+                        <Border WidthRequest="48" HeightRequest="48"
+                                BackgroundColor="#EDE3CC" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 24"
+                                VerticalOptions="Center">
+                            <Label Text="ⓘ" FontSize="27" TextColor="#66552F"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
                         </Border>
-
-                        <VerticalStackLayout
-                            Grid.Column="1"
-                            VerticalOptions="Center"
-                            Spacing="3">
-
-                            <Label
-                                Text="Sobre o app"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="#183642"/>
-
-                            <Label
-                                Text="Informações sobre o Mindity"
-                                FontSize="12"
-                                TextColor="#5A717A"/>
-
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center" Spacing="4">
+                            <Label Text="Sobre o app" FontSize="17"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183642" />
+                            <Label Text="Informações sobre o Mindity."
+                                   FontSize="12" TextColor="#536A68" />
                         </VerticalStackLayout>
-
-                        <Label
-                            Grid.Column="2"
-                            Text="›"
-                            FontSize="28"
-                            TextColor="#85A98F"
-                            VerticalOptions="Center"/>
-
+                        <Label Grid.Column="2" Text="›" FontSize="28"
+                               TextColor="#3E6C5A" VerticalOptions="Center" />
                     </Grid>
-
                 </Border>
-
-                <Button
-                    Text="🔥 Testar push Firebase"
-                    BackgroundColor="#E2F0EB"
-                    TextColor="#183642"
-                    FontAttributes="Bold"
-                    CornerRadius="12"
-                    Command="{Binding TestarPushCommand}"/>
-
-                <BoxView
-                    HeightRequest="30"
-                    Color="Transparent"/>
-
             </VerticalStackLayout>
-
         </ScrollView>
-
     </Grid>
-
 </ContentPage>

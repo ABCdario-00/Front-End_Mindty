@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Mindity_front.ViewModels;
 
 namespace Mindity_front.Views;
@@ -10,17 +11,22 @@ public partial class NotificacoesPage : ContentPage
     {
         InitializeComponent();
 
-        _viewModel =
-            new NotificacoesViewModel();
-
-        BindingContext =
-            _viewModel;
+        _viewModel = new NotificacoesViewModel();
+        BindingContext = _viewModel;
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
 
-        await _viewModel.CarregarAsync();
+        try
+        {
+            await _viewModel.CarregarAsync();
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(
+                $"[Mindity/NotificacoesPage] {ex}");
+        }
     }
 }

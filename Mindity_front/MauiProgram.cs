@@ -13,27 +13,28 @@ public static class MauiProgram
             .UseMauiApp<App>()
             .ConfigureFonts(fonts =>
             {
-                fonts.AddFont(
-                    "OpenSans-Regular.ttf",
-                    "OpenSansRegular");
-
-                fonts.AddFont(
-                    "OpenSans-Semibold.ttf",
-                    "OpenSansSemibold");
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
+#if DEBUG
 #if ANDROID
         const string apiUrl = "http://127.0.0.1:5026/";
 #else
         const string apiUrl = "http://localhost:5026/";
 #endif
+#else
+        const string apiUrl =
+            "https://apimindty-b6dph6gufsa9aqej.brazilsouth-01.azurewebsites.net/";
+#endif
 
-        builder.Services.AddSingleton(new HttpClient
+        builder.Services.AddSingleton(new HttpClient(new ConexaoApiHandler())
         {
             BaseAddress = new Uri(apiUrl),
-            Timeout = TimeSpan.FromSeconds(30)
-        });
 
+            // O ConexaoApiHandler controla o prazo de cada requisição.
+            Timeout = System.Threading.Timeout.InfiniteTimeSpan
+        });
         builder.Services.AddSingleton<ApiService>();
 
 #if DEBUG
