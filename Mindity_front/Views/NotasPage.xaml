@@ -1,13 +1,15 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Mindity_front.Views.NotasPage"
-             Title="Notas"
-             BackgroundColor="#FDF6ED"
-             Shell.NavBarIsVisible="False">
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mindity_front.Views.NotasPage"
+    Title="Notas"
+    BackgroundColor="#FDF6ED"
+    Shell.NavBarIsVisible="False">
 
     <Grid>
 
-        <!-- Conteúdo da tela -->
         <ScrollView>
 
             <VerticalStackLayout
@@ -16,24 +18,19 @@
 
                 <!-- Título -->
                 <Label
-                    FontAttributes="Bold"
-                    FontSize="28"
-                    HorizontalOptions="Center"
                     Text="Notas"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
                     TextColor="#183642"
                     Margin="0,16,0,0"/>
 
-
-                <!-- ================================================= -->
-                <!-- ABAS -->
-                <!-- ================================================= -->
-
+                <!-- Abas -->
                 <Grid
-                    ColumnDefinitions="*, *"
+                    ColumnDefinitions="*,*"
                     ColumnSpacing="12"
                     Margin="0,8,0,0">
 
-                    <!-- MINHAS NOTAS -->
                     <Border
                         Grid.Column="0"
                         BackgroundColor="#E2F0EB"
@@ -42,34 +39,27 @@
                         Padding="12">
 
                         <Border.GestureRecognizers>
-
                             <TapGestureRecognizer
                                 Command="{Binding MostrarMinhasNotasCommand}"/>
-
                         </Border.GestureRecognizers>
 
                         <HorizontalStackLayout
-                            Spacing="8"
-                            VerticalOptions="Center"
-                            HorizontalOptions="Center">
+                            HorizontalOptions="Center"
+                            Spacing="8">
 
                             <Label
                                 Text="👤"
-                                FontSize="16"
-                                VerticalOptions="Center"/>
+                                FontSize="16"/>
 
                             <Label
                                 Text="Minhas notas"
                                 FontAttributes="Bold"
-                                TextColor="#2A5C50"
-                                VerticalOptions="Center"/>
+                                TextColor="#2A5C50"/>
 
                         </HorizontalStackLayout>
 
                     </Border>
 
-
-                    <!-- DO ACOMPANHADO -->
                     <Border
                         Grid.Column="1"
                         BackgroundColor="#E8E8F5"
@@ -78,27 +68,22 @@
                         Padding="12">
 
                         <Border.GestureRecognizers>
-
                             <TapGestureRecognizer
                                 Command="{Binding MostrarNotasDoAcompanhadoCommand}"/>
-
                         </Border.GestureRecognizers>
 
                         <HorizontalStackLayout
-                            Spacing="8"
-                            VerticalOptions="Center"
-                            HorizontalOptions="Center">
+                            HorizontalOptions="Center"
+                            Spacing="8">
 
                             <Label
                                 Text="👥"
-                                FontSize="16"
-                                VerticalOptions="Center"/>
+                                FontSize="16"/>
 
                             <Label
                                 Text="Do acompanhado"
                                 FontAttributes="Bold"
-                                TextColor="#6A6DBB"
-                                VerticalOptions="Center"/>
+                                TextColor="#6A6DBB"/>
 
                         </HorizontalStackLayout>
 
@@ -106,75 +91,94 @@
 
                 </Grid>
 
-
-                <!-- ================================================= -->
-                <!-- SELETOR DO ACOMPANHADO -->
-                <!-- ================================================= -->
-
-                <Grid
+                <!-- Acompanhado -->
+                <VerticalStackLayout
                     IsVisible="{Binding ExibindoAcompanhado}"
-                    ColumnDefinitions="*, Auto"
-                    Margin="0,8,0,0">
+                    Spacing="8">
 
-                    <VerticalStackLayout
-                        Grid.Column="0"
-                        Spacing="4">
+                    <Label
+                        Text="Selecione o acompanhado"
+                        FontSize="12"
+                        TextColor="#5A717A"/>
 
-                        <Label
-                            Text="Selecione o acompanhado:"
-                            FontSize="12"
-                            TextColor="#5A717A"/>
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#D0D9D6"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="8,4">
 
-                        <Border
-                            BackgroundColor="White"
-                            StrokeShape="RoundRectangle 8"
-                            StrokeThickness="1"
-                            Stroke="#D0D9D6"
-                            Padding="8,4">
+                        <Picker
+                            x:Name="AcompanhadoPicker"
+                            Title="Escolha alguém"
+                            ItemsSource="{Binding Acompanhados}"
+                            ItemDisplayBinding="{Binding Nome}"
+                            SelectedItem="{Binding AcompanhadoSelecionado}"
+                            SelectedIndexChanged="AcompanhadoPicker_SelectedIndexChanged"
+                            TextColor="#183642"/>
 
-                            <Picker
-                                Title="Escolha alguém"
-                                TextColor="#183642"
-                                ItemsSource="{Binding Acompanhados}"
-                                ItemDisplayBinding="{Binding Nome}"
-                                SelectedItem="{Binding AcompanhadoSelecionado}"/>
+                    </Border>
 
-                        </Border>
+                    <Label
+                        Text="Somente notas que essa pessoa decidiu compartilhar são exibidas."
+                        FontSize="11"
+                        TextColor="#5A717A"/>
 
-                    </VerticalStackLayout>
+                </VerticalStackLayout>
 
+                <!-- Cabeçalho da lista -->
+                <Grid ColumnDefinitions="*,Auto">
 
-                    <!-- Botão Filtrar -->
+                    <Label
+                        Text="Notas Recentes"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="#183642"
+                        VerticalOptions="Center"/>
+
                     <Button
                         Grid.Column="1"
-                        Text="≡ Filtrar"
+                        Text="+ Nova nota"
+                        IsVisible="{Binding ExibindoMinhasNotas}"
                         BackgroundColor="Transparent"
-                        TextColor="#183642"
+                        TextColor="#2A5C50"
                         FontAttributes="Bold"
-                        VerticalOptions="End"/>
+                        Command="{Binding CriarNovaNotaCommand}"/>
 
                 </Grid>
 
+                <ActivityIndicator
+                    IsVisible="{Binding IsCarregando}"
+                    IsRunning="{Binding IsCarregando}"
+                    HorizontalOptions="Center"/>
 
-                <!-- ================================================= -->
-                <!-- TÍTULO DA LISTA -->
-                <!-- ================================================= -->
-
-                <Label
-                    Text="Notas Recentes"
-                    FontAttributes="Bold"
-                    FontSize="16"
-                    TextColor="#183642"
-                    Margin="0,8,0,0"/>
-
-
-                <!-- ================================================= -->
-                <!-- LISTA DE NOTAS -->
-                <!-- ================================================= -->
-
+                <!-- Notas -->
                 <CollectionView
                     ItemsSource="{Binding Notas}"
-                    Margin="0,0,0,80">
+                    Margin="0,0,0,100">
+
+                    <CollectionView.EmptyView>
+
+                        <VerticalStackLayout
+                            Padding="24"
+                            Spacing="8">
+
+                            <Label
+                                Text="Nenhuma nota para exibir."
+                                FontAttributes="Bold"
+                                HorizontalOptions="Center"
+                                TextColor="#183642"/>
+
+                            <Label
+                                Text="Suas notas ou as notas compartilhadas aparecerão aqui."
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                HorizontalOptions="Center"
+                                TextColor="#5A717A"/>
+
+                        </VerticalStackLayout>
+
+                    </CollectionView.EmptyView>
 
                     <CollectionView.ItemTemplate>
 
@@ -185,8 +189,8 @@
                                 Margin="0,0,0,12"
                                 Padding="16"
                                 StrokeShape="RoundRectangle 16"
-                                StrokeThickness="1"
-                                Stroke="#EAEAEA">
+                                Stroke="#EAEAEA"
+                                StrokeThickness="1">
 
                                 <Border.GestureRecognizers>
 
@@ -197,56 +201,54 @@
 
                                 </Border.GestureRecognizers>
 
-
                                 <Grid
-                                    ColumnDefinitions="Auto, *, Auto"
-                                    ColumnSpacing="16">
+                                    ColumnDefinitions="Auto,*,Auto"
+                                    ColumnSpacing="14">
 
-                                    <!-- Ícone -->
                                     <Label
-                                        Grid.Column="0"
                                         Text="🌿"
                                         FontSize="24"
                                         VerticalOptions="Center"/>
 
-
-                                    <!-- Título e conteúdo -->
                                     <VerticalStackLayout
                                         Grid.Column="1"
-                                        VerticalOptions="Center"
-                                        Spacing="4">
+                                        Spacing="4"
+                                        VerticalOptions="Center">
 
                                         <Label
                                             Text="{Binding Titulo}"
-                                            FontAttributes="Bold"
                                             FontSize="16"
+                                            FontAttributes="Bold"
                                             TextColor="#183642"/>
 
                                         <Label
                                             Text="{Binding Conteudo}"
-                                            FontSize="14"
+                                            FontSize="13"
                                             TextColor="#5A717A"
                                             MaxLines="2"
                                             LineBreakMode="TailTruncation"/>
 
+                                        <Label
+                                            Text="Compartilhada"
+                                            FontSize="11"
+                                            TextColor="#6A6DBB"
+                                            IsVisible="{Binding IsCompartilhada}"/>
+
                                     </VerticalStackLayout>
 
-
-                                    <!-- Data -->
                                     <VerticalStackLayout
                                         Grid.Column="2"
-                                        VerticalOptions="Center"
-                                        HorizontalOptions="End">
+                                        HorizontalOptions="End"
+                                        VerticalOptions="Center">
 
                                         <Label
-                                            Text="{Binding DataCriacao, StringFormat='{0:dd/MM/yyyy}'}"
-                                            FontSize="12"
-                                            TextColor="#9BAEBC"
-                                            HorizontalOptions="End"/>
+                                            Text="{Binding DataExibicao}"
+                                            FontSize="11"
+                                            TextColor="#9BAEBC"/>
 
                                         <Label
-                                            Text="{Binding DataCriacao, StringFormat='{0:HH:mm}'}"
-                                            FontSize="12"
+                                            Text="{Binding HoraExibicao}"
+                                            FontSize="11"
                                             TextColor="#9BAEBC"
                                             HorizontalOptions="End"/>
 
@@ -266,26 +268,7 @@
 
         </ScrollView>
 
-
-        <!-- ================================================= -->
-        <!-- CONFIGURAÇÕES -->
-        <!-- ================================================= -->
-
-        <Button
-            Text="⚙️"
-            FontSize="24"
-            BackgroundColor="Transparent"
-            HorizontalOptions="End"
-            VerticalOptions="Start"
-            Margin="0,16,16,0"
-            WidthRequest="48"
-            HeightRequest="48"/>
-
-
-        <!-- ================================================= -->
-        <!-- BOTÃO DE EMERGÊNCIA -->
-        <!-- ================================================= -->
-
+        <!-- SOS continua para etapa futura -->
         <Button
             Text="!"
             FontSize="28"
@@ -297,8 +280,7 @@
             VerticalOptions="End"
             Margin="0,0,16,16"
             WidthRequest="70"
-            HeightRequest="70"
-            Shadow="{Shadow Brush=Black, Offset='0,4', Opacity=0.2, Radius=4}"/>
+            HeightRequest="70"/>
 
     </Grid>
 

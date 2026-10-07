@@ -324,4 +324,215 @@ public class ApiService
     {
         await PutAsync("Auth/DesvincularEmail", dto);
     }
+
+    public Task<List<Contato>?> GetContatosAsync()
+    {
+        return GetAsync<List<Contato>>("Contatos");
+    }
+
+    public async Task AdicionarContatoAsync(
+        AdicionarContatoRequest dto)
+    {
+        await PostAsync("Contatos", dto);
+    }
+
+    public async Task AtualizarContatoAsync(
+        int contatoId,
+        AtualizarContatoRequest dto)
+    {
+        await PutAsync(
+            $"Contatos/{contatoId}",
+            dto);
+    }
+
+    public async Task RemoverContatoAsync(
+        int contatoId)
+    {
+        await DeleteAsync(
+            $"Contatos/{contatoId}");
+    }
+
+    public async Task SolicitarVinculoAsync(
+    SolicitarVinculoRequest dto)
+    {
+        await PostAsync(
+            "Acompanhamentos/Solicitar",
+            dto);
+    }
+
+    public Task<List<SolicitacaoVinculoPendente>?>
+        GetSolicitacoesPendentesAsync()
+    {
+        return GetAsync<List<SolicitacaoVinculoPendente>>(
+            "Acompanhamentos/Pendentes");
+    }
+
+    public Task<List<SolicitacaoVinculoEnviada>?>
+        GetSolicitacoesEnviadasAsync()
+    {
+        return GetAsync<List<SolicitacaoVinculoEnviada>>(
+            "Acompanhamentos/Enviadas");
+    }
+
+    public Task<List<VinculoAceitoResponse>?>
+        GetAcompanhandoAsync()
+    {
+        return GetAsync<List<VinculoAceitoResponse>>(
+            "Acompanhamentos/Acompanhando");
+    }
+
+    public Task<List<VinculoAceitoResponse>?>
+        GetSendoAcompanhadoAsync()
+    {
+        return GetAsync<List<VinculoAceitoResponse>>(
+            "Acompanhamentos/SendoAcompanhado");
+    }
+
+    public async Task AceitarVinculoAsync(int id)
+    {
+        await PutAsync(
+            $"Acompanhamentos/{id}/Aceitar",
+            new { });
+    }
+
+    public async Task RecusarVinculoAsync(int id)
+    {
+        await PutAsync(
+            $"Acompanhamentos/{id}/Recusar",
+            new { });
+    }
+
+    public async Task RemoverVinculoAsync(int id)
+    {
+        await DeleteAsync(
+            $"Acompanhamentos/{id}");
+    }
+
+    public Task<List<Nota>?> GetMinhasNotasAsync()
+    {
+        return GetAsync<List<Nota>>(
+            "Notas/Minhas");
+    }
+
+    public Task<List<Nota>?> GetNotasCompartilhadasAsync(
+        int acompanhadoId)
+    {
+        return GetAsync<List<Nota>>(
+            $"Notas/Compartilhadas/{acompanhadoId}");
+    }
+
+    public async Task CriarNotaAsync(Nota nota)
+    {
+        await PostAsync(
+            "Notas",
+            nota);
+    }
+
+    public async Task AtualizarNotaAsync(
+        int id,
+        Nota nota)
+    {
+        await PutAsync(
+            $"Notas/{id}",
+            nota);
+    }
+
+    public async Task RemoverNotaAsync(int id)
+    {
+        await DeleteAsync(
+            $"Notas/{id}");
+    }
+
+    public async Task RegistrarRespiracaoAsync()
+    {
+        await PostAsync(
+            "TecnicasRespiracao/Registrar",
+            new { });
+    }
+
+    public Task<List<TecnicaRespiracao>?>
+        GetHistoricoRespiracaoAsync()
+    {
+        return GetAsync<List<TecnicaRespiracao>>(
+            "TecnicasRespiracao/Historico");
+    }
+
+    public async Task RegistrarRespiracaoAsync(
+    RegistrarRespiracaoRequest dto)
+    {
+        await PostAsync(
+            "TecnicasRespiracao/Registrar",
+            dto);
+    }
+
+    public Task<EstatisticasAcompanhadoResponse?>
+    GetEstatisticasAcompanhadoAsync(
+        int acompanhadoId)
+    {
+        return GetAsync<EstatisticasAcompanhadoResponse>(
+            $"Estatisticas/Acompanhado/{acompanhadoId}");
+    }
+
+    public Task<List<Notificacao>?>
+    GetNotificacoesAsync()
+    {
+        return GetAsync<List<Notificacao>>(
+            "Notificacoes");
+    }
+
+    public Task<List<Notificacao>?>
+        GetNotificacoesNaoLidasAsync()
+    {
+        return GetAsync<List<Notificacao>>(
+            "Notificacoes/NaoLidas");
+    }
+
+    public async Task MarcarNotificacaoLidaAsync(
+        int notificacaoId)
+    {
+        await PutAsync(
+            $"Notificacoes/{notificacaoId}/Ler",
+            new { });
+    }
+
+    public async Task MarcarTodasNotificacoesLidasAsync()
+    {
+        await PutAsync(
+            "Notificacoes/LerTodas",
+            new { });
+    }
+
+    public async Task ExcluirNotificacaoAsync(
+    int notificacaoId)
+    {
+        await DeleteAsync(
+            $"Notificacoes/{notificacaoId}");
+    }
+
+    public async Task RegistrarFirebaseInstallationAsync(
+    string firebaseInstallationId)
+    {
+        await PutAsync(
+            "Auth/FirebaseInstallation",
+            new RegistrarFirebaseInstallationRequest
+            {
+                FirebaseInstallationId =
+                    firebaseInstallationId
+            });
+    }
+
+    public async Task TestarPushAsync()
+    {
+        await PostAsync(
+            "FirebaseTeste",
+            new { });
+    }
+
+    public async Task AcionarEmergenciaAsync(
+    AcionarEmergenciaRequest dto)
+    {
+        await PostAsync(
+            "Emergencias/Acionar",
+            dto);
+    }
 }

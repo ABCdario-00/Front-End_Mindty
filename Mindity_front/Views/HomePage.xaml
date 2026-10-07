@@ -79,21 +79,30 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <Button Text="! SOS" 
-        FontSize="22" 
-        FontAttributes="Bold" 
-        TextColor="White"
-        BackgroundColor="#E65C5C" 
-        CornerRadius="40"
-        WidthRequest="80" 
-        HeightRequest="80" 
-        HorizontalOptions="End" 
-        VerticalOptions="End" 
-        Margin="24, 24, 24, 40"
-        Command="{Binding AcionarEmergenciaCommand}">
+        <Button
+            x:Name="SosButton"
+            Text="{Binding TextoSOS}"
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="White"
+            BackgroundColor="#E65C5C"
+            CornerRadius="40"
+            WidthRequest="80"
+            HeightRequest="80"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            Margin="24,24,24,40"
+            Pressed="SOS_Pressed"
+            Released="SOS_Released">
+
             <Button.Shadow>
-                <Shadow Brush="Black" Offset="0,4" Opacity="0.3" Radius="10" />
+                <Shadow
+                    Brush="Black"
+                    Offset="0,4"
+                    Opacity="0.3"
+                    Radius="10" />
             </Button.Shadow>
+
         </Button>
 
     </Grid>

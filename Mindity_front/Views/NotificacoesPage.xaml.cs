@@ -1,14 +1,26 @@
+using Mindity_front.ViewModels;
+
 namespace Mindity_front.Views;
 
 public partial class NotificacoesPage : ContentPage
 {
+    private readonly NotificacoesViewModel _viewModel;
+
     public NotificacoesPage()
     {
         InitializeComponent();
+
+        _viewModel =
+            new NotificacoesViewModel();
+
+        BindingContext =
+            _viewModel;
     }
 
-    private async void Voltar_Clicked(object sender, EventArgs e)
+    protected override async void OnAppearing()
     {
-        await Shell.Current.GoToAsync("..");
+        base.OnAppearing();
+
+        await _viewModel.CarregarAsync();
     }
 }

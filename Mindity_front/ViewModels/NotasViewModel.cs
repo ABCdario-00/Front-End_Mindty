@@ -7,332 +7,242 @@ namespace Mindity_front.ViewModels;
 
 public partial class NotasViewModel : ObservableObject
 {
-    // ID fictício do usuário atual.
-    // Futuramente será obtido pela API/autenticação.
-    private const int MeuUsuarioId = 1;
-
-
-    // =========================================================
-    // LISTA DE NOTAS EXIBIDA NA TELA
-    // =========================================================
-
-    [ObservableProperty]
-    private ObservableCollection<Nota> notas = new();
-
-
-    // =========================================================
-    // CONTROLE DAS ABAS
-    // =========================================================
-
     [ObservableProperty]
     private bool exibindoMinhasNotas = true;
 
     [ObservableProperty]
-    private bool exibindoAcompanhado = false;
-
-
-    // =========================================================
-    // ACOMPANHADOS
-    // =========================================================
+    private bool exibindoAcompanhado;
 
     [ObservableProperty]
-    private ObservableCollection<Usuario> acompanhados = new();
+    private bool isCarregando;
 
     [ObservableProperty]
-    private Usuario? acompanhadoSelecionado;
+    private UsuarioVinculoResumo? acompanhadoSelecionado;
 
+    public ObservableCollection<Nota> Notas { get; } =
+        new();
 
-    // =========================================================
-    // USUÁRIOS MOCK
-    // =========================================================
+    public ObservableCollection<UsuarioVinculoResumo>
+        Acompanhados
+    { get; } = new();
 
-    private readonly List<Usuario> usuarios = new()
+    public async Task CarregarAsync()
     {
-        new Usuario
-        {
-            Id = 1,
-            Nome = "Meu usuário",
-            CodigoConta = "USER001"
-        },
+        if (IsCarregando)
+            return;
 
-        new Usuario
+        try
         {
-            Id = 2,
-            Nome = "Lucas Mendes",
-            CodigoConta = "USER002"
-        },
+            IsCarregando = true;
 
-        new Usuario
-        {
-            Id = 3,
-            Nome = "Ana Clara",
-            CodigoConta = "USER003"
+            await CarregarAcompanhadosAsync();
+
+            if (ExibindoMinhasNotas)
+                await CarregarMinhasNotasAsync();
+            else
+                await CarregarNotasDoAcompanhadoAsync();
         }
-    };
-
-
-    // =========================================================
-    // NOTAS MOCK
-    // =========================================================
-
-    private readonly List<Nota> todasAsNotas = new()
-    {
-        // Minhas notas
-
-        new Nota
+        catch (Exception ex)
         {
-            Id = 1,
-            UsuarioId = 1,
-            Titulo = "Dia de autocuidado",
-            Conteudo = "Reservei um tempo para cuidar de mim.",
-            DataCriacao = DateTime.Now.AddDays(-1),
-            IsCompartilhada = false
-        },
-
-        new Nota
-        {
-            Id = 2,
-            UsuarioId = 1,
-            Titulo = "Gratidão do dia",
-            Conteudo = "Sou grato pelas pequenas coisas de hoje.",
-            DataCriacao = DateTime.Now.AddDays(-2),
-            IsCompartilhada = true
-        },
-
-
-        // Notas do Lucas
-
-        new Nota
-        {
-            Id = 3,
-            UsuarioId = 2,
-            Titulo = "Hoje foi difícil",
-            Conteudo = "Tive um dia complicado, mas consegui continuar.",
-            DataCriacao = DateTime.Now.AddDays(-1),
-            IsCompartilhada = true
-        },
-
-        new Nota
-        {
-            Id = 4,
-            UsuarioId = 2,
-            Titulo = "Anotação pessoal",
-            Conteudo = "Essa nota não deve ser visualizada.",
-            DataCriacao = DateTime.Now.AddDays(-2),
-            IsCompartilhada = false
-        },
-
-
-        // Notas da Ana
-
-        new Nota
-        {
-            Id = 5,
-            UsuarioId = 3,
-            Titulo = "Minha semana",
-            Conteudo = "Consegui manter minha rotina.",
-            DataCriacao = DateTime.Now.AddDays(-3),
-            IsCompartilhada = true
-        },
-
-        new Nota
-        {
-            Id = 6,
-            UsuarioId = 3,
-            Titulo = "Anotação pessoal",
-            Conteudo = "Uma anotação privada.",
-            DataCriacao = DateTime.Now.AddDays(-4),
-            IsCompartilhada = false
+            await ExibirErroAsync(ex.Message);
         }
-    };
-
-
-    // =========================================================
-    // VÍNCULOS MOCK
-    // =========================================================
-
-    private readonly List<VinculoMock> vinculos = new()
-    {
-        // Meu usuário (1) acompanha Lucas (2)
-        // e possui permissão para visualizar notas.
-        new VinculoMock
+        finally
         {
-            AcompanhanteId = 1,
-            AcompanhadoId = 2,
-            PermissaoNotas = true
-        },
-
-        // Meu usuário (1) acompanha Ana (3),
-        // mas não possui permissão para visualizar notas.
-        new VinculoMock
-        {
-            AcompanhanteId = 1,
-            AcompanhadoId = 3,
-            PermissaoNotas = false
+            IsCarregando = false;
         }
-    };
-
-
-    // =========================================================
-    // CONSTRUTOR
-    // =========================================================
-
-    public NotasViewModel()
-    {
-        CarregarAcompanhados();
-
-        CarregarMinhasNotas();
     }
 
-
-    // =========================================================
-    // CARREGAR ACOMPANHADOS
-    // =========================================================
-
-    private void CarregarAcompanhados()
+    private async Task CarregarAcompanhadosAsync()
     {
-        var idsDosAcompanhados = vinculos
-            .Where(v => v.AcompanhanteId == MeuUsuarioId)
-            .Select(v => v.AcompanhadoId)
-            .ToList();
+        var vinculos =
+            await App.Api.GetAcompanhandoAsync()
+            ?? new List<VinculoAceitoResponse>();
 
-        var lista = usuarios
-            .Where(u => idsDosAcompanhados.Contains(u.Id))
-            .ToList();
+        var idSelecionado =
+            AcompanhadoSelecionado?.Id;
 
-        Acompanhados = new ObservableCollection<Usuario>(lista);
+        Acompanhados.Clear();
+
+        foreach (var vinculo in vinculos)
+            Acompanhados.Add(vinculo.Usuario);
+
+        if (idSelecionado != null)
+        {
+            AcompanhadoSelecionado =
+                Acompanhados.FirstOrDefault(u =>
+                    u.Id == idSelecionado);
+        }
+
+        if (AcompanhadoSelecionado == null &&
+            Acompanhados.Count > 0)
+        {
+            AcompanhadoSelecionado =
+                Acompanhados[0];
+        }
     }
 
+    private async Task CarregarMinhasNotasAsync()
+    {
+        var notas =
+            await App.Api.GetMinhasNotasAsync()
+            ?? new List<Nota>();
 
-    // =========================================================
-    // ABA "MINHAS NOTAS"
-    // =========================================================
+        AtualizarNotas(notas);
+    }
+
+    public async Task CarregarNotasDoAcompanhadoAsync()
+    {
+        if (!ExibindoAcompanhado)
+            return;
+
+        if (AcompanhadoSelecionado == null)
+        {
+            Notas.Clear();
+            return;
+        }
+
+        try
+        {
+            IsCarregando = true;
+
+            var notas =
+                await App.Api.GetNotasCompartilhadasAsync(
+                    AcompanhadoSelecionado.Id)
+                ?? new List<Nota>();
+
+            AtualizarNotas(notas);
+        }
+        catch (Exception ex)
+        {
+            Notas.Clear();
+            await ExibirErroAsync(ex.Message);
+        }
+        finally
+        {
+            IsCarregando = false;
+        }
+    }
 
     [RelayCommand]
-    private void MostrarMinhasNotas()
+    private async Task MostrarMinhasNotasAsync()
     {
         ExibindoMinhasNotas = true;
         ExibindoAcompanhado = false;
 
-        CarregarMinhasNotas();
+        try
+        {
+            IsCarregando = true;
+            await CarregarMinhasNotasAsync();
+        }
+        catch (Exception ex)
+        {
+            await ExibirErroAsync(ex.Message);
+        }
+        finally
+        {
+            IsCarregando = false;
+        }
     }
-
-
-    private void CarregarMinhasNotas()
-    {
-        var minhasNotas = todasAsNotas
-            .Where(nota => nota.UsuarioId == MeuUsuarioId)
-            .OrderByDescending(nota => nota.DataCriacao)
-            .ToList();
-
-        Notas = new ObservableCollection<Nota>(minhasNotas);
-    }
-
-
-    // =========================================================
-    // ABA "DO ACOMPANHADO"
-    // =========================================================
 
     [RelayCommand]
-    private void MostrarNotasDoAcompanhado()
+    private async Task MostrarNotasDoAcompanhadoAsync()
     {
         ExibindoMinhasNotas = false;
         ExibindoAcompanhado = true;
 
-        CarregarNotasDoAcompanhado();
+        await CarregarNotasDoAcompanhadoAsync();
     }
-
-
-    private void CarregarNotasDoAcompanhado()
-    {
-        Notas.Clear();
-
-        if (AcompanhadoSelecionado == null)
-            return;
-
-        int acompanhadoId = AcompanhadoSelecionado.Id;
-
-        // Procura o vínculo entre o usuário atual
-        // e o usuário selecionado.
-        var vinculo = vinculos.FirstOrDefault(v =>
-            v.AcompanhanteId == MeuUsuarioId &&
-            v.AcompanhadoId == acompanhadoId);
-
-        // Não existe vínculo ou não existe permissão.
-        if (vinculo == null || !vinculo.PermissaoNotas)
-            return;
-
-        // Busca as notas pertencentes ao acompanhado.
-        var notasDoAcompanhado = todasAsNotas
-            .Where(nota => nota.UsuarioId == acompanhadoId)
-            .OrderByDescending(nota => nota.DataCriacao)
-            .ToList();
-
-        foreach (var nota in notasDoAcompanhado)
-        {
-            Notas.Add(nota);
-        }
-    }
-
-
-    // =========================================================
-    // ALTERAÇÃO DO ACOMPANHADO SELECIONADO
-    // =========================================================
-
-    partial void OnAcompanhadoSelecionadoChanged(Usuario? value)
-    {
-        if (!ExibindoMinhasNotas)
-        {
-            CarregarNotasDoAcompanhado();
-        }
-    }
-
-
-    // =========================================================
-    // ABRIR NOTA
-    // =========================================================
 
     [RelayCommand]
-    private async Task AbrirNotaAsync(Nota notaClicada)
+    private async Task AbrirNotaAsync(
+        Nota notaClicada)
     {
-        if (notaClicada == null)
+        if (notaClicada == null ||
+            Shell.Current == null)
             return;
 
-        var parametros = new Dictionary<string, object>
-        {
-            { "NotaSelecionada", notaClicada }
-        };
+        var parametros =
+            new Dictionary<string, object>
+            {
+                {
+                    "NotaSelecionada",
+                    notaClicada
+                },
+                {
+                    "SomenteLeitura",
+                    ExibindoAcompanhado
+                }
+            };
 
         await Shell.Current.GoToAsync(
             nameof(Views.NotaDetalhePage),
-            parametros
-        );
+            parametros);
     }
-
-
-    // =========================================================
-    // CRIAR NOVA NOTA
-    // =========================================================
 
     [RelayCommand]
     private async Task CriarNovaNotaAsync()
     {
-        // Placeholder até a tela de criação ser implementada.
+        if (Shell.Current == null)
+            return;
 
-        await Task.CompletedTask;
+        var agora = DateTime.Now;
+
+        var novaNota = new Nota
+        {
+            Titulo = string.Empty,
+            Conteudo = string.Empty,
+
+            DataCriacao =
+                DateOnly.FromDateTime(agora),
+
+            HoraCriacao =
+                TimeOnly.FromDateTime(agora),
+
+            DataModificacao =
+                DateOnly.FromDateTime(agora),
+
+            HoraModificacao =
+                TimeOnly.FromDateTime(agora),
+
+            IsCompartilhada = false
+        };
+
+        var parametros =
+            new Dictionary<string, object>
+            {
+                {
+                    "NotaSelecionada",
+                    novaNota
+                },
+                {
+                    "SomenteLeitura",
+                    false
+                }
+            };
+
+        await Shell.Current.GoToAsync(
+            nameof(Views.NotaDetalhePage),
+            parametros);
     }
 
-
-    // =========================================================
-    // MOCK DO RELACIONAMENTO "ACOMPANHA"
-    // =========================================================
-
-    private class VinculoMock
+    private void AtualizarNotas(
+        IEnumerable<Nota> notas)
     {
-        public int AcompanhanteId { get; set; }
+        Notas.Clear();
 
-        public int AcompanhadoId { get; set; }
+        foreach (var nota in notas)
+            Notas.Add(nota);
+    }
 
-        public bool PermissaoNotas { get; set; }
+    private static async Task ExibirErroAsync(
+        string mensagem)
+    {
+        if (Shell.Current != null)
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Notas",
+                mensagem,
+                "OK");
+        }
     }
 }

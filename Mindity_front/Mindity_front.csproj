@@ -65,6 +65,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="Views\SobrePage.xaml.cs">
+	    <DependentUpon>SobrePage.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
 		<MauiXaml Update="Views\CadastroPage.xaml">
 		  <Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
@@ -92,6 +98,10 @@
 		</MauiXaml>
 
 		<MauiXaml Update="Views\LoginPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Views\SobrePage.xaml">
 		  <Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 

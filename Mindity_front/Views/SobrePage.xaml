@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mindity_front.Views.SobrePage"
+    BackgroundColor="#F4F7F6"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid
+            ColumnDefinitions="Auto,*"
+            Padding="20,22,20,14">
+
+            <Button
+                Text="✕"
+                FontSize="20"
+                WidthRequest="48"
+                HeightRequest="48"
+                BackgroundColor="White"
+                TextColor="#183642"
+                CornerRadius="24"
+                Clicked="Voltar_Clicked"/>
+
+            <Label
+                Grid.Column="1"
+                Text="Sobre o Mindity"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="#183642"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Margin="0,0,48,0"/>
+
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="24"
+                Spacing="20">
+
+                <Border
+                    BackgroundColor="#E2F0EB"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="22">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            Text="🌿 Mindity"
+                            FontSize="26"
+                            FontAttributes="Bold"
+                            TextColor="#183642"/>
+
+                        <Label
+                            Text="Um espaço de autocuidado, organização e apoio."
+                            FontSize="15"
+                            TextColor="#2A5C50"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Label
+                    Text="Sobre o aplicativo"
+                    FontSize="19"
+                    FontAttributes="Bold"
+                    TextColor="#183642"/>
+
+                <Label
+                    Text="O Mindity foi pensado para oferecer recursos simples de autocuidado no cotidiano, permitindo registrar pensamentos, utilizar exercícios de respiração e manter pessoas de confiança próximas quando necessário."
+                    FontSize="14"
+                    TextColor="#5A717A"
+                    LineHeight="1.3"/>
+
+                <Label
+                    Text="Acompanhamento"
+                    FontSize="19"
+                    FontAttributes="Bold"
+                    TextColor="#183642"/>
+
+                <Label
+                    Text="O aplicativo permite criar vínculos entre pessoas. O usuário acompanhado continua controlando quais informações podem ser visualizadas por seus acompanhantes."
+                    FontSize="14"
+                    TextColor="#5A717A"
+                    LineHeight="1.3"/>
+
+                <Label
+                    Text="Privacidade"
+                    FontSize="19"
+                    FontAttributes="Bold"
+                    TextColor="#183642"/>
+
+                <Label
+                    Text="Notas privadas permanecem privadas. Recursos de acompanhamento respeitam as permissões definidas pelo próprio usuário."
+                    FontSize="14"
+                    TextColor="#5A717A"
+                    LineHeight="1.3"/>
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#D0D9D6"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18"
+                    Margin="0,10,0,0">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label
+                            Text="Créditos"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#183642"/>
+
+                        <Label
+                            Text="Os créditos da equipe e demais informações do projeto serão adicionados aqui."
+                            FontSize="13"
+                            TextColor="#5A717A"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Label
+                    Text="Mindity"
+                    HorizontalOptions="Center"
+                    TextColor="#85A98F"
+                    Margin="0,20,0,30"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

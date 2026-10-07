@@ -19,6 +19,16 @@
         <Tab Title="Notas">
             <ShellContent ContentTemplate="{DataTemplate views:NotasPage}" Route="NotasPage" />
         </Tab>
+
+        <Tab
+            x:Name="EstatisticasTab"
+            Title="Estatísticas"
+            IsVisible="False">
+
+            <ShellContent
+                ContentTemplate="{DataTemplate views:EstatisticasPage}"
+                Route="EstatisticasPage"/>
+        </Tab>
     </TabBar>
 
 </Shell>

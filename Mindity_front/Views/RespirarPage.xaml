@@ -1,33 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Mindity_front.Views.RespirarPage"
-             Title="Respirar"
-             BackgroundColor="#F4F7F6">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mindity_front.Views.RespirarPage"
+    Title="Respirar"
+    BackgroundColor="#F4F7F6"
+    Shell.NavBarIsVisible="False">
 
     <Grid>
-
-
-        <!-- ===================================================== -->
-        <!-- CONTEÚDO -->
-        <!-- ===================================================== -->
 
         <ScrollView>
 
             <VerticalStackLayout
                 Padding="24"
-                Spacing="24">
+                Spacing="20">
 
-
-                <!-- ================================================= -->
                 <!-- CABEÇALHO -->
-                <!-- ================================================= -->
-
                 <VerticalStackLayout
-                    Spacing="8"
+                    Spacing="6"
                     HorizontalOptions="Center"
-                    IsVisible="{Binding IsNotEmSessao}">
+                    Margin="0,16,0,0">
 
                     <Label
                         Text="Técnica de Respiração"
@@ -37,18 +30,94 @@
                         HorizontalOptions="Center"/>
 
                     <Label
-                        Text="Respire fundo. Você merece este momento."
+                        Text="Escolha um ritmo confortável para você."
                         FontSize="14"
                         TextColor="#5A717A"
+                        HorizontalTextAlignment="Center"
                         HorizontalOptions="Center"/>
 
                 </VerticalStackLayout>
 
+                <!-- CONFIGURAÇÃO -->
+                <VerticalStackLayout
+                    IsVisible="{Binding IsNotEmSessao}"
+                    Spacing="14">
 
-                <!-- ================================================= -->
-                <!-- CARD DE RESPIRAÇÃO -->
-                <!-- ================================================= -->
+                    <Label
+                        Text="Técnica"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="#183642"/>
 
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#D0D9D6"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="8,2">
+
+                        <Picker
+                            Title="Escolha uma técnica"
+                            ItemsSource="{Binding Tecnicas}"
+                            ItemDisplayBinding="{Binding Nome}"
+                            SelectedItem="{Binding TecnicaSelecionada}"
+                            TextColor="#183642"
+                            TitleColor="#7A8D94"/>
+
+                    </Border>
+
+                    <!-- Só aparece depois de selecionar -->
+                    <Border
+                        BackgroundColor="#E2F0EB"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="14"
+                        IsVisible="{Binding TecnicaSelecionada}">
+
+                        <VerticalStackLayout Spacing="4">
+
+                            <Label
+                                Text="{Binding TecnicaSelecionada.Descricao}"
+                                FontSize="13"
+                                TextColor="#183642"/>
+
+                            <Label
+                                Text="{Binding TecnicaSelecionada.Resumo}"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                TextColor="#2A5C50"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <Label
+                        Text="Duração"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="#183642"
+                        Margin="0,4,0,0"/>
+
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#D0D9D6"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="8,2">
+
+                        <Picker
+                            Title="Escolha a duração"
+                            ItemsSource="{Binding Duracoes}"
+                            ItemDisplayBinding="{Binding Nome}"
+                            SelectedItem="{Binding DuracaoSelecionada}"
+                            TextColor="#183642"
+                            TitleColor="#7A8D94"/>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <!-- CARD DA RESPIRAÇÃO -->
                 <Border
                     StrokeShape="RoundRectangle 24"
                     StrokeThickness="0"
@@ -56,13 +125,11 @@
                     Padding="24">
 
                     <VerticalStackLayout
-                        Spacing="24"
+                        Spacing="22"
                         HorizontalOptions="Center">
 
-
-                        <!-- Instrução atual -->
                         <VerticalStackLayout
-                            Spacing="6"
+                            Spacing="5"
                             HorizontalOptions="Center">
 
                             <Label
@@ -70,10 +137,11 @@
                                 FontSize="22"
                                 FontAttributes="Bold"
                                 TextColor="#183642"
+                                HorizontalTextAlignment="Center"
                                 HorizontalOptions="Center"/>
 
                             <Label
-                                Text="Concentre-se no centro do círculo."
+                                Text="{Binding TempoSessao}"
                                 FontSize="13"
                                 TextColor="#5A717A"
                                 HorizontalOptions="Center"
@@ -81,16 +149,12 @@
 
                         </VerticalStackLayout>
 
-
-                        <!-- ================================================= -->
-                        <!-- BOTÃO CIRCULAR -->
-                        <!-- ================================================= -->
-
+                        <!-- BOTÃO PRINCIPAL -->
                         <Border
-                            StrokeShape="RoundRectangle 90"
+                            StrokeShape="RoundRectangle 100"
                             BackgroundColor="#E2F0EB"
-                            WidthRequest="180"
-                            HeightRequest="180"
+                            WidthRequest="190"
+                            HeightRequest="190"
                             StrokeThickness="4"
                             Stroke="#2A5C50"
                             HorizontalOptions="Center">
@@ -102,11 +166,10 @@
 
                             </Border.GestureRecognizers>
 
-
                             <VerticalStackLayout
                                 VerticalOptions="Center"
                                 HorizontalOptions="Center"
-                                Spacing="4">
+                                Spacing="5">
 
                                 <Label
                                     Text="{Binding TempoRestante}"
@@ -124,70 +187,18 @@
 
                         </Border>
 
-
-                        <!-- ================================================= -->
-                        <!-- INSTRUÇÕES -->
-                        <!-- ================================================= -->
-
-                        <Grid
-                            ColumnDefinitions="*, *"
-                            ColumnSpacing="12"
-                            Margin="0,8,0,0"
-                            IsVisible="{Binding IsNotEmSessao}">
-
-
-                            <!-- Inspirar -->
-                            <Border
-                                Grid.Column="0"
-                                StrokeShape="RoundRectangle 16"
-                                StrokeThickness="0"
-                                BackgroundColor="#F4F7F6"
-                                Padding="12">
-
-                                <VerticalStackLayout Spacing="4">
-
-                                    <Label
-                                        Text="⬆️ Inspire por 5s"
-                                        FontSize="12"
-                                        FontAttributes="Bold"
-                                        TextColor="#183642"/>
-
-                                </VerticalStackLayout>
-
-                            </Border>
-
-
-                            <!-- Expirar -->
-                            <Border
-                                Grid.Column="1"
-                                StrokeShape="RoundRectangle 16"
-                                StrokeThickness="0"
-                                BackgroundColor="#F4F7F6"
-                                Padding="12">
-
-                                <VerticalStackLayout Spacing="4">
-
-                                    <Label
-                                        Text="⬇️ Expire por 3s"
-                                        FontSize="12"
-                                        FontAttributes="Bold"
-                                        TextColor="#183642"/>
-
-                                </VerticalStackLayout>
-
-                            </Border>
-
-                        </Grid>
+                        <Label
+                            IsVisible="{Binding IsEmSessao}"
+                            Text="Toque no círculo novamente para encerrar."
+                            FontSize="11"
+                            TextColor="#5A717A"
+                            HorizontalTextAlignment="Center"/>
 
                     </VerticalStackLayout>
 
                 </Border>
 
-
-                <!-- ================================================= -->
                 <!-- DICA -->
-                <!-- ================================================= -->
-
                 <Border
                     StrokeShape="RoundRectangle 12"
                     StrokeThickness="0"
@@ -196,21 +207,22 @@
                     IsVisible="{Binding IsNotEmSessao}"
                     Margin="0,0,0,100">
 
-                    <HorizontalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
 
                         <Label
                             Text="💡"
                             FontSize="20"
-                            VerticalOptions="Center"/>
+                            VerticalOptions="Start"/>
 
                         <Label
-                            Text="Dica: Encontre um lugar tranquilo e foque apenas na sua respiração."
+                            Grid.Column="1"
+                            Text="Se algum ritmo ficar desconfortável, pare a sessão e escolha uma opção mais suave."
                             FontSize="12"
                             TextColor="#1B3152"
-                            VerticalOptions="Center"
                             LineBreakMode="WordWrap"/>
 
-                    </HorizontalStackLayout>
+                    </Grid>
 
                 </Border>
 
@@ -218,11 +230,7 @@
 
         </ScrollView>
 
-
-        <!-- ===================================================== -->
         <!-- CONFIGURAÇÕES -->
-        <!-- ===================================================== -->
-
         <Button
             Command="{Binding AbrirConfiguracoesCommand}"
             Text="⚙️"
@@ -234,11 +242,7 @@
             WidthRequest="48"
             HeightRequest="48"/>
 
-
-        <!-- ===================================================== -->
-        <!-- EMERGÊNCIA -->
-        <!-- ===================================================== -->
-
+        <!-- SOS -->
         <Button
             Command="{Binding AcionarEmergenciaCommand}"
             Text="!"

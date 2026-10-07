@@ -7,6 +7,8 @@ public partial class RespirarPage : ContentPage
     public RespirarPage()
     {
         InitializeComponent();
-        BindingContext = new RespirarViewModel();
+
+        BindingContext =
+            new RespirarViewModel();
     }
 }

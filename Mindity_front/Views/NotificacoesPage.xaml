@@ -1,96 +1,225 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Mindity_front.Views.NotificacoesPage"
-    Title="Notificações"
     BackgroundColor="#F4F7F6"
     Shell.NavBarIsVisible="False">
 
-    <Grid RowDefinitions="Auto,*">
-        <Grid Grid.Row="0"
-              ColumnDefinitions="Auto,*,Auto"
-              Padding="24,24,24,16">
+    <Grid
+        RowDefinitions="Auto,*">
+
+        <!-- CABEÇALHO -->
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="Auto,*,Auto"
+            Padding="20,22,20,14">
 
             <Button
-                Text="←"
-                FontSize="24"
-                BackgroundColor="Transparent"
-                TextColor="#183642"
-                Clicked="Voltar_Clicked"
-                WidthRequest="48"/>
-
-            <Label
-                Grid.Column="1"
-                Text="Notificações"
+                Text="✕"
                 FontSize="20"
-                FontAttributes="Bold"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="#183642"/>
+                WidthRequest="48"
+                HeightRequest="48"
+                Padding="0"
+                CornerRadius="24"
+                BackgroundColor="White"
+                TextColor="#183642"
+                Command="{Binding VoltarCommand}"/>
 
-            <BoxView
+            <VerticalStackLayout
+                Grid.Column="1"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="2">
+
+                <Label
+                    Text="Caixa de entrada"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    TextColor="#183642"
+                    HorizontalOptions="Center"/>
+
+                <Label
+                    Text="{Binding QuantidadeNaoLidas,
+                                  StringFormat='{}{0} não lidas'}"
+                    IsVisible="{Binding TemNaoLidas}"
+                    FontSize="11"
+                    TextColor="#5A717A"
+                    HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+            <ActivityIndicator
                 Grid.Column="2"
                 WidthRequest="48"
-                Color="Transparent"/>
+                IsVisible="{Binding IsCarregando}"
+                IsRunning="{Binding IsCarregando}"
+                VerticalOptions="Center"/>
+
         </Grid>
 
-        <VerticalStackLayout
+        <!-- COLLECTIONVIEW OCUPA TODO O RESTO -->
+        <CollectionView
             Grid.Row="1"
-            Padding="24"
-            Spacing="16">
+            ItemsSource="{Binding Notificacoes}"
+            SelectionMode="None"
+            Margin="20,4,20,20">
 
-            <Border
-                BackgroundColor="#E2F0EB"
-                Padding="16"
-                StrokeThickness="0"
-                StrokeShape="RoundRectangle 16">
+            <CollectionView.Header>
 
-                <VerticalStackLayout Spacing="4">
-                    <Label
-                        Text="Solicitação de vínculo"
+                <VerticalStackLayout
+                    Spacing="12"
+                    Padding="0,0,0,10">
+
+                    <Button
+                        Text="Marcar todas como lidas"
+                        IsVisible="{Binding TemNaoLidas}"
+                        HorizontalOptions="End"
+                        BackgroundColor="Transparent"
+                        TextColor="#2A5C50"
                         FontAttributes="Bold"
-                        FontSize="16"
-                        TextColor="#183642"/>
-
-                    <Label
-                        Text="Ana enviou uma solicitação de vínculo."
-                        FontSize="14"
-                        TextColor="#5A717A"/>
-
-                    <Label
-                        Text="Agora"
                         FontSize="12"
-                        TextColor="#9BAEBC"/>
+                        Command="{Binding MarcarTodasLidasCommand}"/>
+
                 </VerticalStackLayout>
-            </Border>
 
-            <Border
-                BackgroundColor="White"
-                Padding="16"
-                Stroke="#E0E6E4"
-                StrokeThickness="1"
-                StrokeShape="RoundRectangle 16">
+            </CollectionView.Header>
 
-                <VerticalStackLayout Spacing="4">
+            <CollectionView.EmptyView>
+
+                <VerticalStackLayout
+                    Padding="20,50"
+                    Spacing="10"
+                    HorizontalOptions="Center">
+
                     <Label
-                        Text="Emergência Mindity"
+                        Text="🔔"
+                        FontSize="38"
+                        HorizontalOptions="Center"/>
+
+                    <Label
+                        Text="Tudo tranquilo por aqui"
+                        FontSize="17"
                         FontAttributes="Bold"
-                        FontSize="16"
-                        TextColor="#D9534F"/>
+                        TextColor="#183642"
+                        HorizontalOptions="Center"/>
 
                     <Label
-                        Text="Lucas solicitou ajuda."
-                        FontSize="14"
-                        TextColor="#5A717A"/>
-
-                    <Label
-                        Text="Há alguns minutos"
+                        Text="Quando algo precisar da sua atenção, aparecerá aqui."
                         FontSize="12"
-                        TextColor="#9BAEBC"/>
-                </VerticalStackLayout>
-            </Border>
+                        TextColor="#5A717A"
+                        HorizontalTextAlignment="Center"
+                        HorizontalOptions="Center"/>
 
-        </VerticalStackLayout>
+                </VerticalStackLayout>
+
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#DDE5E2"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16"
+                        Margin="0,0,0,10">
+
+                        <Grid
+                            ColumnDefinitions="Auto,*,Auto"
+                            ColumnSpacing="14">
+
+                            <!-- ÍCONE -->
+                            <Border
+                                WidthRequest="46"
+                                HeightRequest="46"
+                                BackgroundColor="#E2F0EB"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 23"
+                                VerticalOptions="Start">
+
+                                <Label
+                                    Text="{Binding Icone}"
+                                    FontSize="21"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                            </Border>
+
+                            <!-- CONTEÚDO CLICÁVEL -->
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="4">
+
+                                <VerticalStackLayout.GestureRecognizers>
+
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                          Path=BindingContext.AbrirNotificacaoCommand}"
+                                        CommandParameter="{Binding .}"/>
+
+                                </VerticalStackLayout.GestureRecognizers>
+
+                                <Label
+                                    Text="{Binding Titulo}"
+                                    FontSize="15"
+                                    FontAttributes="Bold"
+                                    TextColor="#183642"/>
+
+                                <Label
+                                    Text="{Binding Mensagem}"
+                                    FontSize="12"
+                                    TextColor="#5A717A"
+                                    LineBreakMode="WordWrap"/>
+
+                                <Label
+                                    Text="{Binding DataExibicao}"
+                                    FontSize="10"
+                                    TextColor="#8A999E"/>
+
+                            </VerticalStackLayout>
+
+                            <!-- AÇÕES -->
+                            <VerticalStackLayout
+                                Grid.Column="2"
+                                Spacing="8"
+                                HorizontalOptions="End">
+
+                                <Border
+                                    IsVisible="{Binding NaoLida}"
+                                    WidthRequest="10"
+                                    HeightRequest="10"
+                                    BackgroundColor="#85A98F"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 5"
+                                    HorizontalOptions="Center"/>
+
+                                <Button
+                                    Text="🗑"
+                                    FontSize="16"
+                                    WidthRequest="40"
+                                    HeightRequest="40"
+                                    Padding="0"
+                                    BackgroundColor="Transparent"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                      Path=BindingContext.ExcluirCommand}"
+                                    CommandParameter="{Binding .}"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
     </Grid>
+
 </ContentPage>
