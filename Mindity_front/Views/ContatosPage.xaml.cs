@@ -41,4 +41,5 @@ public partial class ContatosPage : ContentPage
             _abrindoConfiguracoes = false;
         }
     }
+
 }

@@ -19,9 +19,9 @@ public static class MauiProgram
 
 #if DEBUG
 #if ANDROID
-        const string apiUrl = "http://127.0.0.1:5026/";
+        const string apiUrl = "https://apimindty-b6dph6gufsa9aqej.brazilsouth-01.azurewebsites.net/";
 #else
-        const string apiUrl = "http://localhost:5026/";
+        const string apiUrl = "https://apimindty-b6dph6gufsa9aqej.brazilsouth-01.azurewebsites.net/";
 #endif
 #else
         const string apiUrl =
