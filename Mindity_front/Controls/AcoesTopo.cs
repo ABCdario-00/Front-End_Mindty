@@ -9,7 +9,7 @@ public sealed class AcoesTopo : ContentView
     public AcoesTopo()
     {
         var caixaEntrada = CriarBotao(
-            "ic_caixa_entrada.png", "Abrir caixa de entrada");
+            "ic_sino_notificacao.png", "Abrir caixa de entrada");
         var configuracoes = CriarBotao(
             "ic_config.png", "Abrir configurações");
 
