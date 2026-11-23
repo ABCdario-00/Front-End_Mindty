@@ -25,4 +25,6 @@ public class Nota
 
     public string HoraExibicao =>
         HoraCriacao.ToString("HH:mm");
+
+    public int? PastaId { get; set; }
 }

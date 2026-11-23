@@ -607,4 +607,26 @@ public class ApiService
                 Longitude = longitude
             });
     }
+
+
+    public Task ObterPastasAsync()
+    {
+        return GetAsync<List<Pasta>>(
+            "Pastas/GetPastas");
+    }
+
+    public async Task CriarPastaAsync(Pasta pasta)
+    {
+        await PostAsync("Pastas", pasta);
+    }
+
+    public async Task RenomearPastaAsync(int id, Pasta pasta)
+    {
+        await PutAsync($"Pastas/{id}", pasta);
+    }
+
+    public async Task ExcluirPastaAsync(int id)
+    {
+        await DeleteAsync($"Pastas/{id}");
+    }
 }
