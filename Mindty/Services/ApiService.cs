@@ -629,4 +629,18 @@ public class ApiService
     {
         await DeleteAsync($"Pastas/{id}");
     }
+
+
+    public async Task EnviarFeedbackAsync(
+        int tipoFeedback,
+        string mensagem)
+    {
+        await PostAsync(
+            "Feedbacks",
+            new
+            {
+                TipoFeedback = tipoFeedback,
+                Mensagem = mensagem
+            });
+    }
 }

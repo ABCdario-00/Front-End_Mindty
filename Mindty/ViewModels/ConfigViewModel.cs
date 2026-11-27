@@ -39,6 +39,17 @@ public partial class ConfigViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private async Task AbrirFeedbackAsync()
+    {
+        if (Shell.Current == null)
+            return;
+
+        await Shell.Current.Navigation
+            .PushModalAsync(
+                new Views.FeedbackPage());
+    }
+
+    [RelayCommand]
     private async Task AbrirSobreAppAsync()
     {
         if (Shell.Current == null)

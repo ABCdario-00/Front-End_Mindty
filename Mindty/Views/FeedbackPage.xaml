@@ -1,64 +1,123 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="Mindty.Views.FeedbackPage"
-    Title="Feedback"
-    BackgroundColor="#F4F7F6"
-    Shell.NavBarIsVisible="False">
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindty.Views.FeedbackPage"
+             Title="Feedback"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F4F7F6">
+
+    <ContentPage.Resources>
+        <ResourceDictionary Source="../Resources/Styles/TelasPrincipais.xaml" />
+    </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,*">
-        <Grid Grid.Row="0"
-              ColumnDefinitions="Auto,*,Auto"
-              Padding="24,24,24,16">
 
-            <Button
-                Text="←"
-                BackgroundColor="Transparent"
-                FontSize="24"
-                TextColor="#183642"
-                Clicked="Voltar_Clicked"
-                WidthRequest="48"/>
+        <Grid Padding="24,24,20,16"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="10">
 
-            <Label
-                Grid.Column="1"
-                Text="Feedback"
-                FontAttributes="Bold"
-                FontSize="20"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="#183642"/>
+            <VerticalStackLayout Spacing="5"
+                                 VerticalOptions="Center">
+                <Label Text="Feedback"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="23"
+                       TextColor="#183642" />
 
-            <BoxView Grid.Column="2"
-                     WidthRequest="48"
-                     Color="Transparent"/>
+                <Label Text="Sua opinião ajuda a melhorar o Mindty."
+                       FontSize="12"
+                       TextColor="#536A68" />
+            </VerticalStackLayout>
+
+            <Button Grid.Column="1"
+                    Text="×"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    Padding="0"
+                    FontSize="26"
+                    CornerRadius="24"
+                    BackgroundColor="White"
+                    TextColor="#183642"
+                    Command="{Binding VoltarCommand}"
+                    SemanticProperties.Description="Voltar" />
         </Grid>
 
-        <VerticalStackLayout
-            Grid.Row="1"
-            Padding="24"
-            Spacing="16">
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24,12,24,28"
+                                 Spacing="18">
 
-            <Label
-                Text="Sua opinião ajuda a melhorar o Mindty."
-                FontSize="16"
-                TextColor="#5A717A"/>
+                <Border BackgroundColor="White"
+                        Stroke="#CEDAD5"
+                        StrokeShape="RoundRectangle 18"
+                        StrokeThickness="1"
+                        Padding="18">
 
-            <Editor
-                x:Name="FeedbackEditor"
-                Placeholder="Escreva seu feedback..."
-                HeightRequest="180"
-                BackgroundColor="White"
-                TextColor="#183642"/>
+                    <VerticalStackLayout Spacing="12">
 
-            <Button
-                Text="Enviar feedback"
-                BackgroundColor="#85A98F"
-                TextColor="White"
-                FontAttributes="Bold"
-                CornerRadius="12"
-                HeightRequest="48"
-                Clicked="Enviar_Clicked"/>
-        </VerticalStackLayout>
+                        <Label Text="Sobre o que deseja falar?"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="16"
+                               TextColor="#183642" />
+
+                        <Label Text="Selecione o tipo de feedback:"
+                               FontSize="12"
+                               TextColor="#536A68" />
+
+                        <Picker Title="Selecione uma opção"
+                                ItemsSource="{Binding TiposFeedback}"
+                                SelectedIndex="{Binding TipoSelecionado}"
+                                TextColor="#183642"
+                                TitleColor="#84918D"
+                                BackgroundColor="#F4F7F6" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="White"
+                        Stroke="#CEDAD5"
+                        StrokeShape="RoundRectangle 18"
+                        StrokeThickness="1"
+                        Padding="18">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="Sua mensagem"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="16"
+                               TextColor="#183642" />
+
+                        <Label Text="Conte para nós sua opinião, sugestão ou problema encontrado."
+                               FontSize="12"
+                               TextColor="#536A68" />
+
+                        <Border BackgroundColor="#F4F7F6"
+                                Stroke="#CEDAD5"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="1"
+                                Padding="10">
+
+                            <Editor Text="{Binding Mensagem}"
+                                    Placeholder="Escreva sua mensagem aqui..."
+                                    PlaceholderColor="#84918D"
+                                    TextColor="#183642"
+                                    BackgroundColor="Transparent"
+                                    AutoSize="TextChanges"
+                                    MinimumHeightRequest="150"
+                                    MaxLength="2000" />
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Enviar feedback"
+                        FontFamily="OpenSansSemibold"
+                        FontSize="15"
+                        TextColor="White"
+                        BackgroundColor="#3E6C5A"
+                        CornerRadius="14"
+                        HeightRequest="54"
+                        Command="{Binding EnviarFeedbackCommand}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
     </Grid>
 </ContentPage>
