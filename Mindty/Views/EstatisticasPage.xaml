@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Mindty.Controls"
+             x:Class="Mindty.Views.EstatisticasPage"
+             Title="Estatísticas"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8F3">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="../Resources/Styles/TelasPrincipais.xaml" />
+    </ContentPage.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Spacing="0">
+                <Border BackgroundColor="#D9EBE7" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 0,0,32,32" Padding="24">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Label Text="Estatísticas"
+                                   Style="{StaticResource TituloTela}"
+                                   FontSize="25" VerticalOptions="Center" />
+                            <controls:AcoesTopo Grid.Column="1" />
+                        </Grid>
+                        <Label Text="Acompanhe o que a pessoa escolheu compartilhar."
+                               Style="{StaticResource TextoSecundario}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Padding="20,20,20,112" Spacing="16">
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Quem você quer acompanhar?"
+                                   Style="{StaticResource TituloSecao}" />
+                            <Picker Title="Selecione uma pessoa"
+                                    ItemsSource="{Binding Acompanhados}"
+                                    ItemDisplayBinding="{Binding Nome}"
+                                    SelectedItem="{Binding AcompanhadoSelecionado}"
+                                    SelectedIndexChanged="AcompanhadoPicker_SelectedIndexChanged">
+                                <Picker.Triggers>
+                                    <DataTrigger TargetType="Picker"
+                                                 Binding="{Binding IsCarregando}" Value="True">
+                                        <Setter Property="IsEnabled" Value="False" />
+                                    </DataTrigger>
+                                </Picker.Triggers>
+                            </Picker>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <ActivityIndicator IsRunning="{Binding IsCarregando}"
+                                       IsVisible="{Binding IsCarregando}"
+                                       Color="#568F80" />
+
+                    <Border Style="{StaticResource Cartao}"
+                            BackgroundColor="#E3F0E8"
+                            IsVisible="{Binding SemSelecao}">
+                        <Label Text="Selecione uma pessoa para visualizar as informações disponíveis."
+                               Style="{StaticResource TextoSecundario}"
+                               HorizontalTextAlignment="Center" />
+                    </Border>
+
+                    <VerticalStackLayout IsVisible="{Binding TemSelecao}" Spacing="16">
+                        <Label Text="{Binding PeriodoTexto}"
+                               HorizontalTextAlignment="Center"
+                               FontFamily="OpenSansSemibold" TextColor="#183642" />
+
+                        <Border Style="{StaticResource Cartao}">
+                            <VerticalStackLayout Spacing="14">
+                                <Label Text="Respiração"
+                                       Style="{StaticResource TituloSecao}" />
+                                <VerticalStackLayout IsVisible="{Binding PodeVerRespiracao}"
+                                                     Spacing="14">
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                        <Border BackgroundColor="#E3F0E8"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 14" Padding="14">
+                                            <VerticalStackLayout Spacing="4">
+                                                <Label Text="{Binding SessoesRespiracao}"
+                                                       FontSize="28"
+                                                       FontFamily="OpenSansSemibold"
+                                                       TextColor="#183642" />
+                                                <Label Text="sessões na semana"
+                                                       Style="{StaticResource TextoSecundario}" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                        <Border Grid.Column="1"
+                                                BackgroundColor="#E3F0E8"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 14" Padding="14">
+                                            <VerticalStackLayout Spacing="4">
+                                                <Label Text="{Binding TempoRespiracao}"
+                                                       FontSize="20"
+                                                       FontFamily="OpenSansSemibold"
+                                                       TextColor="#183642" />
+                                                <Label Text="tempo total"
+                                                       Style="{StaticResource TextoSecundario}" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </Grid>
+
+                                    <VerticalStackLayout
+                                        BindableLayout.ItemsSource="{Binding RespiracaoPorDia}"
+                                        Spacing="10">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                                    <Label Text="{Binding DataExibicao}"
+                                                           FontSize="12" TextColor="#536F70" />
+                                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                                        <Label Text="{Binding Quantidade, StringFormat='{}{0} sessões'}"
+                                                               FontFamily="OpenSansSemibold"
+                                                               FontSize="12" TextColor="#183642"
+                                                               HorizontalTextAlignment="End" />
+                                                        <Label Text="{Binding TempoExibicao}"
+                                                               FontSize="12" TextColor="#183642"
+                                                               HorizontalTextAlignment="End" />
+                                                    </VerticalStackLayout>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+
+                                <Label Text="Estatísticas de respiração não compartilhadas."
+                                       IsVisible="{Binding NaoPodeVerRespiracao}"
+                                       Style="{StaticResource TextoSecundario}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Style="{StaticResource Cartao}">
+                            <VerticalStackLayout Spacing="12">
+                                <Label Text="Pedidos de ajuda"
+                                       Style="{StaticResource TituloSecao}" />
+                                <VerticalStackLayout IsVisible="{Binding PodeVerEmergencia}"
+                                                     Spacing="12">
+                                    <Border BackgroundColor="#FBE9E6"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 14" Padding="14">
+                                        <VerticalStackLayout Spacing="4">
+                                            <Label Text="{Binding AcionamentosEmergencia}"
+                                                   FontSize="28" FontFamily="OpenSansSemibold"
+                                                   TextColor="#984640" />
+                                            <Label Text="acionamentos de SOS na semana"
+                                                   Style="{StaticResource TextoSecundario}" />
+                                        </VerticalStackLayout>
+                                    </Border>
+
+                                    <VerticalStackLayout
+                                        BindableLayout.ItemsSource="{Binding EmergenciaPorDia}"
+                                        Spacing="10">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid ColumnDefinitions="*,Auto">
+                                                    <Label Text="{Binding DataExibicao}"
+                                                           FontSize="12" TextColor="#536F70" />
+                                                    <Label Grid.Column="1" Text="{Binding Quantidade}"
+                                                           FontFamily="OpenSansSemibold"
+                                                           TextColor="#984640" FontSize="12" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                                <Label Text="Estatísticas de SOS não compartilhadas."
+                                       IsVisible="{Binding NaoPodeVerEmergencia}"
+                                       Style="{StaticResource TextoSecundario}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Style="{StaticResource Cartao}">
+                            <VerticalStackLayout Spacing="12">
+                                <Label Text="Notas"
+                                       Style="{StaticResource TituloSecao}" />
+                                <VerticalStackLayout IsVisible="{Binding PodeVerNotas}"
+                                                     Spacing="12">
+                                    <Border BackgroundColor="#ECE6F5"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 14" Padding="14">
+                                        <VerticalStackLayout Spacing="4">
+                                            <Label Text="{Binding NotasCompartilhadas}"
+                                                   FontSize="28" FontFamily="OpenSansSemibold"
+                                                   TextColor="#55416E" />
+                                            <Label Text="total de notas criadas na semana"
+                                                   Style="{StaticResource TextoSecundario}" />
+                                        </VerticalStackLayout>
+                                    </Border>
+
+                                    <Label Text="Inclui notas privadas e compartilhadas. O conteúdo das notas privadas não é exibido."
+                                           Style="{StaticResource TextoSecundario}" />
+
+                                    <VerticalStackLayout
+                                        BindableLayout.ItemsSource="{Binding NotasPorDia}"
+                                        Spacing="10">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid ColumnDefinitions="*,Auto">
+                                                    <Label Text="{Binding DataExibicao}"
+                                                           FontSize="12" TextColor="#536F70" />
+                                                    <Label Grid.Column="1" Text="{Binding Quantidade}"
+                                                           FontFamily="OpenSansSemibold"
+                                                           TextColor="#55416E" FontSize="12" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                                <Label Text="Estatísticas de notas não compartilhadas."
+                                       IsVisible="{Binding NaoPodeVerNotas}"
+                                       Style="{StaticResource TextoSecundario}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:SosFlutuante x:Name="SosCircular"
+                              HorizontalOptions="End" VerticalOptions="End"
+                              Margin="0,0,20,18" />
+    </Grid>
+</ContentPage>

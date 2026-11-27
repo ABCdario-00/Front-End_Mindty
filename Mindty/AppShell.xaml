@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:Mindty.Views"
+       x:Class="Mindty.AppShell"
+       FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="#FAF8F3"
+       Shell.ForegroundColor="#245B59"
+       Shell.TitleColor="#245B59"
+       Shell.NavBarHasShadow="False"
+       Shell.TabBarBackgroundColor="#FFFEFB"
+       Shell.TabBarForegroundColor="#245B59"
+       Shell.TabBarTitleColor="#245B59"
+       Shell.TabBarUnselectedColor="#718681">
+
+    <TabBar Route="principal">
+        <Tab Title="Início" Icon="ic_inicio.png" Route="inicio">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}"
+                          Route="HomePage" />
+        </Tab>
+        <Tab Title="Respirar" Icon="ic_respirar.png" Route="respirar">
+            <ShellContent ContentTemplate="{DataTemplate views:RespirarPage}"
+                          Route="RespirarPage" />
+        </Tab>
+        <Tab Title="Contatos" Icon="ic_contatos.png" Route="contatos">
+            <ShellContent ContentTemplate="{DataTemplate views:ContatosPage}"
+                          Route="ContatosPage" />
+        </Tab>
+        <Tab Title="Notas" Icon="ic_notas.png" Route="notas">
+            <ShellContent ContentTemplate="{DataTemplate views:NotasPage}"
+                          Route="NotasPage" />
+        </Tab>
+        <Tab x:Name="EstatisticasTab"
+             Title="Estatísticas"
+             Icon="ic_estatisticas.png"
+             Route="estatisticas"
+             IsVisible="False">
+            <ShellContent ContentTemplate="{DataTemplate views:EstatisticasPage}"
+                          Route="EstatisticasPage" />
+        </Tab>
+    </TabBar>
+</Shell>

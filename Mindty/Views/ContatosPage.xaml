@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Mindty.Controls"
+             x:Class="Mindty.Views.ContatosPage"
+             Title="Contatos"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8F3">
+
+    <ContentPage.Resources>
+        <ResourceDictionary Source="../Resources/Styles/TelasPrincipais.xaml" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="18">
+
+            <Border BackgroundColor="#D9EBE7"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 0,0,32,32"
+                    Padding="24">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="10">
+
+                        <Label Text="Contatos"
+                               Style="{StaticResource TituloTela}"
+                               VerticalOptions="Center" />
+
+                        <controls:AcoesTopo Grid.Column="1" />
+
+                    </Grid>
+
+                    <Label Text="Suas pessoas de confiança, por perto."
+                           Style="{StaticResource TextoSecundario}" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border Style="{StaticResource Cartao}"
+                    BackgroundColor="#FBE9E6"
+                    Stroke="#EFCFCA"
+                    Margin="20,0"
+                    IsVisible="{Binding TemContatoEmergencia}">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{Binding AbrirContatoCommand}"
+                        CommandParameter="{Binding ContatoEmergencia}" />
+                </Border.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="12">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="CONTATO DE EMERGÊNCIA"
+                               FontSize="10"
+                               CharacterSpacing="1"
+                               TextColor="#984640" />
+
+                        <Label Text="{Binding ContatoEmergencia.NomeExibicao}"
+                               Style="{StaticResource TituloSecao}" />
+
+                        <Label Text="Esta pessoa recebe seus pedidos de ajuda."
+                               Style="{StaticResource TextoSecundario}" />
+
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="1"
+                           Text="›"
+                           FontSize="28"
+                           TextColor="#984640"
+                           VerticalOptions="Center" />
+
+                </Grid>
+
+            </Border>
+
+            <Border Style="{StaticResource Cartao}"
+                    Margin="20,0"
+                    BackgroundColor="#FBEFEA"
+                    IsVisible="{Binding SemContatoEmergencia}">
+
+                <VerticalStackLayout Spacing="6">
+
+                    <Label Text="Escolha quem pode te ajudar"
+                           Style="{StaticResource TituloSecao}" />
+
+                    <Label Text="Adicione uma pessoa ou abra um contato para defini-lo como contato de emergência."
+                           Style="{StaticResource TextoSecundario}" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="10"
+                  Margin="20,0">
+
+                <Label Text="Outros contatos"
+                       Style="{StaticResource TituloSecao}"
+                       VerticalOptions="Center" />
+
+                <Button Grid.Column="1"
+                        Text="+ Adicionar"
+                        Command="{Binding AdicionarContatoCommand}" />
+
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsCarregando}"
+                               IsVisible="{Binding IsCarregando}"
+                               Color="#568F80" />
+
+        </VerticalStackLayout>
+
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding OutrosContatos}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+
+                <VerticalStackLayout Padding="24"
+                                     Spacing="6">
+
+                    <Label Text="Nenhum outro contato por aqui."
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="Use Adicionar para encontrar alguém pelo código."
+                           Style="{StaticResource TextoSecundario}"
+                           HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+
+            </CollectionView.EmptyView>
+
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Border Style="{StaticResource Cartao}"
+                            Margin="20,6">
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                  Path=BindingContext.AbrirContatoCommand}"
+                                CommandParameter="{Binding .}" />
+
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="42,*,Auto"
+                              ColumnSpacing="14">
+
+                            <Image Source="ic_contatos.png"
+                                   WidthRequest="28"
+                                   HeightRequest="28"
+                                   VerticalOptions="Center" />
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="4">
+
+                                <Label Text="{Binding NomeExibicao}"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="16" />
+
+                                <Label Text="{Binding Nome}"
+                                       Style="{StaticResource TextoSecundario}" />
+
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="2"
+                                   Text="›"
+                                   FontSize="26"
+                                   VerticalOptions="Center"
+                                   TextColor="#718681" />
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+
+            <CollectionView.Footer>
+
+                <Grid HeightRequest="112"
+                      BackgroundColor="Transparent" />
+
+            </CollectionView.Footer>
+
+        </CollectionView>
+
+        <controls:SosFlutuante x:Name="SosCircular"
+                               Grid.RowSpan="2"
+                               HorizontalOptions="End"
+                               VerticalOptions="End"
+                               Margin="0,0,20,18" />
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mindty.Views.ContatoDetalhePage"
+             Title="Editar contato"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8F3">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="../Resources/Styles/TelasPrincipais.xaml" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid Padding="20,20,20,14"
+              ColumnDefinitions="48,*,Auto" ColumnSpacing="10">
+            <Button Text="←" FontSize="23"
+                    WidthRequest="48" HeightRequest="48"
+                    Padding="0" BackgroundColor="#E3F0E8"
+                    Command="{Binding VoltarCommand}"
+                    SemanticProperties.Description="Voltar" />
+            <Label Grid.Column="1" Text="Editar contato"
+                   FontFamily="OpenSansSemibold"
+                   FontSize="20" TextColor="#183642"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="Salvar"
+                    BackgroundColor="#D9EBDF" TextColor="#183642"
+                    Command="{Binding SalvarCommand}" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,8,20,28" Spacing="20">
+                <Border Style="{StaticResource Cartao}"
+                        BackgroundColor="#E3EDF6">
+                    <VerticalStackLayout Spacing="12">
+                        <Border WidthRequest="72" HeightRequest="72"
+                                HorizontalOptions="Center"
+                                BackgroundColor="#FFFEFB"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 36">
+                            <Image Source="ic_contatos.png"
+                                   WidthRequest="36" HeightRequest="36" />
+                        </Border>
+                        <Label Text="{Binding ContatoAtual.Nome}"
+                               Style="{StaticResource TituloSecao}"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding ContatoAtual.CodCompartilhamento, StringFormat='Código: {0}'}"
+                               TextColor="#344F53"
+                               FontSize="13"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Cartao}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Como você chama essa pessoa?"
+                               Style="{StaticResource TituloSecao}" />
+                        <Border BackgroundColor="#F1F6F2"
+                                Stroke="#D4DED7"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12,4">
+                            <Entry Text="{Binding ContatoAtual.Apelido}"
+                                   Placeholder="Apelido"
+                                   MaxLength="30"
+                                   ClearButtonVisibility="WhileEditing"
+                                   BackgroundColor="Transparent"
+                                   TextColor="#183642"
+                                   PlaceholderColor="#344F53" />
+                        </Border>
+                        <Label Text="O apelido é visível apenas para você."
+                               Style="{StaticResource TextoSecundario}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Cartao}"
+                        BackgroundColor="#FBE9E6" Stroke="#EFCFCA">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="7">
+                            <Label Text="Contato de emergência"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="16" TextColor="#183642" />
+                            <Label Text="Esta pessoa receberá os pedidos de ajuda que você enviar pelo SOS."
+                                   Style="{StaticResource TextoSecundario}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding ContatoAtual.IsEmergencia}"
+                                OnColor="#C34F50"
+                                ThumbColor="#FFFFFF"
+                                VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <Label Text="Toque em Salvar para aplicar as alterações."
+                       Style="{StaticResource TextoSecundario}"
+                       HorizontalTextAlignment="Center" />
+
+                <Button Text="Remover contato"
+                        BackgroundColor="#FBE9E6"
+                        TextColor="#8B3437"
+                        Command="{Binding ExcluirCommand}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mindty.Views.VinculosPage"
+    BackgroundColor="#F4F7F6"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Cabeçalho -->
+        <Grid
+            ColumnDefinitions="Auto,*,Auto"
+            Padding="24,24,24,16">
+
+            <Button
+                Text="←"
+                FontSize="24"
+                WidthRequest="48"
+                BackgroundColor="Transparent"
+                TextColor="#183642"
+                Command="{Binding VoltarCommand}"/>
+
+            <Label
+                Grid.Column="1"
+                Text="Meus Vínculos"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="#183642"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+            <ActivityIndicator
+                Grid.Column="2"
+                WidthRequest="48"
+                IsVisible="{Binding IsCarregando}"
+                IsRunning="{Binding IsCarregando}"
+                VerticalOptions="Center"/>
+
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="24"
+                Spacing="24">
+
+                <!-- Código -->
+                <Border
+                    BackgroundColor="#E2F0EB"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout Spacing="4">
+
+                            <Label
+                                Text="Seu código"
+                                FontSize="12"
+                                TextColor="#5A717A"/>
+
+                            <Label
+                                Text="{Binding MeuCodigo}"
+                                FontSize="22"
+                                FontAttributes="Bold"
+                                TextColor="#183642"/>
+
+                            <Label
+                                Text="Compartilhe este código com alguém de confiança."
+                                FontSize="12"
+                                TextColor="#5A717A"/>
+
+                        </VerticalStackLayout>
+
+                        <Button
+                            Grid.Column="1"
+                            Text="Copiar"
+                            BackgroundColor="White"
+                            TextColor="#2A5C50"
+                            CornerRadius="12"
+                            VerticalOptions="Center"
+                            Command="{Binding CopiarCodigoCommand}"/>
+
+                    </Grid>
+                </Border>
+
+                <!-- Nova solicitação -->
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Criar novo vínculo"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#183642"/>
+
+                    <Entry
+                        Text="{Binding CodigoBusca}"
+                        Placeholder="Código da pessoa (MND-XXXX)"
+                        BackgroundColor="White"
+                        TextColor="#183642"
+                        PlaceholderColor="#7A8D94"/>
+
+                    <Label
+                        Text="Qual será o seu papel?"
+                        FontSize="13"
+                        TextColor="#5A717A"/>
+
+                    <Picker
+                        ItemsSource="{Binding Papeis}"
+                        SelectedItem="{Binding PapelSelecionado}"
+                        BackgroundColor="White"
+                        TextColor="#183642"/>
+
+                    <Label
+                        Text="Acompanhante: você poderá visualizar as informações que a outra pessoa permitir."
+                        FontSize="11"
+                        TextColor="#5A717A"/>
+
+                    <Label
+                        Text="Acompanhado: a outra pessoa poderá acompanhar as informações que você permitir."
+                        FontSize="11"
+                        TextColor="#5A717A"/>
+
+                    <Button
+                        Text="Enviar solicitação"
+                        BackgroundColor="#85A98F"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="12"
+                        HeightRequest="48"
+                        Command="{Binding EnviarSolicitacaoCommand}"/>
+
+                </VerticalStackLayout>
+
+                <BoxView
+                    HeightRequest="1"
+                    Color="#D0D9D6"/>
+
+                <!-- Recebidas -->
+                <Label
+                    Text="Solicitações recebidas"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#183642"/>
+
+                <VerticalStackLayout
+                    BindableLayout.ItemsSource="{Binding Pendentes}"
+                    Spacing="12">
+
+                    <BindableLayout.EmptyView>
+                        <Label
+                            Text="Nenhuma solicitação pendente."
+                            FontSize="13"
+                            TextColor="#5A717A"/>
+                    </BindableLayout.EmptyView>
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="16">
+
+                                <VerticalStackLayout Spacing="10">
+
+                                    <Label
+                                        Text="{Binding Solicitante.Nome}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        TextColor="#183642"/>
+
+                                    <Label
+                                        Text="{Binding Descricao}"
+                                        FontSize="12"
+                                        TextColor="#5A717A"/>
+
+                                    <Label
+                                        Text="{Binding Solicitante.CodCompartilhamento}"
+                                        FontSize="11"
+                                        TextColor="#7A8D94"/>
+
+                                    <Grid
+                                        ColumnDefinitions="*,*"
+                                        ColumnSpacing="10">
+
+                                        <Button
+                                            Text="Recusar"
+                                            BackgroundColor="Transparent"
+                                            TextColor="#B44848"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                              Path=BindingContext.RecusarCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                        <Button
+                                            Grid.Column="1"
+                                            Text="Aceitar"
+                                            BackgroundColor="#85A98F"
+                                            TextColor="White"
+                                            CornerRadius="10"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                              Path=BindingContext.AceitarCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                    </Grid>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+
+                </VerticalStackLayout>
+
+                <!-- Enviadas -->
+                <Label
+                    Text="Solicitações enviadas"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#183642"/>
+
+                <VerticalStackLayout
+                    BindableLayout.ItemsSource="{Binding Enviadas}"
+                    Spacing="12">
+
+                    <BindableLayout.EmptyView>
+                        <Label
+                            Text="Nenhuma solicitação aguardando resposta."
+                            FontSize="13"
+                            TextColor="#5A717A"/>
+                    </BindableLayout.EmptyView>
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="16">
+
+                                <VerticalStackLayout Spacing="4">
+
+                                    <Label
+                                        Text="{Binding Destinatario.Nome}"
+                                        FontAttributes="Bold"
+                                        TextColor="#183642"/>
+
+                                    <Label
+                                        Text="{Binding Descricao}"
+                                        FontSize="12"
+                                        TextColor="#5A717A"/>
+
+                                    <Label
+                                        Text="Aguardando resposta"
+                                        FontSize="11"
+                                        TextColor="#7A8D94"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+
+                </VerticalStackLayout>
+
+                <BoxView
+                    HeightRequest="1"
+                    Color="#D0D9D6"/>
+
+                <!-- Acompanhando -->
+                <Label
+                    Text="Pessoas que acompanho"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#183642"/>
+
+                <VerticalStackLayout
+                    BindableLayout.ItemsSource="{Binding Acompanhando}"
+                    Spacing="12">
+
+                    <BindableLayout.EmptyView>
+                        <Label
+                            Text="Você ainda não acompanha ninguém."
+                            FontSize="13"
+                            TextColor="#5A717A"/>
+                    </BindableLayout.EmptyView>
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="16">
+
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <VerticalStackLayout>
+
+                                        <Label
+                                            Text="{Binding Usuario.Nome}"
+                                            FontAttributes="Bold"
+                                            TextColor="#183642"/>
+
+                                        <Label
+                                            Text="{Binding Usuario.CodCompartilhamento}"
+                                            FontSize="11"
+                                            TextColor="#5A717A"/>
+
+                                    </VerticalStackLayout>
+
+                                    <Button
+                                        Grid.Column="1"
+                                        Text="Remover"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#B44848"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                          Path=BindingContext.RemoverCommand}"
+                                        CommandParameter="{Binding .}"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+
+                </VerticalStackLayout>
+
+                <!-- Me acompanham -->
+                <Label
+                    Text="Meus acompanhantes"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#183642"/>
+
+                <VerticalStackLayout
+                    BindableLayout.ItemsSource="{Binding MeusAcompanhantes}"
+                    Spacing="12">
+
+                    <BindableLayout.EmptyView>
+                        <Label
+                            Text="Você ainda não possui acompanhantes."
+                            FontSize="13"
+                            TextColor="#5A717A"/>
+                    </BindableLayout.EmptyView>
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="16">
+
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <VerticalStackLayout>
+
+                                        <Label
+                                            Text="{Binding Usuario.Nome}"
+                                            FontAttributes="Bold"
+                                            TextColor="#183642"/>
+
+                                        <Label
+                                            Text="{Binding Usuario.CodCompartilhamento}"
+                                            FontSize="11"
+                                            TextColor="#5A717A"/>
+
+                                    </VerticalStackLayout>
+
+                                    <Button
+                                        Grid.Column="1"
+                                        Text="Remover"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#B44848"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                          Path=BindingContext.RemoverCommand}"
+                                        CommandParameter="{Binding .}"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+
+                </VerticalStackLayout>
+
+                <Grid HeightRequest="40" BackgroundColor="Transparent"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+</ContentPage>
