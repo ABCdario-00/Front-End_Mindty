@@ -1,3 +1,4 @@
+using CommunityToolkit.Maui.Storage;
 using Mindty.ViewModels;
 
 namespace Mindty.Views;
@@ -60,6 +61,50 @@ public partial class EstatisticasPage : ContentPage
         finally
         {
             _abrindoConfiguracoes = false;
+        }
+    }
+
+    private async void BaixarRelatorio_Clicked(
+    object? sender,
+    EventArgs e)
+    {
+        if (_viewModel.IsCarregando ||
+            !_viewModel.TemSelecao ||
+            _viewModel.AcompanhadoSelecionado == null)
+            return;
+
+        try
+        {
+            var pdf = await App.Api.BaixarRelatorioEstatisticasAsync(
+                _viewModel.AcompanhadoSelecionado.Id);
+
+            using var arquivo = new MemoryStream(pdf);
+
+            var resultado = await FileSaver.Default.SaveAsync(
+                $"Relatorio_Mindty_{DateTime.Now:yyyyMMdd_HHmm}.pdf",
+                arquivo);
+
+            if (resultado.IsSuccessful)
+            {
+                await DisplayAlertAsync(
+                    "Relatório",
+                    "O relatório foi salvo com sucesso!",
+                    "OK");
+            }
+            else if (resultado.Exception != null)
+            {
+                await DisplayAlertAsync(
+                    "Erro",
+                    resultado.Exception.Message,
+                    "OK");
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Erro ao gerar relatório",
+                ex.Message,
+                "OK");
         }
     }
 }

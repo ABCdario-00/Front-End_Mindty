@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using System.Net.Http;
 using Microsoft.Maui.Networking;
+using System.Runtime.InteropServices;
 
 namespace Mindty.Services;
 
@@ -14,8 +15,21 @@ public sealed class ConexaoIndisponivelException : Exception
 
 public sealed class ConexaoApiHandler : DelegatingHandler
 {
-    public static bool SemRede =>
-        Connectivity.Current.NetworkAccess == NetworkAccess.None;
+    public static bool SemRede
+    {
+        get
+        {
+            try
+            {
+                return Connectivity.Current.NetworkAccess ==
+                       NetworkAccess.None;
+            }
+            catch (COMException)
+            {
+                return false;
+            }
+        }
+    }
 
     public ConexaoApiHandler() : base(new HttpClientHandler())
     {

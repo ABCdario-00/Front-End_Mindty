@@ -258,7 +258,7 @@ public partial class RespirarViewModel : BaseViewModel
             return "Sessões com menos de dois segundos não entram nas estatísticas.";
 
         if (ConexaoApiHandler.SemRede)
-        {
+        { 
             return "Você está offline. Esta sessão não foi salva nas estatísticas " +
                 "e não será enviada depois.";
         }

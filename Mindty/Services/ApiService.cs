@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using Mindty.Models;
+using CommunityToolkit.Maui.Storage;
 
 namespace Mindty.Services;
 
@@ -525,6 +526,59 @@ public class ApiService
     {
         return GetAsync<EstatisticasAcompanhadoResponse>(
             $"Estatisticas/Acompanhado/{acompanhadoId}");
+    }
+
+    public Task<byte[]> BaixarRelatorioEstatisticasAsync(
+    int acompanhadoId)
+    {
+        return BaixarArquivoAutenticadoAsync(
+            $"Estatisticas/Acompanhado/{acompanhadoId}/Relatorio");
+    }
+
+    private async Task<byte[]> BaixarArquivoAutenticadoAsync(
+        string rota,
+        bool tentarRefresh = true)
+    {
+        var token = await SecureStorage.Default.GetAsync(
+            AccessTokenKey);
+
+        var response = await EnviarBrutoAsync(
+            HttpMethod.Get,
+            rota,
+            null,
+            token);
+
+        if (response.StatusCode == HttpStatusCode.Unauthorized &&
+            tentarRefresh)
+        {
+            response.Dispose();
+
+            if (await RenovarTokenAsync())
+            {
+                return await BaixarArquivoAutenticadoAsync(
+                    rota,
+                    false);
+            }
+
+            throw new InvalidOperationException(
+                "Sua sessão expirou. Faça login novamente.");
+        }
+
+        using (response)
+        {
+            if (!response.IsSuccessStatusCode)
+            {
+                var conteudo =
+                    await response.Content.ReadAsStringAsync();
+
+                throw new InvalidOperationException(
+                    ObterMensagemErro(
+                        conteudo,
+                        (int)response.StatusCode));
+            }
+
+            return await response.Content.ReadAsByteArrayAsync();
+        }
     }
 
     public Task<List<Notificacao>?>
