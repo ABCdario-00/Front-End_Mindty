@@ -4,7 +4,7 @@
              x:Class="Mindty.Views.FeedbackPage"
              Title="Feedback"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="#F4F7F6">
+             BackgroundColor="{DynamicResource AppBackground}">
 
     <ContentPage.Resources>
         <ResourceDictionary Source="../Resources/Styles/TelasPrincipais.xaml" />
@@ -21,7 +21,7 @@
                 <Label Text="Feedback"
                        FontFamily="OpenSansSemibold"
                        FontSize="23"
-                       TextColor="#183642" />
+                       TextColor="{DynamicResource AppText}" />
 
                 <Label Text="Sua opinião ajuda a melhorar o Mindty."
                        FontSize="12"
@@ -36,7 +36,7 @@
                     FontSize="26"
                     CornerRadius="24"
                     BackgroundColor="White"
-                    TextColor="#183642"
+                    TextColor="{DynamicResource AppText}"
                     Command="{Binding VoltarCommand}"
                     SemanticProperties.Description="Voltar" />
         </Grid>
@@ -56,7 +56,7 @@
                         <Label Text="Sobre o que deseja falar?"
                                FontFamily="OpenSansSemibold"
                                FontSize="16"
-                               TextColor="#183642" />
+                               TextColor="{DynamicResource AppText}" />
 
                         <Label Text="Selecione o tipo de feedback:"
                                FontSize="12"
@@ -65,9 +65,9 @@
                         <Picker Title="Selecione uma opção"
                                 ItemsSource="{Binding TiposFeedback}"
                                 SelectedIndex="{Binding TipoSelecionado}"
-                                TextColor="#183642"
+                                TextColor="{DynamicResource AppText}"
                                 TitleColor="#84918D"
-                                BackgroundColor="#F4F7F6" />
+                                BackgroundColor="{DynamicResource AppBackground}" />
 
                     </VerticalStackLayout>
                 </Border>
@@ -83,13 +83,13 @@
                         <Label Text="Sua mensagem"
                                FontFamily="OpenSansSemibold"
                                FontSize="16"
-                               TextColor="#183642" />
+                               TextColor="{DynamicResource AppText}" />
 
                         <Label Text="Conte para nós sua opinião, sugestão ou problema encontrado."
                                FontSize="12"
                                TextColor="#536A68" />
 
-                        <Border BackgroundColor="#F4F7F6"
+                        <Border BackgroundColor="{DynamicResource AppBackground}"
                                 Stroke="#CEDAD5"
                                 StrokeShape="RoundRectangle 12"
                                 StrokeThickness="1"
@@ -98,7 +98,7 @@
                             <Editor Text="{Binding Mensagem}"
                                     Placeholder="Escreva sua mensagem aqui..."
                                     PlaceholderColor="#84918D"
-                                    TextColor="#183642"
+                                    TextColor="{DynamicResource AppText}"
                                     BackgroundColor="Transparent"
                                     AutoSize="TextChanges"
                                     MinimumHeightRequest="150"

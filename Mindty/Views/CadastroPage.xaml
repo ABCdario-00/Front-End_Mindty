@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Mindty.Views.CadastroPage"
-    BackgroundColor="#F4F7F6"
+    BackgroundColor="{DynamicResource AppBackground}"
     Shell.NavBarIsVisible="False">
 
     <ScrollView>
@@ -17,37 +17,37 @@
                 Text="Bem-vindo ao Mindty"
                 FontSize="28"
                 FontAttributes="Bold"
-                TextColor="#183642"
+                TextColor="{DynamicResource AppText}"
                 HorizontalOptions="Center"/>
 
             <Label
                 Text="Crie seu perfil para começar."
-                TextColor="#5A717A"
+                TextColor="{DynamicResource AppSecondaryText}"
                 HorizontalOptions="Center"/>
 
             <Entry
                 x:Name="NomeEntry"
                 Placeholder="Seu nome"
                 BackgroundColor="White"
-                TextColor="#183642"
+                TextColor="{DynamicResource AppText}"
                 PlaceholderColor="#7A8D94"/>
 
             <Picker
                 x:Name="GeneroPicker"
                 Title="Como devemos nos referir a você?"
                 BackgroundColor="White"
-                TextColor="#183642"/>
+                TextColor="{DynamicResource AppText}"/>
 
             <Label
                 Text="Você poderá vincular um e-mail posteriormente nas configurações."
                 FontSize="12"
-                TextColor="#5A717A"
+                TextColor="{DynamicResource AppSecondaryText}"
                 HorizontalTextAlignment="Center"/>
 
             <Button
                 x:Name="CadastrarButton"
                 Text="Começar"
-                BackgroundColor="#85A98F"
+                BackgroundColor="{DynamicResource AppPrimary}"
                 TextColor="White"
                 FontAttributes="Bold"
                 CornerRadius="12"
@@ -57,7 +57,7 @@
             <Button
                 Text="Já tenho uma conta vinculada"
                 BackgroundColor="Transparent"
-                TextColor="#5A717A"
+                TextColor="{DynamicResource AppSecondaryText}"
                 Clicked="Login_Clicked"/>
 
         </VerticalStackLayout>

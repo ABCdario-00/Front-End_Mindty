@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Mindty.Services;
+using CommunityToolkit.Maui;
 
 namespace Mindty;
 
@@ -11,6 +12,7 @@ public static class MauiProgram
 
         builder
             .UseMauiApp<App>()
+            .UseMauiCommunityToolkit()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Mindty.Views.LoginPage"
     Title="Entrar"
-    BackgroundColor="#F4F7F6">
+    BackgroundColor="{DynamicResource AppBackground}">
 
     <ScrollView>
         <VerticalStackLayout
@@ -17,12 +17,12 @@
                 Text="Entrar"
                 FontSize="28"
                 FontAttributes="Bold"
-                TextColor="#183642"
+                TextColor="{DynamicResource AppText}"
                 HorizontalOptions="Center"/>
 
             <Label
                 Text="Entre com uma conta que possui e-mail vinculado."
-                TextColor="#5A717A"
+                TextColor="{DynamicResource AppSecondaryText}"
                 HorizontalOptions="Center"
                 HorizontalTextAlignment="Center"/>
 
@@ -31,7 +31,7 @@
                 Placeholder="E-mail"
                 Keyboard="Email"
                 BackgroundColor="White"
-                TextColor="#183642"
+                TextColor="{DynamicResource AppText}"
                 PlaceholderColor="#7A8D94"/>
 
             <Grid ColumnDefinitions="*,Auto">
@@ -41,21 +41,33 @@
                     Placeholder="Senha"
                     IsPassword="True"
                     BackgroundColor="White"
-                    TextColor="#183642"
+                    TextColor="{DynamicResource AppText}"
                     PlaceholderColor="#7A8D94"/>
 
                 <Button
                     Grid.Column="1"
                     Text="👁"
                     BackgroundColor="Transparent"
-                    TextColor="#183642"
+                    TextColor="{DynamicResource AppText}"
                     Clicked="AlternarSenha_Clicked"/>
             </Grid>
+
+            <Label
+                Text="Esqueci a minha senha."
+                TextColor="{DynamicResource AppSecondaryText}"
+                FontSize="13"
+                TextDecorations="Underline"
+                Margin="3,0,0,0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Tapped="EsqueciSenha_Tapped"/>
+                </Label.GestureRecognizers>
+            </Label>
 
             <Button
                 x:Name="EntrarButton"
                 Text="Entrar"
-                BackgroundColor="#85A98F"
+                BackgroundColor="{DynamicResource AppPrimary}"
                 TextColor="White"
                 FontAttributes="Bold"
                 CornerRadius="12"
@@ -65,7 +77,7 @@
             <Button
                 Text="Criar uma nova conta"
                 BackgroundColor="Transparent"
-                TextColor="#5A717A"
+                TextColor="{DynamicResource AppSecondaryText}"
                 Clicked="CriarConta_Clicked"/>
 
         </VerticalStackLayout>

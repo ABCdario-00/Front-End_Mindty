@@ -9,6 +9,18 @@ public partial class ContaPage : ContentPage
     public ContaPage()
     {
         InitializeComponent();
+
+        AltoContrasteSwitch.IsToggled =
+            Preferences.Default.Get(
+                "mindty_alto_contraste",
+                false);
+    }
+
+    private void AltoContraste_Toggled(
+    object sender,
+    ToggledEventArgs e)
+    {
+        App.AplicarModoAltoContraste(e.Value);
     }
 
     protected override async void OnAppearing()

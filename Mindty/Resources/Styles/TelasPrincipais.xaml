@@ -6,19 +6,19 @@
     <Style TargetType="Label">
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="TextColor" Value="#183642" />
+        <Setter Property="TextColor" Value="{DynamicResource AppText}" />
     </Style>
 
     <Style x:Key="TituloTela" TargetType="Label">
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
         <Setter Property="FontSize" Value="28" />
-        <Setter Property="TextColor" Value="#183642" />
+        <Setter Property="TextColor" Value="{DynamicResource AppText}" />
     </Style>
 
     <Style x:Key="TituloSecao" TargetType="Label">
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
         <Setter Property="FontSize" Value="18" />
-        <Setter Property="TextColor" Value="#183642" />
+        <Setter Property="TextColor" Value="{DynamicResource AppText}" />
     </Style>
 
     <Style x:Key="TextoSecundario" TargetType="Label">
@@ -42,13 +42,13 @@
         <Setter Property="MinimumHeightRequest" Value="48" />
         <Setter Property="Padding" Value="14,8" />
         <Setter Property="BackgroundColor" Value="#E3F0E8" />
-        <Setter Property="TextColor" Value="#183642" />
+        <Setter Property="TextColor" Value="{DynamicResource AppText}" />
     </Style>
 
     <Style TargetType="Picker">
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="TextColor" Value="#183642" />
+        <Setter Property="TextColor" Value="{DynamicResource AppText}" />
         <Setter Property="TitleColor" Value="#344F53" />
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="MinimumHeightRequest" Value="48" />
@@ -57,14 +57,14 @@
     <Style TargetType="Entry">
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="TextColor" Value="#183642" />
+        <Setter Property="TextColor" Value="{DynamicResource AppText}" />
         <Setter Property="PlaceholderColor" Value="#344F53" />
     </Style>
 
     <Style TargetType="Editor">
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="TextColor" Value="#183642" />
+        <Setter Property="TextColor" Value="{DynamicResource AppText}" />
         <Setter Property="PlaceholderColor" Value="#344F53" />
     </Style>
 </ResourceDictionary>

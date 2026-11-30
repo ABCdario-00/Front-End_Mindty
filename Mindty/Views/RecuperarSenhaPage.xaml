@@ -1,0 +1,213 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mindty.Views.RecuperarSenhaPage"
+    Title="Recuperar senha"
+    BackgroundColor="{DynamicResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="32"
+            Spacing="20"
+            VerticalOptions="Center">
+
+            <Label
+                x:Name="TituloLabel"
+                Text="Recuperar senha"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="{DynamicResource AppText}"
+                HorizontalOptions="Center"/>
+
+            <Label
+                x:Name="DescricaoLabel"
+                Text="Informe o e-mail vinculado à sua conta para receber um código de recuperação."
+                TextColor="{DynamicResource AppSecondaryText}"
+                HorizontalTextAlignment="Center"/>
+
+
+            <VerticalStackLayout
+                x:Name="EmailLayout"
+                Spacing="15">
+
+                <Entry
+                    x:Name="EmailEntry"
+                    Placeholder="E-mail"
+                    Keyboard="Email"
+                    BackgroundColor="White"
+                    TextColor="{DynamicResource AppText}"
+                    PlaceholderColor="#7A8D94"/>
+
+                <Button
+                    x:Name="EnviarCodigoButton"
+                    Text="Enviar código"
+                    BackgroundColor="{DynamicResource AppPrimary}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    Clicked="EnviarCodigo_Clicked"/>
+
+            </VerticalStackLayout>
+
+
+            <VerticalStackLayout
+            x:Name="CodigoLayout"
+            IsVisible="False"
+            Spacing="25">
+
+                <Grid
+                ColumnDefinitions="*,*,*,*,*,*"
+                RowDefinitions="55,2"
+                ColumnSpacing="12">
+
+                    <Entry
+                    x:Name="Codigo1"
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    MaxLength="1"
+                    Keyboard="Numeric"
+                    FontSize="24"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource AppText}"
+                    TextChanged="Codigo_TextChanged"/>
+
+                    <Entry
+                    x:Name="Codigo2"
+                    Grid.Column="1"
+                    Grid.Row="0"
+                    MaxLength="1"
+                    Keyboard="Numeric"
+                    FontSize="24"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource AppText}"
+                    TextChanged="Codigo_TextChanged"/>
+
+                    <Entry
+                    x:Name="Codigo3"
+                    Grid.Column="2"
+                    Grid.Row="0"
+                    MaxLength="1"
+                    Keyboard="Numeric"
+                    FontSize="24"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource AppText}"
+                    TextChanged="Codigo_TextChanged"/>
+
+                    <Entry
+                    x:Name="Codigo4"
+                    Grid.Column="3"
+                    Grid.Row="0"
+                    MaxLength="1"
+                    Keyboard="Numeric"
+                    FontSize="24"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource AppText}"
+                    TextChanged="Codigo_TextChanged"/>
+
+                    <Entry
+                    x:Name="Codigo5"
+                    Grid.Column="4"
+                    Grid.Row="0"
+                    MaxLength="1"
+                    Keyboard="Numeric"
+                    FontSize="24"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource AppText}"
+                    TextChanged="Codigo_TextChanged"/>
+
+                    <Entry
+                    x:Name="Codigo6"
+                    Grid.Column="5"
+                    Grid.Row="0"
+                    MaxLength="1"
+                    Keyboard="Numeric"
+                    FontSize="24"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource AppText}"
+                    TextChanged="Codigo_TextChanged"/>
+
+                    <BoxView Grid.Column="0" Grid.Row="1" Color="#AAB4B8" HeightRequest="1"/>
+                    <BoxView Grid.Column="1" Grid.Row="1" Color="#AAB4B8" HeightRequest="1"/>
+                    <BoxView Grid.Column="2" Grid.Row="1" Color="#AAB4B8" HeightRequest="1"/>
+                    <BoxView Grid.Column="3" Grid.Row="1" Color="#AAB4B8" HeightRequest="1"/>
+                    <BoxView Grid.Column="4" Grid.Row="1" Color="#AAB4B8" HeightRequest="1"/>
+                    <BoxView Grid.Column="5" Grid.Row="1" Color="#AAB4B8" HeightRequest="1"/>
+
+                </Grid>
+
+                <Label
+                x:Name="ReenviarLabel"
+                Text="Aguarde 30 segundos para reenviar."
+                TextColor="#AAB4B8"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer
+                        Tapped="ReenviarCodigo_Tapped"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Button
+                    x:Name="VerificarCodigoButton"
+                    Text="PRÓXIMO"
+                    BackgroundColor="#F47F6B"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="3"
+                    HeightRequest="50"
+                    Clicked="VerificarCodigo_Clicked"/>
+
+            </VerticalStackLayout>
+
+
+            <VerticalStackLayout
+                x:Name="SenhaLayout"
+                IsVisible="False"
+                Spacing="15">
+
+                <Entry
+                    x:Name="NovaSenhaEntry"
+                    Placeholder="Nova senha"
+                    IsPassword="True"
+                    BackgroundColor="White"
+                    TextColor="{DynamicResource AppText}"
+                    PlaceholderColor="#7A8D94"/>
+
+                <Entry
+                    x:Name="ConfirmarSenhaEntry"
+                    Placeholder="Confirmar nova senha"
+                    IsPassword="True"
+                    BackgroundColor="White"
+                    TextColor="{DynamicResource AppText}"
+                    PlaceholderColor="#7A8D94"/>
+
+                <Button
+                    x:Name="RedefinirSenhaButton"
+                    Text="Alterar senha"
+                    BackgroundColor="{DynamicResource AppPrimary}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    Clicked="RedefinirSenha_Clicked"/>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

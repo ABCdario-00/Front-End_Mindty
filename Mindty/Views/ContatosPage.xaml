@@ -42,7 +42,7 @@
             </Border>
 
             <Border Style="{StaticResource Cartao}"
-                    BackgroundColor="#FBE9E6"
+                    BackgroundColor="{DynamicResource AppDangerSurface}"
                     Stroke="#EFCFCA"
                     Margin="20,0"
                     IsVisible="{Binding TemContatoEmergencia}">

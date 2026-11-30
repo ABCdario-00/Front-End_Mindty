@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Mindty.Views.VinculosPage"
-    BackgroundColor="#F4F7F6"
+    BackgroundColor="{DynamicResource AppBackground}"
     Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*">
@@ -19,7 +19,7 @@
                 FontSize="24"
                 WidthRequest="48"
                 BackgroundColor="Transparent"
-                TextColor="#183642"
+                TextColor="{DynamicResource AppText}"
                 Command="{Binding VoltarCommand}"/>
 
             <Label
@@ -27,7 +27,7 @@
                 Text="Meus Vínculos"
                 FontSize="22"
                 FontAttributes="Bold"
-                TextColor="#183642"
+                TextColor="{DynamicResource AppText}"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"/>
 
@@ -48,7 +48,7 @@
 
                 <!-- Código -->
                 <Border
-                    BackgroundColor="#E2F0EB"
+                    BackgroundColor="{DynamicResource AppSoftSurface}"
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 16"
                     Padding="18">
@@ -60,18 +60,18 @@
                             <Label
                                 Text="Seu código"
                                 FontSize="12"
-                                TextColor="#5A717A"/>
+                                TextColor="{DynamicResource AppSecondaryText}"/>
 
                             <Label
                                 Text="{Binding MeuCodigo}"
                                 FontSize="22"
                                 FontAttributes="Bold"
-                                TextColor="#183642"/>
+                                TextColor="{DynamicResource AppText}"/>
 
                             <Label
                                 Text="Compartilhe este código com alguém de confiança."
                                 FontSize="12"
-                                TextColor="#5A717A"/>
+                                TextColor="{DynamicResource AppSecondaryText}"/>
 
                         </VerticalStackLayout>
 
@@ -94,39 +94,39 @@
                         Text="Criar novo vínculo"
                         FontSize="18"
                         FontAttributes="Bold"
-                        TextColor="#183642"/>
+                        TextColor="{DynamicResource AppText}"/>
 
                     <Entry
                         Text="{Binding CodigoBusca}"
                         Placeholder="Código da pessoa (MND-XXXX)"
                         BackgroundColor="White"
-                        TextColor="#183642"
+                        TextColor="{DynamicResource AppText}"
                         PlaceholderColor="#7A8D94"/>
 
                     <Label
                         Text="Qual será o seu papel?"
                         FontSize="13"
-                        TextColor="#5A717A"/>
+                        TextColor="{DynamicResource AppSecondaryText}"/>
 
                     <Picker
                         ItemsSource="{Binding Papeis}"
                         SelectedItem="{Binding PapelSelecionado}"
                         BackgroundColor="White"
-                        TextColor="#183642"/>
+                        TextColor="{DynamicResource AppText}"/>
 
                     <Label
                         Text="Acompanhante: você poderá visualizar as informações que a outra pessoa permitir."
                         FontSize="11"
-                        TextColor="#5A717A"/>
+                        TextColor="{DynamicResource AppSecondaryText}"/>
 
                     <Label
                         Text="Acompanhado: a outra pessoa poderá acompanhar as informações que você permitir."
                         FontSize="11"
-                        TextColor="#5A717A"/>
+                        TextColor="{DynamicResource AppSecondaryText}"/>
 
                     <Button
                         Text="Enviar solicitação"
-                        BackgroundColor="#85A98F"
+                        BackgroundColor="{DynamicResource AppPrimary}"
                         TextColor="White"
                         FontAttributes="Bold"
                         CornerRadius="12"
@@ -137,14 +137,14 @@
 
                 <BoxView
                     HeightRequest="1"
-                    Color="#D0D9D6"/>
+                    Color="{DynamicResource AppBorder}"/>
 
                 <!-- Recebidas -->
                 <Label
                     Text="Solicitações recebidas"
                     FontSize="18"
                     FontAttributes="Bold"
-                    TextColor="#183642"/>
+                    TextColor="{DynamicResource AppText}"/>
 
                 <VerticalStackLayout
                     BindableLayout.ItemsSource="{Binding Pendentes}"
@@ -154,7 +154,7 @@
                         <Label
                             Text="Nenhuma solicitação pendente."
                             FontSize="13"
-                            TextColor="#5A717A"/>
+                            TextColor="{DynamicResource AppSecondaryText}"/>
                     </BindableLayout.EmptyView>
 
                     <BindableLayout.ItemTemplate>
@@ -172,12 +172,12 @@
                                         Text="{Binding Solicitante.Nome}"
                                         FontSize="16"
                                         FontAttributes="Bold"
-                                        TextColor="#183642"/>
+                                        TextColor="{DynamicResource AppText}"/>
 
                                     <Label
                                         Text="{Binding Descricao}"
                                         FontSize="12"
-                                        TextColor="#5A717A"/>
+                                        TextColor="{DynamicResource AppSecondaryText}"/>
 
                                     <Label
                                         Text="{Binding Solicitante.CodCompartilhamento}"
@@ -191,7 +191,7 @@
                                         <Button
                                             Text="Recusar"
                                             BackgroundColor="Transparent"
-                                            TextColor="#B44848"
+                                            TextColor="{DynamicResource AppDanger}"
                                             Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
                                                               Path=BindingContext.RecusarCommand}"
                                             CommandParameter="{Binding .}"/>
@@ -199,7 +199,7 @@
                                         <Button
                                             Grid.Column="1"
                                             Text="Aceitar"
-                                            BackgroundColor="#85A98F"
+                                            BackgroundColor="{DynamicResource AppPrimary}"
                                             TextColor="White"
                                             CornerRadius="10"
                                             Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
@@ -222,7 +222,7 @@
                     Text="Solicitações enviadas"
                     FontSize="18"
                     FontAttributes="Bold"
-                    TextColor="#183642"/>
+                    TextColor="{DynamicResource AppText}"/>
 
                 <VerticalStackLayout
                     BindableLayout.ItemsSource="{Binding Enviadas}"
@@ -232,7 +232,7 @@
                         <Label
                             Text="Nenhuma solicitação aguardando resposta."
                             FontSize="13"
-                            TextColor="#5A717A"/>
+                            TextColor="{DynamicResource AppSecondaryText}"/>
                     </BindableLayout.EmptyView>
 
                     <BindableLayout.ItemTemplate>
@@ -249,12 +249,12 @@
                                     <Label
                                         Text="{Binding Destinatario.Nome}"
                                         FontAttributes="Bold"
-                                        TextColor="#183642"/>
+                                        TextColor="{DynamicResource AppText}"/>
 
                                     <Label
                                         Text="{Binding Descricao}"
                                         FontSize="12"
-                                        TextColor="#5A717A"/>
+                                        TextColor="{DynamicResource AppSecondaryText}"/>
 
                                     <Label
                                         Text="Aguardando resposta"
@@ -272,14 +272,14 @@
 
                 <BoxView
                     HeightRequest="1"
-                    Color="#D0D9D6"/>
+                    Color="{DynamicResource AppBorder}"/>
 
                 <!-- Acompanhando -->
                 <Label
                     Text="Pessoas que acompanho"
                     FontSize="18"
                     FontAttributes="Bold"
-                    TextColor="#183642"/>
+                    TextColor="{DynamicResource AppText}"/>
 
                 <VerticalStackLayout
                     BindableLayout.ItemsSource="{Binding Acompanhando}"
@@ -289,7 +289,7 @@
                         <Label
                             Text="Você ainda não acompanha ninguém."
                             FontSize="13"
-                            TextColor="#5A717A"/>
+                            TextColor="{DynamicResource AppSecondaryText}"/>
                     </BindableLayout.EmptyView>
 
                     <BindableLayout.ItemTemplate>
@@ -308,12 +308,12 @@
                                         <Label
                                             Text="{Binding Usuario.Nome}"
                                             FontAttributes="Bold"
-                                            TextColor="#183642"/>
+                                            TextColor="{DynamicResource AppText}"/>
 
                                         <Label
                                             Text="{Binding Usuario.CodCompartilhamento}"
                                             FontSize="11"
-                                            TextColor="#5A717A"/>
+                                            TextColor="{DynamicResource AppSecondaryText}"/>
 
                                     </VerticalStackLayout>
 
@@ -321,7 +321,7 @@
                                         Grid.Column="1"
                                         Text="Remover"
                                         BackgroundColor="Transparent"
-                                        TextColor="#B44848"
+                                        TextColor="{DynamicResource AppDanger}"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
                                                           Path=BindingContext.RemoverCommand}"
                                         CommandParameter="{Binding .}"/>
@@ -340,7 +340,7 @@
                     Text="Meus acompanhantes"
                     FontSize="18"
                     FontAttributes="Bold"
-                    TextColor="#183642"/>
+                    TextColor="{DynamicResource AppText}"/>
 
                 <VerticalStackLayout
                     BindableLayout.ItemsSource="{Binding MeusAcompanhantes}"
@@ -350,7 +350,7 @@
                         <Label
                             Text="Você ainda não possui acompanhantes."
                             FontSize="13"
-                            TextColor="#5A717A"/>
+                            TextColor="{DynamicResource AppSecondaryText}"/>
                     </BindableLayout.EmptyView>
 
                     <BindableLayout.ItemTemplate>
@@ -369,12 +369,12 @@
                                         <Label
                                             Text="{Binding Usuario.Nome}"
                                             FontAttributes="Bold"
-                                            TextColor="#183642"/>
+                                            TextColor="{DynamicResource AppText}"/>
 
                                         <Label
                                             Text="{Binding Usuario.CodCompartilhamento}"
                                             FontSize="11"
-                                            TextColor="#5A717A"/>
+                                            TextColor="{DynamicResource AppSecondaryText}"/>
 
                                     </VerticalStackLayout>
 
@@ -382,7 +382,7 @@
                                         Grid.Column="1"
                                         Text="Remover"
                                         BackgroundColor="Transparent"
-                                        TextColor="#B44848"
+                                        TextColor="{DynamicResource AppDanger}"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
                                                           Path=BindingContext.RemoverCommand}"
                                         CommandParameter="{Binding .}"/>

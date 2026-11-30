@@ -81,4 +81,11 @@ public partial class LoginPage : ContentPage
     {
         await Navigation.PopAsync();
     }
+
+    private async void EsqueciSenha_Tapped(
+        object sender,
+        TappedEventArgs e)
+    {
+        await Navigation.PushAsync(new RecuperarSenhaPage(_apiService));
+    }
 }

@@ -19,10 +19,10 @@
                     SemanticProperties.Description="Voltar" />
             <Label Grid.Column="1" Text="Editar contato"
                    FontFamily="OpenSansSemibold"
-                   FontSize="20" TextColor="#183642"
+                   FontSize="20" TextColor="{DynamicResource AppText}"
                    VerticalOptions="Center" />
             <Button Grid.Column="2" Text="Salvar"
-                    BackgroundColor="#D9EBDF" TextColor="#183642"
+                    BackgroundColor="#D9EBDF" TextColor="{DynamicResource AppText}"
                     Command="{Binding SalvarCommand}" />
         </Grid>
 
@@ -62,7 +62,7 @@
                                    MaxLength="30"
                                    ClearButtonVisibility="WhileEditing"
                                    BackgroundColor="Transparent"
-                                   TextColor="#183642"
+                                   TextColor="{DynamicResource AppText}"
                                    PlaceholderColor="#344F53" />
                         </Border>
                         <Label Text="O apelido é visível apenas para você."
@@ -71,19 +71,19 @@
                 </Border>
 
                 <Border Style="{StaticResource Cartao}"
-                        BackgroundColor="#FBE9E6" Stroke="#EFCFCA">
+                        BackgroundColor="{DynamicResource AppDangerSurface}" Stroke="#EFCFCA">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                         <VerticalStackLayout Spacing="7">
                             <Label Text="Contato de emergência"
                                    FontFamily="OpenSansSemibold"
-                                   FontSize="16" TextColor="#183642" />
+                                   FontSize="16" TextColor="{DynamicResource AppText}" />
                             <Label Text="Esta pessoa receberá os pedidos de ajuda que você enviar pelo SOS."
                                    Style="{StaticResource TextoSecundario}" />
                         </VerticalStackLayout>
                         <Switch Grid.Column="1"
                                 IsToggled="{Binding ContatoAtual.IsEmergencia}"
                                 OnColor="#C34F50"
-                                ThumbColor="#FFFFFF"
+                                ThumbColor="{DynamicResource AppSurface}"
                                 VerticalOptions="Center" />
                     </Grid>
                 </Border>
@@ -93,7 +93,7 @@
                        HorizontalTextAlignment="Center" />
 
                 <Button Text="Remover contato"
-                        BackgroundColor="#FBE9E6"
+                        BackgroundColor="{DynamicResource AppDangerSurface}"
                         TextColor="#8B3437"
                         Command="{Binding ExcluirCommand}" />
             </VerticalStackLayout>

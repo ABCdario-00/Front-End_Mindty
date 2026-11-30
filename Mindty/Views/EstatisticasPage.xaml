@@ -44,6 +44,18 @@
                                     </DataTrigger>
                                 </Picker.Triggers>
                             </Picker>
+
+                            <Button Text="Baixar relatório em PDF"
+                                    IsVisible="{Binding TemSelecao}"
+                                    Clicked="BaixarRelatorio_Clicked"
+                                    BackgroundColor="{DynamicResource AppPrimary}"
+                                    TextColor="{DynamicResource AppPrimaryText}"
+                                    FontSize="13"
+                                    HeightRequest="38"
+                                    Padding="12,4"
+                                    CornerRadius="12"
+                                    HorizontalOptions="Start"
+                                    Margin="0,8,0,0" />
                         </VerticalStackLayout>
                     </Border>
 
@@ -62,7 +74,7 @@
                     <VerticalStackLayout IsVisible="{Binding TemSelecao}" Spacing="16">
                         <Label Text="{Binding PeriodoTexto}"
                                HorizontalTextAlignment="Center"
-                               FontFamily="OpenSansSemibold" TextColor="#183642" />
+                               FontFamily="OpenSansSemibold" TextColor="{DynamicResource AppText}" />
 
                         <Border Style="{StaticResource Cartao}">
                             <VerticalStackLayout Spacing="14">
@@ -78,7 +90,7 @@
                                                 <Label Text="{Binding SessoesRespiracao}"
                                                        FontSize="28"
                                                        FontFamily="OpenSansSemibold"
-                                                       TextColor="#183642" />
+                                                       TextColor="{DynamicResource AppText}" />
                                                 <Label Text="sessões na semana"
                                                        Style="{StaticResource TextoSecundario}" />
                                             </VerticalStackLayout>
@@ -91,7 +103,7 @@
                                                 <Label Text="{Binding TempoRespiracao}"
                                                        FontSize="20"
                                                        FontFamily="OpenSansSemibold"
-                                                       TextColor="#183642" />
+                                                       TextColor="{DynamicResource AppText}" />
                                                 <Label Text="tempo total"
                                                        Style="{StaticResource TextoSecundario}" />
                                             </VerticalStackLayout>
@@ -109,10 +121,10 @@
                                                     <VerticalStackLayout Grid.Column="1" Spacing="2">
                                                         <Label Text="{Binding Quantidade, StringFormat='{}{0} sessões'}"
                                                                FontFamily="OpenSansSemibold"
-                                                               FontSize="12" TextColor="#183642"
+                                                               FontSize="12" TextColor="{DynamicResource AppText}"
                                                                HorizontalTextAlignment="End" />
                                                         <Label Text="{Binding TempoExibicao}"
-                                                               FontSize="12" TextColor="#183642"
+                                                               FontSize="12" TextColor="{DynamicResource AppText}"
                                                                HorizontalTextAlignment="End" />
                                                     </VerticalStackLayout>
                                                 </Grid>
@@ -133,7 +145,7 @@
                                        Style="{StaticResource TituloSecao}" />
                                 <VerticalStackLayout IsVisible="{Binding PodeVerEmergencia}"
                                                      Spacing="12">
-                                    <Border BackgroundColor="#FBE9E6"
+                                    <Border BackgroundColor="{DynamicResource AppDangerSurface}"
                                             StrokeThickness="0"
                                             StrokeShape="RoundRectangle 14" Padding="14">
                                         <VerticalStackLayout Spacing="4">

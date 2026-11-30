@@ -19,11 +19,11 @@
                     SemanticProperties.Description="Voltar" />
             <Label Grid.Column="1" Text="{Binding TituloPagina}"
                    FontFamily="OpenSansSemibold"
-                   FontSize="20" TextColor="#183642"
+                   FontSize="20" TextColor="{DynamicResource AppText}"
                    VerticalOptions="Center" />
             <Button Grid.Column="2" Text="Salvar"
                     IsVisible="{Binding PodeEditar}"
-                    BackgroundColor="#D9EBDF" TextColor="#183642"
+                    BackgroundColor="#D9EBDF" TextColor="{DynamicResource AppText}"
                     Command="{Binding SalvarCommand}" />
         </Grid>
 
@@ -44,7 +44,7 @@
                                IsReadOnly="{Binding SomenteLeitura}"
                                FontFamily="OpenSansSemibold"
                                FontSize="21"
-                               TextColor="#183642"
+                               TextColor="{DynamicResource AppText}"
                                PlaceholderColor="#344F53"
                                BackgroundColor="Transparent" />
                     </VerticalStackLayout>
@@ -54,7 +54,7 @@
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Seus pensamentos"
                                FontFamily="OpenSansSemibold"
-                               TextColor="#183642">
+                               TextColor="{DynamicResource AppText}">
                             <Label.Triggers>
                                 <DataTrigger TargetType="Label"
                                              Binding="{Binding SomenteLeitura}"
@@ -68,7 +68,7 @@
                                 IsReadOnly="{Binding SomenteLeitura}"
                                 FontFamily="OpenSansRegular"
                                 FontSize="16"
-                                TextColor="#183642"
+                                TextColor="{DynamicResource AppText}"
                                 PlaceholderColor="#344F53"
                                 BackgroundColor="Transparent"
                                 MinimumHeightRequest="240"
@@ -83,14 +83,14 @@
                         <VerticalStackLayout Spacing="6">
                             <Label Text="Compartilhar esta nota"
                                    FontFamily="OpenSansSemibold"
-                                   FontSize="16" TextColor="#183642" />
+                                   FontSize="16" TextColor="{DynamicResource AppText}" />
                             <Label Text="Ao ativar e salvar, seus acompanhantes poderão ler o conteúdo desta nota."
                                    Style="{StaticResource TextoSecundario}" />
                         </VerticalStackLayout>
                         <Switch Grid.Column="1"
                                 IsToggled="{Binding NotaAtual.IsCompartilhada}"
                                 OnColor="#568F80"
-                                ThumbColor="#FFFFFF"
+                                ThumbColor="{DynamicResource AppSurface}"
                                 VerticalOptions="Center" />
                     </Grid>
                 </Border>
@@ -109,7 +109,7 @@
 
                 <Button Text="Excluir nota"
                         IsVisible="{Binding PodeExcluir}"
-                        BackgroundColor="#FBE9E6"
+                        BackgroundColor="{DynamicResource AppDangerSurface}"
                         TextColor="#8B3437"
                         Command="{Binding ExcluirCommand}" />
             </VerticalStackLayout>

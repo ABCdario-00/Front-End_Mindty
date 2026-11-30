@@ -643,4 +643,48 @@ public class ApiService
                 Mensagem = mensagem
             });
     }
+
+
+    public async Task RecuperarSenhaAsync(string email)
+    {
+        await EnviarSemAuthAsync<string>(
+            HttpMethod.Post,
+            "Auth/RecuperarSenha",
+            new
+            {
+                Email = email
+            });
+    }
+
+    public async Task VerificarCodigoAsync(
+        string email,
+        string codigo)
+    {
+        await EnviarSemAuthAsync<string>(
+            HttpMethod.Post,
+            "Auth/VerificarCodigo",
+            new
+            {
+                Email = email,
+                Codigo = codigo
+            });
+    }
+
+    public async Task RedefinirSenhaAsync(
+        string email,
+        string codigo,
+        string novaSenha)
+    {
+        await EnviarSemAuthAsync<string>(
+            HttpMethod.Post,
+            "Auth/RedefinirSenha",
+            new
+            {
+                Email = email,
+                Codigo = codigo,
+                NovaSenha = novaSenha
+            });
+    }
+
+
 }

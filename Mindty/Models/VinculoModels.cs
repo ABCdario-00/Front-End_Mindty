@@ -5,7 +5,6 @@ public class UsuarioVinculoResumo
     public int Id { get; set; }
     public string Nome { get; set; } = string.Empty;
     public string CodCompartilhamento { get; set; } = string.Empty;
-    public string? FotoPerfil { get; set; }
 }
 
 public class SolicitarVinculoRequest

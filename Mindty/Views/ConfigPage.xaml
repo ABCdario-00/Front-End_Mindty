@@ -4,7 +4,7 @@
              x:Class="Mindty.Views.ConfigPage"
              Title="Configurações"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="#F4F7F6">
+             BackgroundColor="{DynamicResource AppBackground}">
     <ContentPage.Resources>
         <ResourceDictionary Source="../Resources/Styles/TelasPrincipais.xaml" />
     </ContentPage.Resources>
@@ -15,7 +15,7 @@
             <VerticalStackLayout Spacing="5" VerticalOptions="Center">
                 <Label Text="Configurações"
                        FontFamily="OpenSansSemibold"
-                       FontSize="23" TextColor="#183642" />
+                       FontSize="23" TextColor="{DynamicResource AppText}" />
                 <Label Text="Gerencie sua conta e seus vínculos."
                        FontSize="12" TextColor="#536A68" />
             </VerticalStackLayout>
@@ -23,7 +23,7 @@
             <Button Grid.Column="1" Text="×"
                     WidthRequest="48" HeightRequest="48"
                     Padding="0" FontSize="26" CornerRadius="24"
-                    BackgroundColor="White" TextColor="#183642"
+                    BackgroundColor="White" TextColor="{DynamicResource AppText}"
                     Command="{Binding VoltarCommand}"
                     SemanticProperties.Description="Fechar configurações" />
         </Grid>
@@ -49,8 +49,8 @@
                                              VerticalOptions="Center" Spacing="4">
                             <Label Text="Minha conta" FontSize="17"
                                    FontFamily="OpenSansSemibold"
-                                   TextColor="#183642" />
-                            <Label Text="Dados, permissões e acesso à conta."
+                                   TextColor="{DynamicResource AppText}" />
+                            <Label Text="Dados, preferências, permissões e acesso à conta."
                                    FontSize="12" TextColor="#536A68" />
                         </VerticalStackLayout>
                         <Label Grid.Column="2" Text="›" FontSize="28"
@@ -77,7 +77,7 @@
                                              VerticalOptions="Center" Spacing="4">
                             <Label Text="Meus vínculos" FontSize="17"
                                    FontFamily="OpenSansSemibold"
-                                   TextColor="#183642" />
+                                   TextColor="{DynamicResource AppText}" />
                             <Label Text="Gerenciar acompanhantes e acompanhados."
                                    FontSize="12" TextColor="#536A68" />
                         </VerticalStackLayout>
@@ -105,7 +105,7 @@
                                              VerticalOptions="Center" Spacing="4">
                             <Label Text="Caixa de entrada" FontSize="17"
                                    FontFamily="OpenSansSemibold"
-                                   TextColor="#183642" />
+                                   TextColor="{DynamicResource AppText}" />
                             <Label Text="Solicitações, avisos e notificações."
                                    FontSize="12" TextColor="#536A68" />
                         </VerticalStackLayout>
@@ -135,7 +135,7 @@
                              VerticalOptions="Center" Spacing="4">
                             <Label Text="Feedback" FontSize="17"
                                    FontFamily="OpenSansSemibold"
-                                   TextColor="#183642" />
+                                   TextColor="{DynamicResource AppText}" />
                             <Label Text="Ajude a melhorar o aplicativo."
                                    FontSize="12" TextColor="#536A68" />
                         </VerticalStackLayout>
@@ -164,7 +164,7 @@
                                              VerticalOptions="Center" Spacing="4">
                             <Label Text="Sobre o app" FontSize="17"
                                    FontFamily="OpenSansSemibold"
-                                   TextColor="#183642" />
+                                   TextColor="{DynamicResource AppText}" />
                             <Label Text="Informações sobre o Mindty."
                                    FontSize="12" TextColor="#536A68" />
                         </VerticalStackLayout>
