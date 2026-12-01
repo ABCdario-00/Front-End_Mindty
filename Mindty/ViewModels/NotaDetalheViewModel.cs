@@ -18,6 +18,8 @@ public partial class NotaDetalheViewModel : ObservableObject
     [ObservableProperty]
     private bool somenteLeitura;
 
+    private List<Pasta> _pastas = new();
+
     public bool PodeEditar =>
         !SomenteLeitura;
 
@@ -25,6 +27,19 @@ public partial class NotaDetalheViewModel : ObservableObject
         !SomenteLeitura &&
         NotaAtual != null &&
         NotaAtual.Id > 0;
+
+    public string NomePastaSelecionada
+    {
+        get
+        {
+            if (NotaAtual?.PastaId == null)
+                return "Sem pasta";
+
+            return _pastas.FirstOrDefault(
+                p => p.Id == NotaAtual.PastaId)?.Nome
+                ?? "Sem pasta";
+        }
+    }
 
     public string TituloPagina
     {
@@ -39,14 +54,14 @@ public partial class NotaDetalheViewModel : ObservableObject
         }
     }
 
-    partial void OnNotaAtualChanged(
-        Nota? value)
+    partial void OnNotaAtualChanged(Nota? value)
     {
-        OnPropertyChanged(
-            nameof(PodeExcluir));
+        OnPropertyChanged(nameof(PodeExcluir));
+        OnPropertyChanged(nameof(TituloPagina));
+        OnPropertyChanged(nameof(NomePastaSelecionada));
 
-        OnPropertyChanged(
-            nameof(TituloPagina));
+        if (value != null)
+            _ = CarregarPastasAsync();
     }
 
     partial void OnSomenteLeituraChanged(
@@ -114,6 +129,7 @@ public partial class NotaDetalheViewModel : ObservableObject
                 "OK");
 
             await Shell.Current.GoToAsync("..");
+            OnPropertyChanged(nameof(NomePastaSelecionada));
         }
         catch (Exception ex)
         {
@@ -165,4 +181,77 @@ public partial class NotaDetalheViewModel : ObservableObject
         if (Shell.Current != null)
             await Shell.Current.GoToAsync("..");
     }
+
+    [RelayCommand]
+    private async Task MoverParaPastaAsync()
+    {
+        if (NotaAtual == null ||
+            SomenteLeitura ||
+            Shell.Current == null)
+            return;
+
+        try
+        {
+            _pastas = await App.Api.ObterPastasAsync()
+                ?? new List<Pasta>();
+
+            var pastas = _pastas;
+
+            var opcoes = new List<string>
+        {
+            "Sem pasta"
+        };
+
+            opcoes.AddRange(
+                pastas.Select(p => p.Nome));
+
+            var escolha = await Shell.Current.DisplayActionSheetAsync(
+                "Mover nota para",
+                "Cancelar",
+                null,
+                opcoes.ToArray());
+
+            if (string.IsNullOrWhiteSpace(escolha) ||
+                escolha == "Cancelar")
+                return;
+
+            if (escolha == "Sem pasta")
+            {
+                NotaAtual.PastaId = null;
+            }
+            else
+            {
+                var indice = opcoes.IndexOf(escolha);
+
+                if (indice > 0)
+                    NotaAtual.PastaId = pastas[indice - 1].Id;
+            }
+            OnPropertyChanged(nameof(NomePastaSelecionada));
+
+            OnPropertyChanged(nameof(NotaAtual));
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Pastas",
+                ex.Message,
+                "OK");
+        }
+    }
+
+    private async Task CarregarPastasAsync()
+    {
+        try
+        {
+            _pastas = await App.Api.ObterPastasAsync()
+                ?? new List<Pasta>();
+
+            OnPropertyChanged(nameof(NomePastaSelecionada));
+        }
+        catch
+        {
+
+        }
+    }
+
 }

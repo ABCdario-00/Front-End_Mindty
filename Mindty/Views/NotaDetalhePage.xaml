@@ -77,6 +77,33 @@
                 </Border>
 
                 <Border Style="{StaticResource Cartao}"
+                    IsVisible="{Binding PodeEditar}">
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label Text="Organização"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="16"
+                               TextColor="{DynamicResource AppText}" />
+
+                        <Button Text="Mover para pasta"
+                            Command="{Binding MoverParaPastaCommand}"
+                            BackgroundColor="#ECE6F5"
+                            TextColor="#443454"
+                            HorizontalOptions="Start"
+                            FontSize="13"
+                            Padding="14,8"
+                            CornerRadius="10" />
+
+                        <Label Text="{Binding NomePastaSelecionada,
+                               StringFormat='Pasta atual: {0}'}"
+                               FontSize="12"
+                               TextColor="{DynamicResource AppText}"
+                               Margin="2,0,0,0" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Cartao}"
                         IsVisible="{Binding PodeEditar}"
                         BackgroundColor="#E3F0E8">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">

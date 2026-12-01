@@ -137,6 +137,23 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <Border Style="{StaticResource Cartao}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Nosso Site"
+                               Style="{StaticResource TituloSecao}"
+                               TextColor="{DynamicResource AppText}" />
+                        <Label Text="https://kamilamorais.github.io/andromeda-empresa/"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="{DynamicResource AppText}"
+                               TextDecorations="Underline">
+
+                               <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="AbrirLink" />
+                               </Label.GestureRecognizers>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
                 <Label Text="Mindty" FontFamily="OpenSansSemibold"
                        FontSize="18" TextColor="{DynamicResource AppText}"
                        HorizontalTextAlignment="Center" Margin="0,8,0,0" />

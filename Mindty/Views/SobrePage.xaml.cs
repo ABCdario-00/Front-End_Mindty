@@ -6,6 +6,10 @@ public partial class SobrePage : ContentPage
     {
         InitializeComponent();
     }
+    private async void AbrirLink(object sender, TappedEventArgs e)
+    {
+        await Launcher.OpenAsync("https://kamilamorais.github.io/andromeda-empresa/");
+    }
 
     private async void Voltar_Clicked(
         object? sender,
